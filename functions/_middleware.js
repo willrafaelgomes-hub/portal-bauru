@@ -1,13 +1,13 @@
-
 /*
   PORTAL BAURU IMOVEIS
-  SEO local automatico por bairro + sitemap + links da home
+  SEO local automatico por bairro + sitemap + links da home + redirects canonicos
   Arquivo completo: functions/_middleware.js
 */
 
 const SITE = 'https://portalbauruimoveis.com.br';
 const API = 'https://dtkszimtovtqdojjpqsy.supabase.co';
 const KEY = 'sb_publishable_sLtgD3fLRhSkrNWd_3M5Ww_a7q4gxJi';
+const IMAGEM_PADRAO = `${SITE}/hero-portal-bauru.webp`;
 
 const CATEGORIAS = [
   ['catApartamento', 'apartamentos-a-venda-em-bauru'],
@@ -200,8 +200,9 @@ function agruparPorBairro(imoveis) {
   );
 }
 
-function estruturaSEO({ titulo, descricao, canonical, objeto, indexar }) {
+function estruturaSEO({ titulo, descricao, canonical, objeto, indexar, imagem }) {
   const json = JSON.stringify(objeto).replace(/</g, '\\u003c');
+  const ogImage = imagem || IMAGEM_PADRAO;
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#14253D">
@@ -215,6 +216,7 @@ function estruturaSEO({ titulo, descricao, canonical, objeto, indexar }) {
 <meta property="og:title" content="${seguro(titulo)}">
 <meta property="og:description" content="${seguro(descricao)}">
 <meta property="og:url" content="${seguro(canonical)}">
+<meta property="og:image" content="${seguro(ogImage)}">
 <script type="application/ld+json">${json}</script>
 <style>${ESTILO}</style>`;
 }
@@ -312,7 +314,8 @@ async function paginaDeBairros(context, slug) {
     };
     const head = estruturaSEO({
       titulo, descricao, canonical, objeto: schema,
-      indexar: bairros.length > 0
+      indexar: bairros.length > 0,
+      imagem: IMAGEM_PADRAO
     });
     const cards = bairros.map(b => {
       const venda = b.imoveis.filter(p => p.finalidade === 'venda').length;
@@ -383,10 +386,18 @@ ${bairros.length ? `<section class="grid" aria-label="Bairros">${cards}</section
       }
     ]
   };
+
+  const fotos = await capaDosImoveis(imoveis);
+  const primeiraFoto = fotos.values().next().value || IMAGEM_PADRAO;
+
   // Páginas com um único anúncio continuam acessíveis, mas não são
   // enviadas para indexação até oferecerem uma seleção mais útil.
-  const head = estruturaSEO({ titulo, descricao, canonical, objeto: schema, indexar: imoveis.length >= 2 });
-  const fotos = await capaDosImoveis(imoveis);
+  const head = estruturaSEO({
+    titulo, descricao, canonical, objeto: schema,
+    indexar: imoveis.length >= 2,
+    imagem: primeiraFoto
+  });
+
   const cards = imoveis.map(p => {
     const link = comRef(`${SITE}/imovel?id=${encodeURIComponent(p.id)}`, ref);
     const nome = texto(p.titulo) || 'Imóvel em Bauru';
@@ -502,7 +513,25 @@ async function enriquecerHome(context) {
 }
 
 export async function onRequestGet(context) {
-  const path = new URL(context.request.url).pathname.replace(/\/$/, '') || '/';
+  const url = new URL(context.request.url);
+
+  // Redireciona domínio técnico pages.dev para o domínio oficial (evita conteúdo duplicado).
+  if (url.hostname.endsWith('.pages.dev')) {
+    return Response.redirect(`${SITE}${url.pathname}${url.search}`, 301);
+  }
+
+  // Padroniza URLs públicas sem .html para evitar duplicidade no Google.
+  const redirects = {
+    '/index.html': '/',
+    '/imovel.html': '/imovel',
+    '/imoveis.html': '/imoveis',
+    '/anuncie.html': '/anuncie'
+  };
+  if (redirects[url.pathname]) {
+    return Response.redirect(`${SITE}${redirects[url.pathname]}${url.search}`, 301);
+  }
+
+  const path = url.pathname.replace(/\/$/, '') || '/';
 
   if (path === '/bairros') return paginaDeBairros(context, '');
   const match = /^\/bairros\/([a-z0-9-]+)$/.exec(path);
