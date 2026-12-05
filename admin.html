@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#14253D">
+<meta name="robots" content="noindex,nofollow">
 <title>Portal Bauru Imóveis | Administração</title>
 <style>
 :root{font-family:Arial,Helvetica,sans-serif;color:#14253D;background:#F6F1EA}
@@ -16,7 +17,7 @@ h1{font-size:25px}h2{font-size:21px}h3{font-size:17px;margin:0 0 12px}
 input,select,textarea{width:100%;padding:12px;border:1px solid #D5D8DD;border-radius:9px;font:inherit;margin:7px 0 16px;background:#fff;color:#14253D;min-width:0}
 textarea{min-height:110px}input:focus,select:focus,textarea:focus{outline:2px solid #F85F08;outline-offset:1px}
 button,.button{border:0;border-radius:10px;background:#F85F08;color:white;padding:12px 18px;font-weight:700;cursor:pointer;font:inherit;text-decoration:none;display:inline-block;text-align:center}
-button.secondary{background:#14253D}button.ghost{background:#E9EDF2;color:#14253D}
+button.secondary{background:#14253D}button.ghost{background:#E9EDF2;color:#14253D}button.danger{background:#FCEAEA;color:#A12820;border:1px solid #F3C6C3}
 button:disabled{opacity:.55;cursor:wait}.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:170px}
 .hidden{display:none!important}.muted,.hint{color:#697386}.hint{font-size:13px;line-height:1.5}label{font-size:14px;font-weight:600}
 .error{color:#A12820}.success{color:#176D3B}#status{min-height:22px;font-size:14px}
@@ -114,7 +115,7 @@ details.advanced summary{padding:17px 19px;cursor:pointer;font-weight:700}detail
         <h3>6. Informações do terreno</h3><div data-group="topografia"></div><div data-group="terreno_caracteristicas"></div><div data-group="infraestrutura_terreno"></div>
       </section>
       <section class="section">
-        <h3>7. Valores</h3><p class="section-description">Digite o valor normalmente. Ex.: 320000 será apresentado como 320.000,00.</p>
+        <h3>7. Valores</h3><p class="section-description">Digite o valor normalmente em reais (ex.: 320000 ou 1050000). Use vírgula apenas para centavos.</p>
         <div class="row"><label>Preço do imóvel (R$)<input id="preco" type="text" inputmode="decimal" placeholder="Ex.: 320.000,00" autocomplete="off"></label>
         <label>Condomínio mensal (R$)<input id="condominio" type="text" inputmode="decimal" placeholder="Ex.: 450,00" autocomplete="off"></label>
         <label>IPTU (R$)<input id="iptu" type="text" inputmode="decimal" placeholder="Ex.: 1.200,00" autocomplete="off"></label></div>
@@ -208,23 +209,37 @@ const legacy={planejados:['Cozinha planejada','Quarto(s) com planejados','Banhei
 let records=[],editing=null,currentProperty=null,currentDetails={},photoRecords=[],orderBusy=false,cepRequest=0,originalAddress={quadra:null,numero:null};
 const inform=(msg,bad=false)=>{$('status').textContent=msg;$('status').className=bad?'error':'success'};
 const normalized=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
-const propertyLink=(id,broker)=>{const u=new URL('imovel.html',location.href);u.searchParams.set('id',id);u.searchParams.set('ref',broker);return u.href};
+const propertyLink=(id,broker)=>{const u=new URL('/imovel',location.origin);u.searchParams.set('id',id);u.searchParams.set('ref',broker);return u.href};
 function moneyInput(value){
- const v=String(value??'').replace(/[^\d,]/g,''),comma=v.indexOf(',');
+ const raw=String(value??'').trim();
+ if(!raw)return '';
+ const v=raw.replace(/[^\d,]/g,''),comma=v.indexOf(',');
  const part=(comma<0?v:v.slice(0,comma)).replace(/^0+(?=\d)/,'')||'0';
  const first=part.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
  return v?first+(comma>=0?','+v.slice(comma+1).replace(/\D/g,'').slice(0,2):''):'';
 }
 function moneyNumber(value){
- const v=String(value??'').trim();if(!v)return null;
- const n=Number(v.replace(/[^\d,.-]/g,'').replace(/\./g,'').replace(',','.'));
- return Number.isFinite(n)&&n>=0?n:null;
+ let v=String(value??'').replace(/[^\d.,]/g,'').trim();
+ if(!v)return null;
+ if(!v.includes(',')&&/^\d+\.\d{1,2}$/.test(v)){
+   const n=Number(v);
+   return Number.isFinite(n)&&n>=0?Math.round(n*100)/100:null;
+ }
+ const parts=v.split(',');
+ const intPart=parts[0].replace(/\./g,'');
+ const decPart=parts.length>1?parts.slice(1).join('').replace(/\D/g,'').slice(0,2):'';
+ const normalizedStr=decPart?`${intPart||'0'}.${decPart}`:(intPart||'0');
+ const n=Number(normalizedStr);
+ return Number.isFinite(n)&&n>=0?Math.round(n*100)/100:null;
 }
 function moneyDisplay(value){
  const n=Number(value);return Number.isFinite(n)?new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n):'';
 }
 for(const id of moneyFields){
  const el=$(id);
+ el.addEventListener('focus',()=>{
+   if(el.value.endsWith(',00'))el.value=el.value.slice(0,-3);
+ });
  el.addEventListener('input',()=>{
    const old=el.value,caret=el.selectionStart??old.length,semantic=old.slice(0,caret).replace(/[^\d,]/g,'').length;
    const formatted=moneyInput(old);el.value=formatted;
@@ -315,17 +330,25 @@ function render(){
    const item=document.createElement('div');item.className='item';
    const info=document.createElement('div');info.className='item-details';
    const title=document.createElement('strong');title.textContent=r.titulo||'Imóvel sem título';
-   const sub=document.createElement('div');sub.className='muted';sub.textContent=[r.codigo,r.empreendimento,r.bairro,r.publicado?'Ativo':'Desativado'].filter(Boolean).join(' • ');
+   const sub=document.createElement('div');sub.className='muted';sub.textContent=[r.codigo,r.empreendimento,r.bairro,r.preco?'R$ '+moneyDisplay(r.preco):null,r.publicado?'Ativo':'Desativado'].filter(Boolean).join(' • ');
    const feedback=document.createElement('div');feedback.className='copy-feedback';feedback.setAttribute('role','status');info.append(title,sub,feedback);
    const actions=document.createElement('div');actions.className='item-actions';
-   const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Editar';edit.onclick=()=>openEditor(r);actions.append(edit); 
+   const edit=document.createElement('button');edit.type='button';edit.textContent='✏️ Editar';edit.onclick=()=>openEditor(r);actions.append(edit); 
    function action(label,fn,cls='ghost'){const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.onclick=async()=>{if(photoUploading||$('saveProperty').disabled)return;b.disabled=true;try{await fn()}catch(e){inform(e.message,true)}finally{b.disabled=false}};actions.append(b)}
    action(r.publicado?'Desativar':'Ativar',()=>{if(!r.publicado&&['vendido','alugado'].includes(r.situacao))throw Error('Altere a situação antes de ativar.');return changeProperty(r,{publicado:!r.publicado})});
    action(r.destaque?'Retirar destaque':'Destacar',()=>changeProperty(r,{destaque:!r.destaque}));
-   action('Alterar preço',async()=>{const v=prompt('Novo preço em reais, sem ponto de milhar',String(r.preco??'').replace('.',','));if(v===null)return;if(!/^\d+(,\d{1,2})?$/.test(v.trim()))throw Error('Preço inválido');await changeProperty(r,{preco:Number(v.replace(',','.')),preco_anterior:r.preco})});
+   action('Alterar preço',async()=>{
+     const atual=r.preco!=null?moneyDisplay(r.preco).replace(/,00$/,''):'';
+     const v=prompt('Novo preço em reais (ex.: 375000 ou 1.050.000):',atual);
+     if(v===null)return;
+     const num=moneyNumber(v);
+     if(num===null||num<=0)throw Error('Preço inválido. Digite apenas o valor em reais.');
+     if(!confirm('Confirmar novo preço de R$ '+moneyDisplay(num)+'?'))return;
+     await changeProperty(r,{preco:num,preco_anterior:r.preco});
+   });
    action('Duplicar',()=>openEditor({...r,id:null,codigo:null,publicado:false,destaque:false,situacao:'disponivel',numero:null,quadra:null,complemento:null,detalhes:Object.fromEntries(Object.entries(r.detalhes||{}).filter(([k])=>k!=='bloco_torre'))}));
-   if(r.publicado)action('Ver anúncio',()=>window.open(propertyLink(r.id,'rafael'),'_blank','noopener'));
-   action('Excluir',()=>removeProperty(r),'secondary');
+   if(r.publicado)action('Ver anúncio',()=>window.open(propertyLink(r.id,'rafael'),'_blank','noopener'),'secondary');
+   action('Excluir',()=>removeProperty(r),'danger');
    if(r.publicado&&r.id){for(const broker of ['rafael','debora']){
      const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent='Copiar link '+(broker==='rafael'?'Rafael':'Débora');b.onclick=()=>copyBrokerLink(r.id,broker,feedback);actions.append(b);
    }}
@@ -519,9 +542,4 @@ async function refreshCondosV2(){const {data,error}=await supabase.from('portal_
 function condoMatchV2(){const n=normalized($('empreendimento').value.trim());return n?condosV2.find(c=>normalized(c.nome)===n):null}
 const sharedKeysV2=['condominio_seguranca','condominio_lazer','condominio_servicos'];
 $('aplicarCondominioV2').onclick=()=>{const c=condoMatchV2();if(!c){inform('Residencial não cadastrado. Preencha normalmente.');return}for(const k of ['cep','logradouro','bairro','cidade'])if(c[k])$(k).value=c[k];if(c.uf)$('estado').value=c.uf;fillDetails({...readDetails(),...Object.fromEntries(sharedKeysV2.filter(k=>c.infraestrutura?.[k]).map(k=>[k,c.infraestrutura[k]]))});inform('Dados do residencial preenchidos. Confira antes de salvar.')};
-async function linkCondominioV2(p){const nome=p.empreendimento?.trim();if(!nome){p.condominio_id=null;return}let c=condoMatchV2();if(!c&&$('guardarCondominioV2').checked){const {data,error}=await supabase.from('portal_condominios').insert({nome,cep:p.cep,logradouro:p.logradouro,bairro:p.bairro,cidade:p.cidade,uf:p.estado,infraestrutura:Object.fromEntries(sharedKeysV2.filter(k=>p.detalhes?.[k]).map(k=>[k,p.detalhes[k]]))}).select().single();if(error)throw error;c=data;await refreshCondosV2()}p.condominio_id=c?.id??null}
-$('filtroV2').onchange=render;
-buildGroups();updateType();check();
-</script>
-</body>
-</html>
+async function linkCondominioV2(p){const nome=p.empreendimento?.trim();if(!nome){p.condominio_id=null;return}let c=condoMatchV2();if(!c&&$('guardarCondominioV2').checked){const {data,error}=await supabase.from('portal_condominios').insert({nome,cep:p.cep,logradouro:p.logradouro,bairro:p.bairro,cidade:p.cidade,uf:p.estado,infraestrutura:Object.fromEntries(shared
