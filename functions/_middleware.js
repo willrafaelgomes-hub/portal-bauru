@@ -1,6 +1,6 @@
 /*
   PORTAL BAURU IMOVEIS
-  SEO local automatico por bairro + sitemap + links da home + redirects canonicos
+  SEO local automatico por bairro + textos locais + sitemap + links da home + redirects canonicos
   Arquivo completo: functions/_middleware.js
 */
 
@@ -51,6 +51,37 @@ const PESSOAS = {
       affiliation: { '@id': `${SITE}/#organizacao` }
     }
   ]
+};
+
+const TEXTOS_BAIRROS = {
+  'parque-novo-sao-geraldo':
+    'O Parque Novo São Geraldo, vizinho ao Jardim Godoy, forma uma das regiões residenciais mais procuradas da zona norte de Bauru. Com acesso rápido às principais vias da cidade, escolas e comércio de bairro, reúne desde casas prontas para famílias até projetos diferenciados com ótimo aproveitamento de terreno.',
+  'jardim-godoy':
+    'O Jardim Godoy, integrado ao Parque Novo São Geraldo, destaca-se em Bauru pela praticidade do dia a dia e pela oferta variada de imóveis residenciais prontos. É uma escolha frequente de famílias que buscam boa relação entre metragem, localização e facilidade de financiamento.',
+  'jardim-dona-lili':
+    'O Jardim Dona Lili, ao lado do Jardim Carolina, oferece um ambiente residencial tranquilo em Bauru, com acesso facilitado a mercados, serviços e avenidas de ligação. A região concentra boas oportunidades de casas e imóveis prontos para quem busca sair do aluguel ou fazer upgrade.',
+  'jardim-carolina':
+    'O Jardim Carolina, vizinho ao Jardim Dona Lili, é uma região consolidada de Bauru, valorizada pela proximidade com comércio local, transporte e serviços essenciais. É um bairro muito buscado por famílias que procuram imóveis prontos para morar com bom custo-benefício.',
+  'jardim-infante-dom-henrique':
+    'O Jardim Infante Dom Henrique é um dos bairros mais conhecidos e completos de Bauru, com localização estratégica próxima a supermercados, escolas, serviços e grandes avenidas. A região oferece forte liquidez e opções residenciais ideais para moradia familiar.',
+  'parque-santa-edwiges':
+    'O Parque Santa Edwiges é uma região tradicional e bem servida de comércio em Bauru, com fácil deslocamento para diferentes pontos da cidade. Conta com casas e apartamentos prontos que atendem bem tanto o primeiro imóvel quanto famílias em busca de mais espaço.',
+  'parque-agua-comprida':
+    'O Parque Água Comprida tem perfil residencial e tranquilo em Bauru, atraindo compradores que priorizam sossego sem abrir mão do acesso rápido às vias principais. É uma boa alternativa para encontrar imóveis prontos com excelente aproveitamento.',
+  'terra-branca':
+    'A Terra Branca é um dos bairros mais tradicionais de Bauru, reconhecido pela localização centralizada, comércio forte e facilidade de acesso ao centro e às principais avenidas. Reúne casas, sobrados e apartamentos com alta procura.',
+  'alto-paraiso':
+    'O Alto Paraíso é um bairro consolidado em Bauru, com infraestrutura completa de serviços, escolas e transporte. É uma região muito procurada por quem busca imóveis residenciais prontos em área urbana bem estruturada.',
+  'jardim-contorno':
+    'O Jardim Contorno se destaca pela localização estratégica e acesso facilitado em Bauru, reunindo imóveis residenciais e condomínios voltados para famílias que buscam praticidade na rotina.',
+  'castelo-branco':
+    'A Vila Castelo Branco é uma região tradicional e bem localizada de Bauru, com ampla rede de comércio, serviços e acesso rápido a importantes vias da cidade. Possui opções interessantes de casas e apartamentos prontos.',
+  'santa-filomena':
+    'A Vila Santa Filomena oferece fácil deslocamento em Bauru e infraestrutura consolidada no entorno, sendo uma alternativa prática para famílias que buscam imóveis prontos para morar.',
+  'boa-vista':
+    'A Vila Boa Vista é um bairro tradicional de Bauru, próximo a serviços, comércio e vias de ligação. É uma região procurada por quem valoriza praticidade e imóveis residenciais já estabelecidos.',
+  'vale-do-igapo':
+    'O Vale do Igapó é referência em Bauru para quem busca tranquilidade, contato com áreas verdes e imóveis espaçosos em ambiente residencial diferenciado, com fácil acesso pela rodovia.'
 };
 
 const CAMPOS = [
@@ -422,14 +453,20 @@ ${texto(p.descricao) ? `<p class="small">${seguro(texto(p.descricao).slice(0, 15
 <a class="action" href="${seguro(link)}">Ver detalhes do imóvel</a>
 </div></article>`;
   }).join('');
+
+  const textoLocal = TEXTOS_BAIRROS[bairro.slug]
+    ? `<p>${seguro(TEXTOS_BAIRROS[bairro.slug])}</p>`
+    : '';
+
   const corpo = `${breadcrumb} / ${seguro(bairro.nome)}</nav>
 <h1>Imóveis ${seguro(assunto)} no ${seguro(bairro.nome)}, em Bauru</h1>
 <p class="intro">Confira as oportunidades cadastradas no Portal Bauru Imóveis para o bairro ${seguro(bairro.nome)}. Consulte valores, fotografias e características de cada anúncio e converse com nossa equipe para confirmar as condições e agendar visitas.</p>
 <p class="count">${imoveis.length} imóvel(is) publicado(s)${venda ? ` · ${venda} à venda` : ''}${locacao ? ` · ${locacao} para alugar` : ''}</p>
 <section class="grid" aria-label="Imóveis no bairro">${cards}</section>
-<section class="guide"><h2>Comprar ou alugar no ${seguro(bairro.nome)}</h2>
-<p>Compare os imóveis disponíveis, o espaço interno, as condições de negociação e a localização indicada em cada anúncio. Os preços e a disponibilidade podem mudar e devem ser confirmados antes de uma visita.</p>
-<p><a href="${seguro(comRef(`${SITE}/bairros`, ref))}">Conhecer outros bairros de Bauru</a></p></section>`;
+<section class="guide"><h2>Sobre morar no ${seguro(bairro.nome)}, em Bauru</h2>
+${textoLocal}
+<p>Compare os imóveis disponíveis, o espaço interno, as condições de financiamento e a localização indicada em cada anúncio. Os preços e a disponibilidade podem mudar e devem ser confirmados antes de uma visita.</p>
+<p><a href="${seguro(comRef(`${SITE}/bairros`, ref))}">Conhecer outros bairros de Bauru</a> · <a href="${seguro(comRef(`${SITE}/sair-do-aluguel-em-bauru`, ref))}">Guia: como sair do aluguel em Bauru</a></p></section>`;
   return resposta(corpoPagina(head, corpo, ref));
 }
 
@@ -525,7 +562,8 @@ export async function onRequestGet(context) {
     '/index.html': '/',
     '/imovel.html': '/imovel',
     '/imoveis.html': '/imoveis',
-    '/anuncie.html': '/anuncie'
+    '/anuncie.html': '/anuncie',
+    '/sair-do-aluguel-em-bauru.html': '/sair-do-aluguel-em-bauru'
   };
   if (redirects[url.pathname]) {
     return Response.redirect(`${SITE}${redirects[url.pathname]}${url.search}`, 301);
