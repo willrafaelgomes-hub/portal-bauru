@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -12,7 +11,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Imóvel | Portal Bauru Imóveis" id="og-title">
 <meta property="og:description" content="Conheça este imóvel no Portal Bauru Imóveis." id="og-description">
-<meta property="og:url" content="https://portalbauruimoveis.com.br/imovel.html" id="og-url">
+<meta property="og:url" content="https://portalbauruimoveis.com.br/imovel" id="og-url">
 <meta name="twitter:card" content="summary_large_image">
 <title>Detalhes do imóvel | Portal Bauru Imóveis</title>
 <style>
@@ -22,17 +21,44 @@ header{background:#14253D;color:#fff}.wrap{max-width:1160px;margin:auto;padding:
 .top{min-height:83px;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .brand{text-decoration:none;display:block;min-width:0}.brand-name{font-size:20px;font-weight:850;letter-spacing:.035em;line-height:1.15}.brand-name span{color:#F85F08}.brand-name small{font-size:.78em;color:#F6F1EA}.brand-slogan{display:block;color:#D4DCE5;font-size:11px;letter-spacing:0;margin-top:5px}.nav{font-size:14px;text-decoration:none;color:#F6F1EA;white-space:nowrap}
 .back{display:inline-block;margin:24px 0 18px;text-decoration:none;font-size:13px;font-weight:750;color:#B34A0B}.intro-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-h1{font-size:clamp(27px,4vw,42px);line-height:1.13;margin:10px 0;letter-spacing:-.04em}.subtitle{color:#637082;font-size:15px;margin-bottom:22px;line-height:1.5}.tag{display:inline-block;padding:7px 12px;background:#F85F08;color:white;border-radius:50px;font-size:11px;font-weight:850;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(27px,4vw,42px);line-height:1.13;margin:10px 0;letter-spacing:-.04em}.subtitle{color:#637082;font-size:15px;margin-bottom:22px;line-height:1.5}
+.badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-block;padding:7px 12px;background:#F85F08;color:white;border-radius:50px;font-size:11px;font-weight:850;letter-spacing:.04em;text-transform:uppercase}
+.tag-verified{display:inline-block;padding:7px 12px;background:#E8F6EE;color:#146C3C;border:1px solid #BFE3CE;border-radius:50px;font-size:11px;font-weight:800}
 .gallery{display:grid;grid-template-columns:2fr 1fr;gap:8px;height:470px;overflow:hidden;border-radius:18px;background:#DFE2E3;position:relative;box-shadow:0 12px 34px #14253D16}
-.main-photo,.thumb img{width:100%;height:100%;object-fit:cover;display:block}.main-photo{cursor:pointer;min-width:0}.thumbs{display:grid;grid-template-rows:1fr 1fr;gap:8px;min-height:0}.thumb{position:relative;overflow:hidden;cursor:pointer;border:0;padding:0;background:#DFE2E3;min-height:0}.thumb img{transition:transform .25s}.thumb:hover img{transform:scale(1.025)}.more{position:absolute;inset:0;display:grid;place-items:center;background:#14253d99;color:#fff;font-weight:850;font-size:18px}.no-photo{display:grid;place-items:center;background:#E2E4E3;color:#657181;text-align:center;padding:24px;grid-column:1/-1}.gallery-caption{position:absolute;left:14px;bottom:14px;background:#14253DD9;color:white;padding:9px 12px;border-radius:9px;font-size:12px;font-weight:700;pointer-events:none}.gallery-view{position:absolute;right:14px;bottom:14px;background:white;color:#14253D;border:0;border-radius:9px;padding:11px 14px;font-weight:850;box-shadow:0 3px 12px #0002}
+.main-photo,.thumb img{width:100%;height:100%;object-fit:cover;display:block}.main-photo{cursor:pointer;min-width:0}.thumbs{display:grid;grid-template-rows:1fr 1fr;gap:8px;min-height:0}.thumb{position:relative;overflow:hidden;cursor:pointer;border:0;padding:0;background:#DFE2E3;min-height:0}.thumb img{transition:transform .25s}.thumb:hover img{transform:scale(1.025)}.more{position:absolute;inset:0;display:grid;place-items:center;background:#14253d99;color:#fff;font-weight:850;font-size:18px}.no-photo{display:grid;place-items:center;background:#E2E4E3;color:#657181;text-align:center;padding:24px;grid-column:1/-1}
+.gallery-caption{position:absolute;left:14px;bottom:14px;background:#14253DD9;color:white;padding:9px 12px;border-radius:9px;font-size:12px;font-weight:700;pointer-events:none}
+.gallery-actions{position:absolute;right:14px;bottom:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.gallery-view{background:white;color:#14253D;border:0;border-radius:9px;padding:11px 14px;font-weight:850;font-size:13px;box-shadow:0 3px 12px #0002}
+.gallery-video-btn{background:#14253DE6;color:white;border:1px solid #ffffff40;border-radius:9px;padding:11px 14px;font-weight:800;font-size:13px;box-shadow:0 3px 12px #0003}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 345px;gap:24px;margin:26px 0 60px;align-items:start}.panel{background:white;border:1px solid #E6E2DB;border-radius:16px;padding:24px;margin-bottom:18px}.panel h2{margin:0 0 18px;font-size:21px;letter-spacing:-.02em}.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.feature{background:#F6F1EA;border-radius:11px;padding:15px;min-height:79px}.feature strong{display:block;font-size:20px;line-height:1.2}.feature small{color:#637082;display:block;margin-top:5px}.desc{white-space:pre-wrap;line-height:1.75;color:#425066;overflow-wrap:anywhere;font-size:15px}.extras{display:flex;flex-wrap:wrap;gap:9px}.extra-item{background:#F6F1EA;color:#31445A;padding:10px 12px;border-radius:9px;font-size:13px;font-weight:650}
-.price{font-size:34px;font-weight:850;letter-spacing:-.04em;margin:8px 0}.muted{color:#657181;font-size:13px}.btn{display:block;text-align:center;width:100%;background:#F85F08;color:white;border:0;border-radius:11px;padding:15px;text-decoration:none;font-weight:850;margin-top:12px}.btn.secondary{background:#F6F1EA;color:#14253D;border:1px solid #DDE2E7}.btn:focus-visible,.thumb:focus-visible,.gallery-view:focus-visible,.main-photo:focus-visible{outline:3px solid #F85F08;outline-offset:3px}
+.price{font-size:34px;font-weight:850;letter-spacing:-.04em;margin:8px 0}.muted{color:#657181;font-size:13px}.btn{display:block;text-align:center;width:100%;background:#F85F08;color:white;border:0;border-radius:11px;padding:15px;text-decoration:none;font-weight:850;margin-top:12px}.btn.secondary{background:#F6F1EA;color:#14253D;border:1px solid #DDE2E7}.btn:focus-visible,.thumb:focus-visible,.gallery-view:focus-visible,.gallery-video-btn:focus-visible,.main-photo:focus-visible{outline:3px solid #F85F08;outline-offset:3px}
 .contact{position:sticky;top:20px;box-shadow:0 8px 30px #14253D0B}.contact-title{font-size:18px;font-weight:850;line-height:1.35;margin:20px 0 6px}.contact-copy{font-size:13px;color:#637082;line-height:1.6;margin:0 0 14px}.btn.whatsapp{background:#168A4D;color:#fff}.btn.whatsapp:hover{background:#10733E}.contact .price{color:#14253D}.broker-share{display:none;border-top:1px solid #E6E2DB;margin-top:18px;padding-top:15px}.broker-share summary{font-size:13px;font-weight:800;cursor:pointer;color:#516174}.broker-share strong{display:block;font-size:13px}.broker-share .btn{font-size:12px;padding:11px;margin-top:8px}.broker-share .btn.rafael{background:#14253D}.broker-share .btn.debora{background:#344D66}.share-feedback{min-height:18px;margin:8px 0 0;font-size:12px;color:#345B48}.note{font-size:12px;line-height:1.55;color:#687385}.status{background:white;border-radius:16px;padding:28px;margin:20px 0 50px}.hidden{display:none!important}
 footer{background:#14253D;color:#F6F1EA;padding:28px 0;font-size:13px}.footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.footer-brand{font-size:15px;letter-spacing:.03em}.footer-brand span{color:#F85F08}.footer-slogan{margin-top:6px;color:#D4DCE5;font-size:12px}
-.lightbox{position:fixed;inset:0;z-index:100;background:#07101DF2;display:flex;align-items:center;justify-content:center;padding:58px 16px 48px}.lightbox img{max-width:100%;max-height:85vh;object-fit:contain}.lightbox button{position:absolute;top:14px;right:16px;border:0;background:white;color:#14253D;border-radius:9px;padding:10px 14px;font-weight:800}.lightbox .previous{left:12px;right:auto;top:50%;transform:translateY(-50%)}.lightbox .next{top:50%;transform:translateY(-50%)}.counter{position:absolute;bottom:15px;color:white;font-size:13px}.mobile-cta{display:none}
-@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr) 295px;gap:16px}.features{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:19px}.gallery{height:390px}}
-@media(max-width:760px){.top{min-height:74px}.brand-name{font-size:16px}.brand-slogan{font-size:9px;max-width:240px}.nav{font-size:12px}.back{margin:18px 0 12px}.subtitle{margin-bottom:15px;font-size:13px}.gallery{grid-template-columns:1fr;grid-template-rows:330px 86px;height:auto;gap:6px;border-radius:14px}.main-photo{height:330px}.thumbs{grid-template-columns:1fr 1fr;grid-template-rows:86px}.gallery-caption{bottom:101px;left:10px}.gallery-view{bottom:100px;right:10px}.gallery:has(.main-photo):not(:has(.thumbs)){grid-template-rows:330px}.gallery:has(.no-photo){grid-template-rows:260px}.layout{display:flex;flex-direction:column;gap:0;margin:18px 0 34px}.layout>div{width:100%;order:1}.contact{order:-1;position:static;width:100%;margin-bottom:18px;border-color:#E4D6C9;box-shadow:0 6px 25px #14253D0B}.contact-title{margin-top:14px}.panel{padding:19px}.price{font-size:31px}.mobile-cta{display:block;position:fixed;bottom:0;left:0;right:0;z-index:40;background:#fff;border-top:1px solid #E6E2DB;padding:9px 16px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #14253D16}.mobile-cta button{width:100%;margin:0;background:#168A4D;color:#fff;border:0;border-radius:11px;padding:14px;font-weight:850;font-size:15px}body:has(.mobile-cta:not(.hidden)){padding-bottom:80px}}
-@media(max-width:390px){.wrap{padding:0 14px}.brand-name{font-size:14px}.brand-slogan{font-size:8px;max-width:205px}.nav{font-size:11px}.gallery{grid-template-rows:290px 78px}.main-photo{height:290px}.thumbs{grid-template-rows:78px}.gallery-caption{bottom:93px;font-size:11px}.gallery-view{bottom:92px;font-size:12px;padding:9px}.gallery:has(.main-photo):not(:has(.thumbs)){grid-template-rows:290px}}
+
+/* Galeria completa em grade (padrão app) */
+.grid-modal{position:fixed;inset:0;z-index:100;background:#F6F1EA;display:flex;flex-direction:column}
+.grid-modal-head{background:#14253D;color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
+.grid-modal-title{font-weight:850;font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grid-modal-controls{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.grid-modal-btn{border:0;border-radius:9px;padding:9px 13px;font-weight:800;font-size:13px;background:#fff;color:#14253D}
+.grid-modal-btn.video{background:#F85F08;color:#fff}
+.grid-modal-body{flex:1;overflow-y:auto;padding:14px 16px 24px;-webkit-overflow-scrolling:touch}
+.grid-photos{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid-tile{position:relative;border:0;padding:0;margin:0;border-radius:12px;overflow:hidden;background:#DFE2E3;aspect-ratio:4/3;display:block;width:100%}
+.grid-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.grid-tile:hover img{transform:scale(1.03)}
+.grid-tile-num{position:absolute;left:8px;bottom:8px;background:#14253DD9;color:#fff;font-size:11px;font-weight:800;padding:4px 8px;border-radius:6px}
+.grid-modal-foot{background:#fff;border-top:1px solid #E6E2DB;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;flex-shrink:0}
+.grid-modal-cta{width:min(100%,460px);border:0;border-radius:11px;padding:13px 16px;background:#168A4D;color:#fff;font-weight:850;font-size:14px}
+
+/* Lightbox (zoom em tela cheia com swipe) */
+.lightbox{position:fixed;inset:0;z-index:120;background:#07101DF5;display:flex;align-items:center;justify-content:center;padding:58px 16px 48px;touch-action:pan-y}.lightbox img{max-width:100%;max-height:84vh;object-fit:contain;user-select:none;-webkit-user-drag:none}.lightbox button{position:absolute;top:14px;right:16px;border:0;background:white;color:#14253D;border-radius:9px;padding:10px 14px;font-weight:800}.lightbox .previous{left:12px;right:auto;top:50%;transform:translateY(-50%)}.lightbox .next{top:50%;transform:translateY(-50%)}.counter{position:absolute;bottom:16px;color:white;font-size:13px;font-weight:700;background:#14253DCC;padding:6px 12px;border-radius:20px}
+
+.mobile-cta{display:none}
+@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr) 295px;gap:16px}.features{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:19px}.gallery{height:390px}.grid-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+@media(max-width:760px){.top{min-height:74px}.brand-name{font-size:16px}.brand-slogan{font-size:9px;max-width:240px}.nav{font-size:12px}.back{margin:18px 0 12px}.subtitle{margin-bottom:15px;font-size:13px}.gallery{grid-template-columns:1fr;grid-template-rows:330px 86px;height:auto;gap:6px;border-radius:14px}.main-photo{height:330px}.thumbs{grid-template-columns:1fr 1fr;grid-template-rows:86px}.gallery-caption{bottom:101px;left:10px}.gallery-actions{bottom:100px;right:10px}.gallery:has(.main-photo):not(:has(.thumbs)){grid-template-rows:330px}.gallery:has(.main-photo):not(:has(.thumbs)) .gallery-caption,.gallery:has(.main-photo):not(:has(.thumbs)) .gallery-actions{bottom:12px}.gallery:has(.no-photo){grid-template-rows:260px}.layout{display:flex;flex-direction:column;gap:0;margin:18px 0 34px}.layout>div{width:100%;order:1}.contact{order:-1;position:static;width:100%;margin-bottom:18px;border-color:#E4D6C9;box-shadow:0 6px 25px #14253D0B}.contact-title{margin-top:14px}.panel{padding:19px}.price{font-size:31px}.mobile-cta{display:flex;gap:8px;position:fixed;bottom:0;left:0;right:0;z-index:40;background:#fff;border-top:1px solid #E6E2DB;padding:9px 14px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #14253D16}.mobile-cta button{flex:1;margin:0;border:0;border-radius:11px;padding:13px 10px;font-weight:850;font-size:14px}.mobile-cta .mob-wa{background:#168A4D;color:#fff;flex:1.35}.mobile-cta .mob-sim{background:#F85F08;color:#fff}body:has(.mobile-cta:not(.hidden)){padding-bottom:80px}}
+@media(max-width:390px){.wrap{padding:0 14px}.brand-name{font-size:14px}.brand-slogan{font-size:8px;max-width:205px}.nav{font-size:11px}.gallery{grid-template-rows:290px 78px}.main-photo{height:290px}.thumbs{grid-template-rows:78px}.gallery-caption{bottom:93px;font-size:11px}.gallery-actions{bottom:92px}.gallery-view,.gallery-video-btn{font-size:11px;padding:9px 10px}.gallery:has(.main-photo):not(:has(.thumbs)){grid-template-rows:290px}}
 
 /* Pré-análise de financiamento */
 .sim-overlay{position:fixed;inset:0;z-index:200;background:#07101DD9;display:grid;place-items:center;padding:15px;overflow-y:auto}
@@ -76,17 +102,17 @@ footer{background:#14253D;color:#F6F1EA;padding:28px 0;font-size:13px}.footer-ro
 </head>
 <body>
 <header><div class="wrap top">
-<a class="brand" id="home" href="imoveis.html" aria-label="Portal Bauru Imóveis">
+<a class="brand" id="home" href="/" aria-label="Portal Bauru Imóveis">
 <span class="brand-name">PORTAL <span>BAURU</span> <small>IMÓVEIS</small></span>
 <span class="brand-slogan">Conectando pessoas às oportunidades certas.</span>
 </a>
-<a class="nav" id="all" href="imoveis.html">Ver imóveis</a>
+<a class="nav" id="all" href="/imoveis">Ver imóveis</a>
 </div></header>
 <main class="wrap">
-<a class="back" id="back" href="imoveis.html">← Voltar aos imóveis</a>
+<a class="back" id="back" href="/imoveis">← Voltar aos imóveis</a>
 <div id="status" class="status" role="status">Carregando informações do imóvel...</div>
 <div id="content" class="hidden">
-<div id="badge"></div><h1 id="title"></h1><div class="subtitle" id="location"></div>
+<div id="badge" class="badges"></div><h1 id="title"></h1><div class="subtitle" id="location"></div>
 <div class="gallery" id="gallery"></div>
 <div class="layout">
 <div>
@@ -112,14 +138,32 @@ footer{background:#14253D;color:#F6F1EA;padding:28px 0;font-size:13px}.footer-ro
 <button class="btn debora" id="copy-debora" type="button">Copiar link da Débora</button>
 <p id="share-feedback" class="share-feedback" role="status" aria-live="polite"></p>
 </details>
-<p class="note">Atendimento: W. RAFAEL GOMES e Débora Navas. Valores e disponibilidade sujeitos a confirmação.</p>
+<p class="note">Atendimento: W. Rafael Gomes e Débora Navas. Valores e disponibilidade sujeitos a confirmação.</p>
 </aside>
 </div></div>
 </main>
-<footer><div class="wrap footer-row"><div><strong class="footer-brand">PORTAL <span>BAURU</span> IMÓVEIS</strong><div class="footer-slogan">Conectando pessoas às oportunidades certas.</div></div><span>W. RAFAEL GOMES · CRECI 196.907-F &amp; Débora Navas · CRECI 196.899-F · Bauru/SP</span></div></footer>
-<div id="mobile-cta" class="mobile-cta hidden"><button id="mobile-contact" type="button">Agendar visita pelo WhatsApp</button></div>
+<footer><div class="wrap footer-row"><div><strong class="footer-brand">PORTAL <span>BAURU</span> IMÓVEIS</strong><div class="footer-slogan">Conectando pessoas às oportunidades certas.</div></div><span>W. Rafael Gomes · CRECI 196.907-F &amp; Débora Navas · CRECI 196.899-F · Bauru/SP</span></div></footer>
+<div id="mobile-cta" class="mobile-cta hidden">
+<button id="mobile-contact" class="mob-wa" type="button">WhatsApp</button>
+<button id="mobile-sim" class="mob-sim hidden" type="button">Simular</button>
+</div>
+
+<div id="grid-modal" class="grid-modal hidden" role="dialog" aria-label="Todas as fotografias do imóvel" aria-modal="true">
+<div class="grid-modal-head">
+<span id="grid-modal-title" class="grid-modal-title">Todas as fotos</span>
+<div class="grid-modal-controls">
+<button id="grid-video-btn" class="grid-modal-btn video hidden" type="button">▶ Vídeo</button>
+<button id="grid-close" class="grid-modal-btn" type="button" aria-label="Fechar galeria">Fechar ✕</button>
+</div>
+</div>
+<div class="grid-modal-body"><div id="grid-photos" class="grid-photos"></div></div>
+<div class="grid-modal-foot">
+<button id="grid-contact" class="grid-modal-cta" type="button">Gostei — Agendar visita pelo WhatsApp</button>
+</div>
+</div>
+
 <div id="lightbox" class="lightbox hidden" role="dialog" aria-label="Galeria de fotos" aria-modal="true">
-<button id="close" type="button" aria-label="Fechar galeria">Fechar ✕</button>
+<button id="close" type="button" aria-label="Fechar foto">Fechar ✕</button>
 <button id="prev" class="previous" type="button" aria-label="Foto anterior">❮</button>
 <img id="large" alt="Fotografia do imóvel">
 <button id="next" class="next" type="button" aria-label="Próxima foto">❯</button>
@@ -127,7 +171,7 @@ footer{background:#14253D;color:#F6F1EA;padding:28px 0;font-size:13px}.footer-ro
 </div>
 
 <div class="sim-overlay" id="sim-overlay" hidden>
-  <section class="sim-dialog" role="dialog" aria-modal="true" aria-labelledby="sim-title">
+  <section class="sim-dialog" id="sim-dialog" role="dialog" aria-modal="true" aria-labelledby="sim-title">
     <button type="button" class="sim-close" id="sim-close" aria-label="Fechar">×</button>
     <h2 id="sim-title">Pré-análise de financiamento</h2>
     <p class="sim-intro">Responda algumas perguntas para prepararmos sua simulação. Não é necessário enviar documentos agora.</p>
@@ -227,33 +271,196 @@ const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const id=params.get('id');
 const ref=['rafael','debora'].includes(params.get('ref'))?params.get('ref'):null;
-const listUrl=new URL('imoveis.html',location.href);
-if(ref)listUrl.searchParams.set('ref',ref);
-for(const x of ['home','all','back'])$(x).href=listUrl.href;
+const homeUrl=new URL('/',location.origin);
+const listUrl=new URL('/imoveis',location.origin);
+if(ref){homeUrl.searchParams.set('ref',ref);listUrl.searchParams.set('ref',ref)}
+$('home').href=homeUrl.href;
+$('all').href=listUrl.href;
+$('back').href=listUrl.href;
+
 const typeNames={apartamento:'Apartamento',casa:'Casa',sobrado:'Sobrado',terreno:'Terreno',chacara:'Chácara',comercial:'Comercial',outro:'Imóvel'};
 const money=v=>v===null||v===undefined||v===''?'Valor sob consulta':new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v)).replace(/[\u00a0\u202f]/g,' ');
 const node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
-const photos=[];let active=0;let lastFocus=null;
-function openPhoto(i){if(!photos.length)return;lastFocus=document.activeElement;active=(i+photos.length)%photos.length;$('large').src=photos[active];$('counter').textContent=`${active+1} de ${photos.length}`;$('lightbox').classList.remove('hidden');document.body.style.overflow='hidden';$('close').focus()}
-function changePhoto(i){if(!photos.length)return;active=(i+photos.length)%photos.length;$('large').src=photos[active];$('counter').textContent=`${active+1} de ${photos.length}`}
-function closePhoto(){$('lightbox').classList.add('hidden');document.body.style.overflow='';if(lastFocus?.focus)lastFocus.focus()}
-$('close').onclick=closePhoto;$('prev').onclick=()=>changePhoto(active-1);$('next').onclick=()=>changePhoto(active+1);
+
+const photos=[];let active=0;let lastFocus=null;let gridBuilt=false;let openVideoPlayer=null;
+function syncScrollLock(){
+  const locked=!$('lightbox').classList.contains('hidden')||!$('grid-modal').classList.contains('hidden')||!$('sim-overlay').hidden;
+  document.body.style.overflow=locked?'hidden':'';
+}
+function openPhoto(i){
+  if(!photos.length)return;
+  lastFocus=document.activeElement;
+  active=(i+photos.length)%photos.length;
+  $('large').src=photos[active];
+  $('counter').textContent=`${active+1} de ${photos.length}`;
+  $('lightbox').classList.remove('hidden');
+  syncScrollLock();
+  $('close').focus();
+}
+function changePhoto(i){
+  if(!photos.length)return;
+  active=(i+photos.length)%photos.length;
+  $('large').src=photos[active];
+  $('counter').textContent=`${active+1} de ${photos.length}`;
+}
+function closePhoto(){
+  $('lightbox').classList.add('hidden');
+  syncScrollLock();
+  if(lastFocus?.focus)lastFocus.focus();
+}
+function openGrid(title){
+  if(!photos.length)return;
+  if(!gridBuilt){
+    const root=$('grid-photos');root.replaceChildren();
+    photos.forEach((src,idx)=>{
+      const tile=node('button','grid-tile');
+      tile.type='button';
+      tile.setAttribute('aria-label',`Ampliar foto ${idx+1} de ${photos.length}`);
+      const img=node('img');img.src=src;img.loading='lazy';img.alt=`Fotografia ${idx+1}: ${title}`;
+      tile.append(img,node('span','grid-tile-num',String(idx+1)));
+      tile.onclick=()=>openPhoto(idx);
+      root.append(tile);
+    });
+    gridBuilt=true;
+  }
+  $('grid-modal-title').textContent=`${photos.length} ${photos.length===1?'fotografia':'fotografias'}`;
+  $('grid-modal').classList.remove('hidden');
+  syncScrollLock();
+  $('grid-close').focus();
+}
+function closeGrid(){
+  $('grid-modal').classList.add('hidden');
+  syncScrollLock();
+}
+$('close').onclick=closePhoto;
+$('prev').onclick=()=>changePhoto(active-1);
+$('next').onclick=()=>changePhoto(active+1);
+$('grid-close').onclick=closeGrid;
 $('lightbox').addEventListener('click',e=>{if(e.target===$('lightbox'))closePhoto()});
-document.addEventListener('keydown',e=>{if($('lightbox').classList.contains('hidden'))return;if(e.key==='Escape')closePhoto();if(e.key==='ArrowLeft')changePhoto(active-1);if(e.key==='ArrowRight')changePhoto(active+1)});
+
+/* Swipe no celular dentro do Lightbox */
+let touchX=0,touchY=0;
+$('lightbox').addEventListener('touchstart',e=>{if(e.changedTouches.length){touchX=e.changedTouches[0].screenX;touchY=e.changedTouches[0].screenY}},{passive:true});
+$('lightbox').addEventListener('touchend',e=>{
+  if(!e.changedTouches.length)return;
+  const dx=e.changedTouches[0].screenX-touchX,dy=e.changedTouches[0].screenY-touchY;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){changePhoto(dx<0?active+1:active-1)}
+},{passive:true});
+
+document.addEventListener('keydown',e=>{
+  if(!$('lightbox').classList.contains('hidden')){
+    if(e.key==='Escape')closePhoto();
+    if(e.key==='ArrowLeft')changePhoto(active-1);
+    if(e.key==='ArrowRight')changePhoto(active+1);
+    return;
+  }
+  if(!$('grid-modal').classList.contains('hidden')&&e.key==='Escape'){closeGrid();return}
+  if(!$('sim-overlay').hidden&&e.key==='Escape'){simClose()}
+});
+
 function addFeature(value,label){if(value===null||value===undefined||value==='')return;const d=node('div','feature');d.append(node('strong','',String(value)),node('small','',label));$('features').append(d)}
-function renderGallery(title){const g=$('gallery');if(!photos.length){g.append(node('div','no-photo','Fotografias em breve'));return}const main=node('img','main-photo');main.src=photos[0];main.alt=`Fotografia principal: ${title}`;main.tabIndex=0;main.setAttribute('role','button');main.setAttribute('aria-label','Ampliar fotografia principal');main.onclick=()=>openPhoto(0);main.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhoto(0)}};g.append(main);if(photos.length>1){const thumbs=node('div','thumbs');for(let i=1;i<Math.min(3,photos.length);i++){const b=node('button','thumb');b.type='button';b.setAttribute('aria-label',`Abrir foto ${i+1}`);const img=node('img');img.src=photos[i];img.alt=`Fotografia ${i+1}: ${title}`;img.loading='lazy';b.append(img);if(i===2&&photos.length>3)b.append(node('span','more',`+ ${photos.length-3} fotos`));b.onclick=()=>openPhoto(i);thumbs.append(b)}g.append(thumbs)}g.append(node('span','gallery-caption',photos.length===1?'1 fotografia':photos.length+' fotografias'));const view=node('button','gallery-view','Ver todas as fotos');view.type='button';view.onclick=()=>openPhoto(0);g.append(view)}
+function renderGallery(title,hasVideo){
+  const g=$('gallery');
+  if(!photos.length){g.append(node('div','no-photo','Fotografias em breve'));return}
+  const main=node('img','main-photo');
+  main.src=photos[0];main.alt=`Fotografia principal: ${title}`;main.tabIndex=0;
+  main.setAttribute('role','button');main.setAttribute('aria-label','Ampliar fotografia principal');
+  main.onclick=()=>openPhoto(0);
+  main.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhoto(0)}};
+  g.append(main);
+  if(photos.length>1){
+    const thumbs=node('div','thumbs');
+    for(let i=1;i<Math.min(3,photos.length);i++){
+      const b=node('button','thumb');b.type='button';
+      const isMore=i===2&&photos.length>3;
+      b.setAttribute('aria-label',isMore?'Ver todas as fotos':`Abrir foto ${i+1}`);
+      const img=node('img');img.src=photos[i];img.alt=`Fotografia ${i+1}: ${title}`;img.loading='lazy';
+      b.append(img);
+      if(isMore)b.append(node('span','more',`+ ${photos.length-3} fotos`));
+      b.onclick=()=>isMore?openGrid(title):openPhoto(i);
+      thumbs.append(b);
+    }
+    g.append(thumbs);
+  }
+  g.append(node('span','gallery-caption',photos.length===1?'1 fotografia':photos.length+' fotografias'));
+  const actions=node('div','gallery-actions');
+  if(hasVideo){
+    const vbtn=node('button','gallery-video-btn','▶ Vídeo');
+    vbtn.type='button';
+    vbtn.onclick=()=>{if(openVideoPlayer)openVideoPlayer();$('video-v2').scrollIntoView({behavior:'smooth',block:'start'})};
+    actions.append(vbtn);
+  }
+  const view=node('button','gallery-view',photos.length>1?`Ver todas as fotos (${photos.length})`:'Ampliar foto');
+  view.type='button';
+  view.onclick=()=>photos.length>1?openGrid(title):openPhoto(0);
+  actions.append(view);
+  g.append(actions);
+}
+
 const brokerPhone={rafael:'5514982329929',debora:'5514981306115'};
-function canonicalUrl(propertyId){const url=new URL('https://portalbauruimoveis.com.br/imovel.html');url.search='';url.hash='';url.searchParams.set('id',propertyId);return url.href}
-function brokerShareUrl(broker){const url=new URL('https://portalbauruimoveis.com.br/imovel.html');url.search='';url.hash='';url.searchParams.set('id',id);url.searchParams.set('ref',broker);return url.href}
+function canonicalUrl(propertyId){const url=new URL('https://portalbauruimoveis.com.br/imovel');url.search='';url.hash='';url.searchParams.set('id',propertyId);return url.href}
+function brokerShareUrl(broker){const url=new URL('https://portalbauruimoveis.com.br/imovel');url.search='';url.hash='';url.searchParams.set('id',id);url.searchParams.set('ref',broker);return url.href}
 function contactLink(p,broker){const url=brokerShareUrl(broker);const msg=`Olá! Vi o imóvel ${p.codigo||p.titulo||''} no Portal Bauru Imóveis e gostaria de saber mais e agendar uma visita. ${url}`;return `https://wa.me/${brokerPhone[broker]}?text=${encodeURIComponent(msg)}`}
 let contacting=false;
-async function openContact(p){if(contacting)return;contacting=true;const btn=$('contact'),mobile=$('mobile-contact');btn.textContent='Preparando atendimento...';mobile.textContent='Preparando atendimento...';mobile.disabled=true;btn.setAttribute('aria-disabled','true');try{let broker=ref;if(!broker){const {data,error}=await supabase.rpc('portal_proximo_corretor');if(error)throw error;if(!Object.prototype.hasOwnProperty.call(brokerPhone,data))throw new Error('Resposta inesperada do rodízio');broker=data}window.location.assign(contactLink(p,broker))}catch(e){console.error('Contato WhatsApp:',e);alert('Não foi possível preparar o WhatsApp agora. Tente novamente em instantes.')}finally{contacting=false;btn.textContent='Conversar pelo WhatsApp';mobile.textContent='Agendar visita pelo WhatsApp';mobile.disabled=false;btn.removeAttribute('aria-disabled')}}
+async function openContact(p){
+  if(contacting)return;
+  contacting=true;
+  const btn=$('contact'),mobile=$('mobile-contact'),gridBtn=$('grid-contact');
+  btn.textContent='Preparando atendimento...';mobile.textContent='Preparando...';gridBtn.textContent='Preparando atendimento...';
+  mobile.disabled=true;gridBtn.disabled=true;btn.setAttribute('aria-disabled','true');
+  try{
+    let broker=ref;
+    if(!broker){
+      const {data,error}=await supabase.rpc('portal_proximo_corretor');
+      if(error)throw error;
+      if(!Object.prototype.hasOwnProperty.call(brokerPhone,data))throw new Error('Resposta inesperada do rodízio');
+      broker=data;
+    }
+    window.location.assign(contactLink(p,broker));
+  }catch(e){
+    console.error('Contato WhatsApp:',e);
+    alert('Não foi possível preparar o WhatsApp agora. Tente novamente em instantes.');
+  }finally{
+    contacting=false;
+    btn.textContent='Conversar pelo WhatsApp';mobile.textContent='WhatsApp';gridBtn.textContent='Gostei — Agendar visita pelo WhatsApp';
+    mobile.disabled=false;gridBtn.disabled=false;btn.removeAttribute('aria-disabled');
+  }
+}
+
 function setMeta(selector,attribute,value){const element=document.querySelector(selector);if(element)element.setAttribute(attribute,value)}
 function cleanText(value){return String(value||'').replace(/\s+/g,' ').trim()}
-function prepareSEO(p){const type=typeNames[p.tipo]||'Imóvel';const purpose=p.finalidade==='locacao'?'para alugar':'à venda';const place=p.bairro?`no ${p.bairro}, em Bauru/SP`:'em Bauru/SP';const rawTitle=cleanText(p.titulo);const title=rawTitle?`${rawTitle} | Portal Bauru Imóveis`:`${type} ${purpose} ${place} | Portal Bauru Imóveis`;const characteristics=[p.quartos!=null?`${p.quartos} quarto(s)`:null,p.suites?`${p.suites} suíte(s)`:null,p.vagas!=null?`${p.vagas} vaga(s)`:null,p.area_privativa?`${Number(p.area_privativa).toLocaleString('pt-BR')} m²`:null].filter(Boolean).join(', ');const description=[`${type} ${purpose} ${place}.`,characteristics?`${characteristics}.`:null,p.preco!=null?`Valor: ${money(p.preco)}.`:null,p.descricao?cleanText(p.descricao):null].filter(Boolean).join(' ').slice(0,165).trim();const canonical=canonicalUrl(p.id);document.title=title;setMeta('#seo-description','content',description);setMeta('#og-title','content',title);setMeta('#og-description','content',description);setMeta('#og-url','content',canonical);let canonicalTag=document.querySelector('link[rel="canonical"]');if(!canonicalTag){canonicalTag=document.createElement('link');canonicalTag.rel='canonical';document.head.append(canonicalTag)}canonicalTag.href=canonical;if(photos.length){let image=document.querySelector('meta[property="og:image"]');if(!image){image=document.createElement('meta');image.setAttribute('property','og:image');document.head.append(image)}image.setAttribute('content',photos[0])}const realEstate={'@context':'https://schema.org','@type':'RealEstateListing','@id':canonical+'#anuncio',url:canonical,name:rawTitle||`${type} ${purpose} ${place}`,description:cleanText(p.descricao)||description,inLanguage:'pt-BR',mainEntity:{'@type':'Accommodation',name:rawTitle||`${type} em Bauru`,description:cleanText(p.descricao)||description,address:{'@type':'PostalAddress',addressLocality:'Bauru',addressRegion:'SP',addressCountry:'BR'},...(p.area_privativa?{floorSize:{'@type':'QuantitativeValue',value:Number(p.area_privativa),unitCode:'MTK'}}:{}),...(p.quartos!=null?{numberOfBedrooms:Number(p.quartos)}:{}),...(p.banheiros!=null?{numberOfBathroomsTotal:Number(p.banheiros)}:{}),...(photos.length?{image:photos}:{})},...(p.preco!=null?{offers:{'@type':'Offer',price:Number(p.preco),priceCurrency:'BRL',availability:p.situacao==='reservado'?'https://schema.org/LimitedAvailability':'https://schema.org/InStock',url:canonical}}:{}),publisher:{'@type':'Organization',name:'Portal Bauru Imóveis',url:'https://portalbauru.pages.dev/'}};if(p.bairro)realEstate.mainEntity.address.addressSubregion=p.bairro;const script=document.createElement('script');script.type='application/ld+json';script.id='property-structured-data';script.textContent=JSON.stringify(realEstate).replace(/</g,'\\u003c');document.head.append(script)}
+function prepareSEO(p){
+  const type=typeNames[p.tipo]||'Imóvel';
+  const purpose=p.finalidade==='locacao'?'para alugar':'à venda';
+  const place=p.bairro?`no ${p.bairro}, em Bauru/SP`:'em Bauru/SP';
+  const rawTitle=cleanText(p.titulo);
+  const title=rawTitle?`${rawTitle} | Portal Bauru Imóveis`:`${type} ${purpose} ${place} | Portal Bauru Imóveis`;
+  const characteristics=[p.quartos!=null?`${p.quartos} quarto(s)`:null,p.suites?`${p.suites} suíte(s)`:null,p.vagas!=null?`${p.vagas} vaga(s)`:null,p.area_privativa?`${Number(p.area_privativa).toLocaleString('pt-BR')} m²`:null].filter(Boolean).join(', ');
+  const description=[`${type} ${purpose} ${place}.`,characteristics?`${characteristics}.`:null,p.preco!=null?`Valor: ${money(p.preco)}.`:null,p.descricao?cleanText(p.descricao):null].filter(Boolean).join(' ').slice(0,165).trim();
+  const canonical=canonicalUrl(p.id);
+  document.title=title;
+  setMeta('#seo-description','content',description);
+  setMeta('#og-title','content',title);
+  setMeta('#og-description','content',description);
+  setMeta('#og-url','content',canonical);
+  let canonicalTag=document.querySelector('link[rel="canonical"]');
+  if(!canonicalTag){canonicalTag=document.createElement('link');canonicalTag.rel='canonical';document.head.append(canonicalTag)}
+  canonicalTag.href=canonical;
+  if(photos.length){
+    let image=document.querySelector('meta[property="og:image"]');
+    if(!image){image=document.createElement('meta');image.setAttribute('property','og:image');document.head.append(image)}
+    image.setAttribute('content',photos[0]);
+  }
+  const realEstate={'@context':'https://schema.org','@type':'RealEstateListing','@id':canonical+'#anuncio',url:canonical,name:rawTitle||`${type} ${purpose} ${place}`,description:cleanText(p.descricao)||description,inLanguage:'pt-BR',mainEntity:{'@type':'Accommodation',name:rawTitle||`${type} em Bauru`,description:cleanText(p.descricao)||description,address:{'@type':'PostalAddress',addressLocality:'Bauru',addressRegion:'SP',addressCountry:'BR'},...(p.area_privativa?{floorSize:{'@type':'QuantitativeValue',value:Number(p.area_privativa),unitCode:'MTK'}}:{}),...(p.quartos!=null?{numberOfBedrooms:Number(p.quartos)}:{}),...(p.banheiros!=null?{numberOfBathroomsTotal:Number(p.banheiros)}:{}),...(photos.length?{image:photos}:{})},...(p.preco!=null?{offers:{'@type':'Offer',price:Number(p.preco),priceCurrency:'BRL',availability:p.situacao==='reservado'?'https://schema.org/LimitedAvailability':'https://schema.org/InStock',url:canonical}}:{}),publisher:{'@type':'RealEstateAgent',name:'Portal Bauru Imóveis',url:'https://portalbauruimoveis.com.br/'}};
+  if(p.bairro)realEstate.mainEntity.address.addressSubregion=p.bairro;
+  document.getElementById('seo-structured-data')?.remove();
+  const old=document.getElementById('property-structured-data');
+  if(old)old.remove();
+  const script=document.createElement('script');script.type='application/ld+json';script.id='property-structured-data';script.textContent=JSON.stringify(realEstate).replace(/</g,'\\u003c');document.head.append(script);
+}
 
 /* Pré-análise em três etapas, integrada ao CRM */
-let simProperty=null,simStep=0,simSending=false,simFocus=null,simOverflow='';
+let simProperty=null,simStep=0,simSending=false,simFocus=null;
 const simYes=id=>$(id).value==='Sim';
 const simPartner=()=>['Casado(a)','União estável'].includes($('sim-civil').value);
 const simVal=id=>$(id).value.trim();
@@ -311,7 +518,6 @@ function simStepValid(n){
 function simOpen(){
   if(!simProperty)return;
   simFocus=document.activeElement;
-  simOverflow=document.body.style.overflow;
   $('sim-form').reset();
   $('sim-form').hidden=false;
   $('sim-result').hidden=true;
@@ -320,19 +526,19 @@ function simOpen(){
   $('sim-feedback').textContent='';
   simDependencies();
   $('sim-overlay').hidden=false;
-  document.body.style.overflow='hidden';
+  syncScrollLock();
   simShowStep(0);$('sim-name').focus();
 }
 function simClose(){
   if(simSending)return;
   $('sim-overlay').hidden=true;
-  document.body.style.overflow=simOverflow;
+  syncScrollLock();
   simFocus?.focus?.();
 }
 $('simulation').onclick=simOpen;
+$('mobile-sim').onclick=simOpen;
 $('sim-close').onclick=simClose;
 $('sim-overlay').addEventListener('click',e=>{if(e.target===$('sim-overlay'))simClose()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sim-overlay').hidden)simClose()});
 $('sim-back').onclick=()=>simShowStep(Math.max(0,simStep-1));
 $('sim-next').onclick=()=>{if(simStepValid(simStep))simShowStep(Math.min(2,simStep+1))};
 function simMoney(value){return money(value||0)}
@@ -421,16 +627,98 @@ function youtubeIdV2(value){
 }
 async function enhanceV2(p){
  const video=youtubeIdV2(p.youtube_url);
- if(video){const panel=$('video-v2'),box=$('video-box-v2');const b=node('button','btn secondary','Assistir ao vídeo');b.type='button';b.onclick=()=>{const frame=node('iframe','v2-media');frame.src='https://www.youtube-nocookie.com/embed/'+video;frame.title='Vídeo do imóvel';frame.allow='accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(frame)};box.append(b);const a=node('a','v2-link','Abrir no YouTube');a.href='https://www.youtube.com/watch?v='+video;a.target='_blank';a.rel='noopener noreferrer';box.append(a);panel.classList.remove('hidden')}
+ if(video){
+   const panel=$('video-v2'),box=$('video-box-v2');
+   const b=node('button','btn secondary','Assistir ao vídeo');b.type='button';
+   const mount=()=>{
+     if(box.querySelector('iframe'))return;
+     const frame=node('iframe','v2-media');
+     frame.src='https://www.youtube-nocookie.com/embed/'+video;
+     frame.title='Vídeo do imóvel';
+     frame.allow='accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+     frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
+     b.replaceWith(frame);
+   };
+   b.onclick=mount;
+   openVideoPlayer=mount;
+   $('grid-video-btn').classList.remove('hidden');
+   $('grid-video-btn').onclick=()=>{closeGrid();mount();panel.scrollIntoView({behavior:'smooth',block:'start'})};
+   box.append(b);
+   const a=node('a','v2-link','Abrir no YouTube');a.href='https://www.youtube.com/watch?v='+video;a.target='_blank';a.rel='noopener noreferrer';box.append(a);
+   panel.classList.remove('hidden');
+ }
  if(p.mapa_modo==='aproximado'&&p.bairro){const area=String(p.bairro).trim()+', Bauru, SP, Brasil';const box=$('map-box-v2');const b=node('button','btn secondary','Visualizar mapa da região');b.type='button';b.onclick=()=>{const f=node('iframe','v2-map');f.title='Mapa aproximado do bairro';f.loading='lazy';f.referrerPolicy='no-referrer';f.src='https://maps.google.com/maps?q='+encodeURIComponent(area)+'&z=13&output=embed';b.replaceWith(f)};box.append(b);const a=node('a','v2-link','Abrir região no Google Maps');a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(area);a.target='_blank';a.rel='noopener noreferrer';box.append(a);$('map-v2').classList.remove('hidden')}
  if(p.condominio!=null)addFeature(money(p.condominio),'Condomínio');if(p.iptu!=null)addFeature(money(p.iptu),'IPTU');if(p.andar)addFeature(p.andar,'Andar');
  // Only published, available or reserved listings of the same type.
  const {data,error}=await supabase.from('imoveis').select('id,titulo,preco,bairro').eq('publicado',true).eq('finalidade','venda').eq('tipo',p.tipo).in('situacao',['disponivel','reservado']).neq('id',p.id).order('atualizado_em',{ascending:false}).limit(4);
  if(error||!data?.length)return;
  const {data:relatedPhotos}=await supabase.from('imovel_fotos').select('imovel_id,caminho,ordem').in('imovel_id',data.map(x=>x.id)).order('ordem',{ascending:true});const covers=new Map();for(const f of relatedPhotos||[])if(!covers.has(f.imovel_id)&&f.caminho)covers.set(f.imovel_id,f.caminho);
- const root=$('related-box-v2');for(const item of data){const a=node('a');const url=new URL('https://portalbauruimoveis.com.br/imovel.html');url.searchParams.set('id',item.id);if(ref)url.searchParams.set('ref',ref);a.href=url.href;const path=covers.get(item.id);if(path){const img=node('img');img.src=supabase.storage.from('portal-imoveis').getPublicUrl(path).data.publicUrl;img.alt='Foto do imóvel';img.loading='lazy';img.onerror=()=>img.remove();a.append(img)}a.append(node('strong','',item.titulo||'Imóvel em Bauru'),node('small','',item.bairro||'Bauru/SP'),node('span','',money(item.preco)));root.append(a)}$('related-v2').classList.remove('hidden');
+ const root=$('related-box-v2');for(const item of data){const a=node('a');const url=new URL('https://portalbauruimoveis.com.br/imovel');url.searchParams.set('id',item.id);if(ref)url.searchParams.set('ref',ref);a.href=url.href;const path=covers.get(item.id);if(path){const img=node('img');img.src=supabase.storage.from('portal-imoveis').getPublicUrl(path).data.publicUrl;img.alt='Foto do imóvel';img.loading='lazy';img.onerror=()=>img.remove();a.append(img)}a.append(node('strong','',item.titulo||'Imóvel em Bauru'),node('small','',item.bairro||'Bauru/SP'),node('span','',money(item.preco)));root.append(a)}$('related-v2').classList.remove('hidden');
 }
-async function load(){try{if(!id||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))throw new Error('Link do imóvel inválido. Volte à lista e escolha um imóvel.');const {data:p,error}=await supabase.from('imoveis').select('id,codigo,titulo,descricao,finalidade,tipo,empreendimento,preco,bairro,area_privativa,quartos,suites,banheiros,vagas,situacao,selo,aceita_financiamento,aceita_fgts,publicado,mostrar_empreendimento,mostrar_rua,rua_publica,youtube_url,mapa_modo,condominio,iptu,andar').eq('id',id).eq('publicado',true).single();if(error||!p)throw new Error('Este imóvel não está disponível para consulta pública.');if(['vendido','alugado'].includes(String(p.situacao||'').toLowerCase()))throw new Error('Este imóvel não está mais disponível.');if(String(p.finalidade||'').toLowerCase()!=='venda')throw new Error('Este imóvel não está disponível para compra.');if(p.mostrar_empreendimento===false)p.empreendimento=null;simProperty=p;const {data:items,error:photoError}=await supabase.from('imovel_fotos').select('caminho,ordem').eq('imovel_id',id).order('ordem',{ascending:true});if(photoError)console.warn('Fotos:',photoError.message);for(const item of items||[]){if(item.caminho)photos.push(supabase.storage.from('portal-imoveis').getPublicUrl(item.caminho).data.publicUrl)}const displayTitle=p.titulo||[typeNames[p.tipo]||'Imóvel',p.empreendimento].filter(Boolean).join(' no ');$('title').textContent=displayTitle;$('location').textContent=[p.empreendimento,p.mostrar_rua?p.rua_publica:null,p.bairro,'Bauru/SP'].filter(Boolean).join(' • ');prepareSEO(p);if(p.selo&&p.selo!=='nenhum')$('badge').append(node('span','tag',({novidade:'Novidade',oportunidade:'Oportunidade',preco_reduzido:'Preço reduzido',destaque:'Destaque',exclusivo:'Exclusivo'})[p.selo]||p.selo));renderGallery(displayTitle);addFeature(p.area_privativa?Number(p.area_privativa).toLocaleString('pt-BR')+' m²':null,'Área privativa');addFeature(p.quartos,'Quartos');addFeature(p.suites,'Suítes');addFeature(p.banheiros,'Banheiros');addFeature(p.vagas,'Vagas');addFeature(typeNames[p.tipo]||p.tipo,'Tipo');if(p.descricao)$('description').textContent=p.descricao;else $('description-panel').classList.add('hidden');const extras=[];if(p.aceita_financiamento===true)extras.push('Aceita financiamento');if(p.aceita_fgts===true)extras.push('Aceita FGTS');if(p.situacao==='reservado')extras.push('Imóvel reservado: consulte disponibilidade');if(!extras.length)extras.push('Consulte condições e disponibilidade com nossa equipe.');for(const extra of extras)$('extra').append(node('span','extra-item',extra));$('deal').textContent=p.finalidade==='locacao'?'Valor de locação':'Valor de venda';$('price').textContent=money(p.preco);$('code').textContent=p.codigo||'Não informado';if(p.finalidade==='venda')$('simulation').classList.remove('hidden');$('contact').addEventListener('click',e=>{e.preventDefault();openContact(p)});$('mobile-cta').classList.remove('hidden');$('mobile-contact').addEventListener('click',()=>openContact(p));async function copyBrokerLink(broker){const url=brokerShareUrl(broker);const feedback=$('share-feedback');try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);feedback.textContent='Link de '+(broker==='rafael'?'Rafael':'Débora')+' copiado!'}else{window.prompt('Copie o link:',url);feedback.textContent='Confira o link para compartilhar.'}}catch(e){window.prompt('Copie o link:',url);feedback.textContent='Confira o link para compartilhar.'}}$('copy-rafael').addEventListener('click',()=>copyBrokerLink('rafael'));$('copy-debora').addEventListener('click',()=>copyBrokerLink('debora'));$('share').onclick=async()=>{const url=location.href;try{if(navigator.share)await navigator.share({title:document.title,url});else if(navigator.clipboard){await navigator.clipboard.writeText(url);$('share').textContent='Link copiado!'}else prompt('Copie o link:',url)}catch(e){if(e.name!=='AbortError')prompt('Copie o link:',url)}};$('status').classList.add('hidden');$('content').classList.remove('hidden');enhanceV2(p).catch(e=>console.warn('Recursos adicionais:',e))}catch(e){$('status').textContent=e.message||'Não foi possível carregar o imóvel.';console.error(e)}}
+
+function formatVerifiedDate(v){
+  if(!v)return null;
+  const d=new Date(v);
+  if(Number.isNaN(d.getTime()))return null;
+  return d.toLocaleDateString('pt-BR');
+}
+
+async function load(){
+  try{
+    if(!id||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))throw new Error('Link do imóvel inválido. Volte à lista e escolha um imóvel.');
+    const selectCols='id,codigo,titulo,descricao,finalidade,tipo,empreendimento,preco,bairro,area_privativa,quartos,suites,banheiros,vagas,situacao,selo,aceita_financiamento,aceita_fgts,publicado,mostrar_empreendimento,mostrar_rua,rua_publica,youtube_url,mapa_modo,condominio,iptu,andar,disponibilidade_confirmada_em';
+    const {data:p,error}=await supabase.from('imoveis').select(selectCols).eq('id',id).eq('publicado',true).single();
+    if(error||!p)throw new Error('Este imóvel não está disponível para consulta pública.');
+    if(['vendido','alugado'].includes(String(p.situacao||'').toLowerCase()))throw new Error('Este imóvel não está mais disponível.');
+    if(String(p.finalidade||'').toLowerCase()!=='venda')throw new Error('Este imóvel não está disponível para compra.');
+    if(p.mostrar_empreendimento===false)p.empreendimento=null;
+    simProperty=p;
+    const {data:items,error:photoError}=await supabase.from('imovel_fotos').select('caminho,ordem').eq('imovel_id',id).order('ordem',{ascending:true});
+    if(photoError)console.warn('Fotos:',photoError.message);
+    for(const item of items||[]){if(item.caminho)photos.push(supabase.storage.from('portal-imoveis').getPublicUrl(item.caminho).data.publicUrl)}
+    const displayTitle=p.titulo||[typeNames[p.tipo]||'Imóvel',p.empreendimento].filter(Boolean).join(' no ');
+    $('title').textContent=displayTitle;
+    $('location').textContent=[p.empreendimento,p.mostrar_rua?p.rua_publica:null,p.bairro,'Bauru/SP'].filter(Boolean).join(' • ');
+    prepareSEO(p);
+    if(p.selo&&p.selo!=='nenhum')$('badge').append(node('span','tag',({novidade:'Novidade',oportunidade:'Oportunidade',preco_reduzido:'Preço reduzido',destaque:'Destaque',exclusivo:'Exclusivo'})[p.selo]||p.selo));
+    const verified=formatVerifiedDate(p.disponibilidade_confirmada_em);
+    if(verified)$('badge').append(node('span','tag-verified',`✓ Disponibilidade confirmada em ${verified}`));
+    const hasVideo=Boolean(youtubeIdV2(p.youtube_url));
+    renderGallery(displayTitle,hasVideo);
+    addFeature(p.area_privativa?Number(p.area_privativa).toLocaleString('pt-BR')+' m²':null,'Área privativa');
+    addFeature(p.quartos,'Quartos');
+    addFeature(p.suites,'Suítes');
+    addFeature(p.banheiros,'Banheiros');
+    addFeature(p.vagas,'Vagas');
+    addFeature(typeNames[p.tipo]||p.tipo,'Tipo');
+    if(p.descricao)$('description').textContent=p.descricao;
+    else $('description-panel').classList.add('hidden');
+    const extras=[];
+    if(p.aceita_financiamento===true)extras.push('Aceita financiamento');
+    if(p.aceita_fgts===true)extras.push('Aceita FGTS');
+    if(p.situacao==='reservado')extras.push('Imóvel reservado: consulte disponibilidade');
+    if(!extras.length)extras.push('Consulte condições e disponibilidade com nossa equipe.');
+    for(const extra of extras)$('extra').append(node('span','extra-item',extra));
+    $('deal').textContent=p.finalidade==='locacao'?'Valor de locação':'Valor de venda';
+    $('price').textContent=money(p.preco);
+    $('code').textContent=p.codigo||'Não informado';
+    if(p.finalidade==='venda'){$('simulation').classList.remove('hidden');$('mobile-sim').classList.remove('hidden')}
+    $('contact').addEventListener('click',e=>{e.preventDefault();openContact(p)});
+    $('mobile-cta').classList.remove('hidden');
+    $('mobile-contact').addEventListener('click',()=>openContact(p));
+    $('grid-contact').addEventListener('click',()=>openContact(p));
+    async function copyBrokerLink(broker){const url=brokerShareUrl(broker);const feedback=$('share-feedback');try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);feedback.textContent='Link de '+(broker==='rafael'?'Rafael':'Débora')+' copiado!'}else{window.prompt('Copie o link:',url);feedback.textContent='Confira o link para compartilhar.'}}catch(e){window.prompt('Copie o link:',url);feedback.textContent='Confira o link para compartilhar.'}}
+    $('copy-rafael').addEventListener('click',()=>copyBrokerLink('rafael'));
+    $('copy-debora').addEventListener('click',()=>copyBrokerLink('debora'));
+    $('share').onclick=async()=>{const url=location.href;try{if(navigator.share)await navigator.share({title:document.title,url});else if(navigator.clipboard){await navigator.clipboard.writeText(url);$('share').textContent='Link copiado!'}else prompt('Copie o link:',url)}catch(e){if(e.name!=='AbortError')prompt('Copie o link:',url)}};
+    $('status').classList.add('hidden');
+    $('content').classList.remove('hidden');
+    enhanceV2(p).catch(e=>console.warn('Recursos adicionais:',e));
+  }catch(e){
+    $('status').textContent=e.message||'Não foi possível carregar o imóvel.';
+    console.error(e);
+  }
+}
 if(new URLSearchParams(location.search).get('equipe')==='1'){
  const panel=document.querySelector('.broker-share');
  if(panel)panel.style.display='block';
