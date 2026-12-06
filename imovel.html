@@ -24,7 +24,6 @@ header{background:#14253D;color:#fff}.wrap{max-width:1160px;margin:auto;padding:
 h1{font-size:clamp(27px,4vw,42px);line-height:1.13;margin:10px 0;letter-spacing:-.04em}.subtitle{color:#637082;font-size:15px;margin-bottom:22px;line-height:1.5}
 .badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tag{display:inline-block;padding:7px 12px;background:#F85F08;color:white;border-radius:50px;font-size:11px;font-weight:850;letter-spacing:.04em;text-transform:uppercase}
-.tag-verified{display:inline-block;padding:7px 12px;background:#E8F6EE;color:#146C3C;border:1px solid #BFE3CE;border-radius:50px;font-size:11px;font-weight:800}
 .gallery{display:grid;grid-template-columns:2fr 1fr;gap:8px;height:470px;overflow:hidden;border-radius:18px;background:#DFE2E3;position:relative;box-shadow:0 12px 34px #14253D16}
 .main-photo,.thumb img{width:100%;height:100%;object-fit:cover;display:block}.main-photo{cursor:pointer;min-width:0}.thumbs{display:grid;grid-template-rows:1fr 1fr;gap:8px;min-height:0}.thumb{position:relative;overflow:hidden;cursor:pointer;border:0;padding:0;background:#DFE2E3;min-height:0}.thumb img{transition:transform .25s}.thumb:hover img{transform:scale(1.025)}.more{position:absolute;inset:0;display:grid;place-items:center;background:#14253d99;color:#fff;font-weight:850;font-size:18px}.no-photo{display:grid;place-items:center;background:#E2E4E3;color:#657181;text-align:center;padding:24px;grid-column:1/-1}
 .gallery-caption{position:absolute;left:14px;bottom:14px;background:#14253DD9;color:white;padding:9px 12px;border-radius:9px;font-size:12px;font-weight:700;pointer-events:none}
@@ -656,17 +655,10 @@ async function enhanceV2(p){
  const root=$('related-box-v2');for(const item of data){const a=node('a');const url=new URL('https://portalbauruimoveis.com.br/imovel');url.searchParams.set('id',item.id);if(ref)url.searchParams.set('ref',ref);a.href=url.href;const path=covers.get(item.id);if(path){const img=node('img');img.src=supabase.storage.from('portal-imoveis').getPublicUrl(path).data.publicUrl;img.alt='Foto do imóvel';img.loading='lazy';img.onerror=()=>img.remove();a.append(img)}a.append(node('strong','',item.titulo||'Imóvel em Bauru'),node('small','',item.bairro||'Bauru/SP'),node('span','',money(item.preco)));root.append(a)}$('related-v2').classList.remove('hidden');
 }
 
-function formatVerifiedDate(v){
-  if(!v)return null;
-  const d=new Date(v);
-  if(Number.isNaN(d.getTime()))return null;
-  return d.toLocaleDateString('pt-BR');
-}
-
 async function load(){
   try{
     if(!id||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))throw new Error('Link do imóvel inválido. Volte à lista e escolha um imóvel.');
-    const selectCols='id,codigo,titulo,descricao,finalidade,tipo,empreendimento,preco,bairro,area_privativa,quartos,suites,banheiros,vagas,situacao,selo,aceita_financiamento,aceita_fgts,publicado,mostrar_empreendimento,mostrar_rua,rua_publica,youtube_url,mapa_modo,condominio,iptu,andar,disponibilidade_confirmada_em';
+    const selectCols='id,codigo,titulo,descricao,finalidade,tipo,empreendimento,preco,bairro,area_privativa,quartos,suites,banheiros,vagas,situacao,selo,aceita_financiamento,aceita_fgts,publicado,mostrar_empreendimento,mostrar_rua,rua_publica,youtube_url,mapa_modo,condominio,iptu,andar';
     const {data:p,error}=await supabase.from('imoveis').select(selectCols).eq('id',id).eq('publicado',true).single();
     if(error||!p)throw new Error('Este imóvel não está disponível para consulta pública.');
     if(['vendido','alugado'].includes(String(p.situacao||'').toLowerCase()))throw new Error('Este imóvel não está mais disponível.');
@@ -681,8 +673,6 @@ async function load(){
     $('location').textContent=[p.empreendimento,p.mostrar_rua?p.rua_publica:null,p.bairro,'Bauru/SP'].filter(Boolean).join(' • ');
     prepareSEO(p);
     if(p.selo&&p.selo!=='nenhum')$('badge').append(node('span','tag',({novidade:'Novidade',oportunidade:'Oportunidade',preco_reduzido:'Preço reduzido',destaque:'Destaque',exclusivo:'Exclusivo'})[p.selo]||p.selo));
-    const verified=formatVerifiedDate(p.disponibilidade_confirmada_em);
-    if(verified)$('badge').append(node('span','tag-verified',`✓ Disponibilidade confirmada em ${verified}`));
     const hasVideo=Boolean(youtubeIdV2(p.youtube_url));
     renderGallery(displayTitle,hasVideo);
     addFeature(p.area_privativa?Number(p.area_privativa).toLocaleString('pt-BR')+' m²':null,'Área privativa');
