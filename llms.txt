@@ -1,0 +1,16 @@
+# Portal Bauru Imóveis
+
+> Portal imobiliário especializado na compra e venda de imóveis residenciais e comerciais em Bauru, São Paulo (SP), Brasil.
+
+## Sobre o Portal
+O Portal Bauru Imóveis (https://portalbauruimoveis.com.br/) reúne casas, apartamentos, sobrados, terrenos, chácaras e imóveis comerciais à venda em Bauru/SP, com atendimento direto e suporte completo até a escritura.
+
+## Corretores Responsáveis
+- W. Rafael Gomes — Corretor de Imóveis (CRECI-SP 196.907-F)
+- Débora Navas — Corretora de Imóveis (CRECI-SP 196.899-F)
+
+## Páginas Principais
+- [Página Inicial](https://portalbauruimoveis.com.br/): Busca rápida de imóveis por bairro, condomínio, tipo e faixa de preço em Bauru.
+- [Imóveis à Venda em Bauru](https://portalbauruimoveis.com.br/imoveis.html): Catálogo completo de oportunidades disponíveis em Bauru/SP.
+- [Residenciais em Bauru](https://portalbauruimoveis.com.br/residencial.html): Guia de condomínios e residenciais da cidade.
+- [Anuncie seu Imóvel](https://portalbauruimoveis.com.br/anuncie.html): Cadastro para proprietários que desejam vender imóveis em Bauru.
