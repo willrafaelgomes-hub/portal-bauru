@@ -1,66 +1,33 @@
+const CACHE_NAME = 'portal-bauru-v2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(fetch(event.request));
 });
 
 self.addEventListener('push', (event) => {
-  let data = {};
-
-  try {
-    data = event.data ? event.data.json() : {};
-  } catch (error) {
-    data = {};
-  }
-
-  const title = data.title || data.titulo || 'Portal Bauru';
-
-  const options = {
-    body: data.body || data.corpo || 'Você tem uma nova notificação.',
-    icon: '/icon-192.png',
-    badge: '/icon-192.png',
-    tag: data.tag || `portal-bauru-${Date.now()}`,
-    renotify: true,
-    data: {
-      url: data.url || '/crm.html'
-    }
-  };
-
+  const data = event.data ? event.data.json() : {};
   event.waitUntil(
-    self.registration.showNotification(title, options)
+    self.registration.showNotification(data.title || 'Portal Bauru Imóveis', {
+      body: data.body || 'Nova atualização no Portal Bauru Imóveis.',
+      icon: '/logo.svg'
+    })
   );
 });
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-
-  const destination = new URL(
-    event.notification.data?.url || '/crm.html',
-    self.location.origin
-  );
-
-  if (destination.origin !== self.location.origin) {
-    return;
-  }
-
-  event.waitUntil(
-    (async () => {
-      const windows = await self.clients.matchAll({
-        type: 'window',
-        includeUncontrolled: true
-      });
-
-      for (const client of windows) {
-        if ('focus' in client) {
-          await client.navigate(destination.href);
-          return client.focus();
-        }
-      }
-
-      return self.clients.openWindow(destination.href);
-    })()
-  );
+  event.waitUntil(clients.openWindow(event.notification.data?.url || '/'));
 });
