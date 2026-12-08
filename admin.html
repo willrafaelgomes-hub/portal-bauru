@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#14253D">
 <title>Portal Bauru Imóveis | Administração</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="/manifest-admin.json">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/logo.svg">
 <style>
 :root{font-family:Arial,Helvetica,sans-serif;color:#14253D;background:#F6F1EA}
 *{box-sizing:border-box}body{margin:0}a{color:inherit}
@@ -522,6 +526,11 @@ $('aplicarCondominioV2').onclick=()=>{const c=condoMatchV2();if(!c){inform('Resi
 async function linkCondominioV2(p){const nome=p.empreendimento?.trim();if(!nome){p.condominio_id=null;return}let c=condoMatchV2();if(!c&&$('guardarCondominioV2').checked){const {data,error}=await supabase.from('portal_condominios').insert({nome,cep:p.cep,logradouro:p.logradouro,bairro:p.bairro,cidade:p.cidade,uf:p.estado,infraestrutura:Object.fromEntries(sharedKeysV2.filter(k=>p.detalhes?.[k]).map(k=>[k,p.detalhes[k]]))}).select().single();if(error)throw error;c=data;await refreshCondosV2()}p.condominio_id=c?.id??null}
 $('filtroV2').onchange=render;
 buildGroups();updateType();check();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js');
+}
 </script>
 </body>
 </html>
