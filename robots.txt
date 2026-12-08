@@ -1,12 +1,25 @@
-
 User-agent: *
 Allow: /
-Disallow: /admin.html
-Disallow: /admin-backup.html
-Disallow: /crm.html
-Disallow: /pesquisas-admin.html
-Disallow: /residenciais-admin.html
-Disallow: /visitas-admin.html
-Disallow: /teste-notificacao.html
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
 
 Sitemap: https://portalbauruimoveis.com.br/sitemap.xml
