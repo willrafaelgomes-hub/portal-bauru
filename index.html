@@ -586,4 +586,722 @@ footer{padding:28px 0;background:var(--escuro);color:#FFFFFF}
 
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-const supabase = createClient('
+const supabase = createClient('https://dtkszimtovtqdojjpqsy.supabase.co', 'sb_publishable_sLtgD3fLRhSkrNWd_3M5Ww_a7q4gxJi');
+
+const parameters = new URLSearchParams(location.search);
+const urlRef = parameters.get('ref')?.toLowerCase();
+if (urlRef === 'rafael' || urlRef === 'debora') {
+  try { sessionStorage.setItem('portal_bauru_ref', urlRef); } catch (_) {}
+}
+let savedRef = null;
+try { savedRef = sessionStorage.getItem('portal_bauru_ref'); } catch (_) {}
+const corretor = ['rafael', 'debora'].includes(urlRef) ? urlRef : (['rafael', 'debora'].includes(savedRef) ? savedRef : null);
+
+const BROKERS = {
+  rafael: { nome: 'Rafael', whatsapp: '5514982329929' },
+  debora: { nome: 'Débora', whatsapp: '5514981306115' }
+};
+
+function createLink(page, filters = {}) {
+  const url = new URL(page, location.origin);
+  if (corretor) url.searchParams.set('ref', corretor);
+  for (const [key, value] of Object.entries(filters)) {
+    if (value !== null && value !== undefined && value !== '') url.searchParams.set(key, String(value));
+  }
+  return url.href;
+}
+
+document.getElementById('homeLink').href = createLink('/');
+document.getElementById('menuProperties').href = createLink('/imoveis', { finalidade: 'venda' });
+document.getElementById('menuAdvertise').href = createLink('/anuncie');
+document.getElementById('menuCuradoria').href = createLink('/imoveis', { personalizada: 1 });
+document.getElementById('menuSimulador').href = createLink('/simulador');
+document.getElementById('stripVenda').href = createLink('/imoveis', { finalidade: 'venda' });
+document.getElementById('stripCuradoria').href = createLink('/imoveis', { personalizada: 1 });
+document.getElementById('allLink').href = createLink('/imoveis', { finalidade: 'venda' });
+document.getElementById('curationBtn').href = createLink('/imoveis', { personalizada: 1 });
+document.getElementById('simLink').href = createLink('/simulador');
+document.getElementById('advertiseCta').href = createLink('/anuncie');
+document.getElementById('residenciaisLink').href = createLink('/residencial.html');
+
+async function openWhatsApp(e) {
+  e.preventDefault();
+  let broker = corretor;
+  if (!broker) {
+    try {
+      const { data } = await supabase.rpc('portal_proximo_corretor');
+      if (BROKERS[data]) broker = data;
+    } catch (_) {}
+  }
+  const dest = BROKERS[broker || 'rafael'];
+  const msg = `Olá ${dest.nome}! Vim pelo Portal Bauru Imóveis e gostaria de conversar sobre um imóvel em Bauru.`;
+  window.open(`https://wa.me/${dest.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+}
+document.getElementById('menuWhatsApp').addEventListener('click', openWhatsApp);
+document.getElementById('advisorWhatsApp').addEventListener('click', openWhatsApp);
+
+const menuButton = document.getElementById('menuButton');
+const mainMenu = document.getElementById('mainMenu');
+menuButton.addEventListener('click', () => {
+  const isOpen = mainMenu.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded', String(isOpen));
+  menuButton.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+});
+
+document.getElementById('searchForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const filters = { finalidade: 'venda' };
+  for (const id of ['busca', 'tipo', 'preco']) {
+    const value = document.getElementById(id).value.trim();
+    if (value) filters[id] = value;
+  }
+  location.href = createLink('/imoveis', filters);
+});
+
+/* FAVORITOS, HISTÓRICO LOCAL E CONTROLE DE SESSÃO */
+const FAV_KEY = 'portal_bauru_favoritos';
+const VIEWED_KEY = 'portal_bauru_vistos';
+const SESSION_ORDER_KEY = 'portal_bauru_vitrine_sessao_v1';
+const RECENT_TOP_KEY = 'portal_bauru_vitrine_recent_top_v1';
+
+function readJson(storage, key, fallback) {
+  try {
+    const raw = JSON.parse(storage.getItem(key) || 'null');
+    return raw !== null ? raw : fallback;
+  } catch (_) { return fallback; }
+}
+function writeJson(storage, key, value) {
+  try { storage.setItem(key, JSON.stringify(value)); } catch (_) {}
+}
+
+let favorites = new Set((readJson(localStorage, FAV_KEY, []) || []).map(String));
+function updateFavBadge() {
+  const badge = document.getElementById('favCount');
+  if (badge) badge.textContent = String(favorites.size);
+}
+function toggleFavorite(id) {
+  const strId = String(id);
+  if (favorites.has(strId)) favorites.delete(strId);
+  else favorites.add(strId);
+  writeJson(localStorage, FAV_KEY, [...favorites]);
+  updateFavBadge();
+}
+function recordViewed(id) {
+  const strId = String(id);
+  const current = (readJson(localStorage, VIEWED_KEY, []) || []).map(String).filter(x => x !== strId);
+  current.unshift(strId);
+  writeJson(localStorage, VIEWED_KEY, current.slice(0, 8));
+}
+
+/* ============================================================================
+   VITRINE INTELIGENTE: PRIORIDADES TEMPORÁRIAS, INTERCALAÇÃO E DIVERSIDADE
+   - Recém-cadastrados: 7 dias ("Novidade")
+   - Redução real de preço: 5 dias ("Preço reduzido")
+   - Atualizações relevantes: 3 dias ("Atualizado")
+   - Sem destaque manual permanente; todos os selos expiram automaticamente
+   - Quantidade de fotos não gera prioridade (apenas sem foto fica no final)
+   ============================================================================ */
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function getDaysSince(dateStr) {
+  if (!dateStr) return Infinity;
+  const ts = Date.parse(dateStr);
+  if (Number.isNaN(ts)) return Infinity;
+  return Math.max(0, (Date.now() - ts) / DAY_MS);
+}
+
+function getPropertyStatus(p) {
+  const selo = String(p.selo || '').toLowerCase().trim();
+  const daysCreated = getDaysSince(p.criado_em);
+  const daysPriceReduced = getDaysSince(p.preco_reduzido_em);
+  const daysRelevantUpdate = getDaysSince(p.atualizado_relevante_em);
+  const daysManualSelo = getDaysSince(p.selo_definido_em);
+
+  if (daysCreated <= 7) {
+    return { type: 'novidade', label: 'Novidade', cls: 'badge-novidade' };
+  }
+  if (selo === 'novidade') {
+    const refDays = p.selo_definido_em ? daysManualSelo : daysCreated;
+    if (refDays <= 7) return { type: 'novidade', label: 'Novidade', cls: 'badge-novidade' };
+  }
+
+  if (daysPriceReduced <= 5) {
+    return { type: 'reduzido', label: 'Preço reduzido', cls: 'badge-reduzido' };
+  }
+  if (selo === 'preco_reduzido') {
+    const refDays = p.preco_reduzido_em ? daysPriceReduced : (p.selo_definido_em ? daysManualSelo : getDaysSince(p.atualizado_em));
+    if (refDays <= 5) return { type: 'reduzido', label: 'Preço reduzido', cls: 'badge-reduzido' };
+  }
+
+  if (daysRelevantUpdate <= 3) {
+    return { type: 'atualizado', label: 'Atualizado', cls: 'badge-atualizado' };
+  }
+  const hasDistinctGenericUpdate = !p.atualizado_relevante_em && p.atualizado_em && p.criado_em &&
+    Math.abs(Date.parse(p.atualizado_em) - Date.parse(p.criado_em)) > 3600000 &&
+    selo !== 'preco_reduzido' && selo !== 'destaque';
+  if (hasDistinctGenericUpdate && getDaysSince(p.atualizado_em) <= 3) {
+    return { type: 'atualizado', label: 'Atualizado', cls: 'badge-atualizado' };
+  }
+  if (selo === 'atualizado') {
+    const refDays = p.atualizado_relevante_em ? daysRelevantUpdate : (p.selo_definido_em ? daysManualSelo : getDaysSince(p.atualizado_em));
+    if (refDays <= 3) return { type: 'atualizado', label: 'Atualizado', cls: 'badge-atualizado' };
+  }
+
+  return { type: 'normal', label: '', cls: '' };
+}
+
+function hasPhotos(p) {
+  return (photosMap.get(p.id) || []).length > 0;
+}
+
+function getPriceBand(preco) {
+  const n = Number(preco);
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  if (n <= 250000) return 1;
+  if (n <= 400000) return 2;
+  if (n <= 600000) return 3;
+  if (n <= 900000) return 4;
+  return 5;
+}
+
+function normKey(val) {
+  return String(val || '').trim().toLowerCase();
+}
+
+function pickDiverseCandidate(pool, selectedSoFar, recentTopSet) {
+  if (!pool.length) return null;
+  if (pool.length === 1) return pool.splice(0, 1)[0];
+
+  const last1 = selectedSoFar[selectedSoFar.length - 1] || null;
+  const last2 = selectedSoFar[selectedSoFar.length - 2] || null;
+  const last3 = selectedSoFar[selectedSoFar.length - 3] || null;
+
+  const tipoCounts = new Map();
+  const bairroCounts = new Map();
+  const empCounts = new Map();
+  const bandCounts = new Map();
+
+  for (const item of selectedSoFar) {
+    const t = normKey(item.tipo);
+    const b = normKey(item.bairro);
+    const e = item.mostrar_empreendimento !== false ? normKey(item.empreendimento) : '';
+    const band = getPriceBand(item.preco);
+    if (t) tipoCounts.set(t, (tipoCounts.get(t) || 0) + 1);
+    if (b) bairroCounts.set(b, (bairroCounts.get(b) || 0) + 1);
+    if (e) empCounts.set(e, (empCounts.get(e) || 0) + 1);
+    bandCounts.set(band, (bandCounts.get(band) || 0) + 1);
+  }
+
+  let bestIndex = 0;
+  let bestScore = Infinity;
+
+  for (let i = 0; i < pool.length; i++) {
+    const cand = pool[i];
+    const t = normKey(cand.tipo);
+    const b = normKey(cand.bairro);
+    const e = cand.mostrar_empreendimento !== false ? normKey(cand.empreendimento) : '';
+    const band = getPriceBand(cand.preco);
+
+    let penalty = 0;
+
+    if (last1) {
+      if (t && normKey(last1.tipo) === t) penalty += 4.2;
+      if (b && normKey(last1.bairro) === b) penalty += 5.2;
+      if (e && last1.mostrar_empreendimento !== false && normKey(last1.empreendimento) === e) penalty += 7.5;
+      if (getPriceBand(last1.preco) === band) penalty += 2.6;
+    }
+    if (last2) {
+      if (t && normKey(last2.tipo) === t) penalty += 2.0;
+      if (b && normKey(last2.bairro) === b) penalty += 2.6;
+      if (e && last2.mostrar_empreendimento !== false && normKey(last2.empreendimento) === e) penalty += 4.2;
+      if (getPriceBand(last2.preco) === band) penalty += 1.2;
+    }
+    if (last3) {
+      if (b && normKey(last3.bairro) === b) penalty += 1.2;
+      if (e && last3.mostrar_empreendimento !== false && normKey(last3.empreendimento) === e) penalty += 2.0;
+    }
+
+    if (t) penalty += (tipoCounts.get(t) || 0) * 0.85;
+    if (b) penalty += (bairroCounts.get(b) || 0) * 1.15;
+    if (e) penalty += (empCounts.get(e) || 0) * 1.9;
+    penalty += (bandCounts.get(band) || 0) * 0.55;
+
+    if (recentTopSet.has(String(cand.id))) penalty += 2.1;
+
+    const score = penalty + Math.random() * 2.4;
+    if (score < bestScore) {
+      bestScore = score;
+      bestIndex = i;
+    }
+  }
+
+  return pool.splice(bestIndex, 1)[0];
+}
+
+const INITIAL_SLOT_TEMPLATE = [
+  'normal', 'novidade', 'normal', 'reduzido',
+  'normal', 'novidade', 'normal', 'atualizado',
+  'normal', 'novidade', 'normal', 'normal'
+];
+
+function generateSmartSequence(records, avoidRecentTop = true) {
+  const withPhotos = records.filter(hasPhotos);
+  const withoutPhotos = records.filter(p => !hasPhotos(p));
+
+  const recentTopIds = avoidRecentTop ? (readJson(localStorage, RECENT_TOP_KEY, []) || []).map(String) : [];
+  const recentTopSet = new Set(recentTopIds);
+
+  const buckets = {
+    novidade: [],
+    reduzido: [],
+    atualizado: [],
+    normal: []
+  };
+
+  for (const p of withPhotos) {
+    const st = getPropertyStatus(p);
+    if (buckets[st.type]) buckets[st.type].push(p);
+    else buckets.normal.push(p);
+  }
+
+  const ordered = [];
+  const usedIds = new Set();
+
+  for (const targetType of INITIAL_SLOT_TEMPLATE) {
+    let chosen = null;
+
+    if (buckets[targetType] && buckets[targetType].length) {
+      chosen = pickDiverseCandidate(buckets[targetType], ordered, recentTopSet);
+    }
+
+    if (!chosen && buckets.normal.length) {
+      chosen = pickDiverseCandidate(buckets.normal, ordered, recentTopSet);
+    }
+    if (!chosen) {
+      for (const fallbackType of ['novidade', 'reduzido', 'atualizado']) {
+        if (buckets[fallbackType].length) {
+          chosen = pickDiverseCandidate(buckets[fallbackType], ordered, recentTopSet);
+          if (chosen) break;
+        }
+      }
+    }
+
+    if (chosen && !usedIds.has(String(chosen.id))) {
+      usedIds.add(String(chosen.id));
+      ordered.push(chosen);
+    }
+  }
+
+  const remainingWithPhotos = [
+    ...buckets.normal,
+    ...buckets.novidade,
+    ...buckets.reduzido,
+    ...buckets.atualizado
+  ].filter(p => !usedIds.has(String(p.id)));
+
+  while (remainingWithPhotos.length) {
+    const next = pickDiverseCandidate(remainingWithPhotos, ordered, recentTopSet);
+    if (next && !usedIds.has(String(next.id))) {
+      usedIds.add(String(next.id));
+      ordered.push(next);
+    }
+  }
+
+  const remainingNoPhotos = withoutPhotos.filter(p => !usedIds.has(String(p.id)));
+  while (remainingNoPhotos.length) {
+    const next = pickDiverseCandidate(remainingNoPhotos, ordered, recentTopSet);
+    if (next && !usedIds.has(String(next.id))) {
+      usedIds.add(String(next.id));
+      ordered.push(next);
+    }
+  }
+
+  const newTop12 = ordered.slice(0, 12).map(p => String(p.id));
+  if (newTop12.length) {
+    writeJson(localStorage, RECENT_TOP_KEY, newTop12);
+  }
+
+  return ordered.map(p => String(p.id));
+}
+
+function buildCatalogSignature(records) {
+  return records
+    .map(p => {
+      const st = getPropertyStatus(p).type;
+      const photoFlag = hasPhotos(p) ? '1' : '0';
+      return `${p.id}:${st}:${photoFlag}:${p.preco || 0}`;
+    })
+    .sort()
+    .join('|');
+}
+
+function applySmartOrder(records) {
+  const signature = buildCatalogSignature(records);
+  const byId = new Map(records.map(p => [String(p.id), p]));
+  let orderedIds = null;
+
+  const saved = readJson(sessionStorage, SESSION_ORDER_KEY, null);
+  if (saved && saved.signature === signature && Array.isArray(saved.orderedIds) && saved.orderedIds.length === records.length) {
+    const valid = saved.orderedIds.every(id => byId.has(String(id)));
+    if (valid) orderedIds = saved.orderedIds.map(String);
+  }
+
+  if (!orderedIds) {
+    orderedIds = generateSmartSequence(records, true);
+    writeJson(sessionStorage, SESSION_ORDER_KEY, { signature, orderedIds });
+  }
+
+  const rankMap = new Map(orderedIds.map((id, index) => [String(id), index]));
+  for (const p of records) {
+    const rank = rankMap.get(String(p.id));
+    p._smartRank = rank !== undefined ? rank : Number.MAX_SAFE_INTEGER;
+  }
+}
+
+const labels = { apartamento: 'Apartamento', casa: 'Casa', sobrado: 'Sobrado', terreno: 'Terreno', chacara: 'Chácara', comercial: 'Comercial', outro: 'Imóvel' };
+const formatMoney = v => {
+  const n = Number(v);
+  if (v === null || v === undefined || v === '' || !Number.isFinite(n) || n <= 0) return 'Valor sob consulta';
+  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(n);
+};
+const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; };
+
+function buildCard(property, photosMap) {
+  const card = el('article', 'property');
+  const detailUrl = createLink('/imovel', { id: property.id });
+  const status = getPropertyStatus(property);
+  const photoList = photosMap.get(property.id) || [];
+  let slideIdx = 0;
+
+  const media = el('div', 'card-media');
+  const coverLink = el('a', 'card-link-cover');
+  coverLink.href = detailUrl;
+  coverLink.addEventListener('click', () => recordViewed(property.id));
+
+  let imgEl = null;
+  if (photoList.length) {
+    imgEl = el('img');
+    imgEl.loading = 'lazy';
+    imgEl.alt = 'Fotografia do imóvel ' + (property.titulo || 'em Bauru');
+    imgEl.src = supabase.storage.from('portal-imoveis').getPublicUrl(photoList[0]).data.publicUrl;
+    imgEl.onerror = () => { imgEl.remove(); coverLink.append(el('div', 'no-photo', 'Foto indisponível')); };
+    coverLink.append(imgEl);
+  } else {
+    coverLink.append(el('div', 'no-photo', 'Fotografias em breve'));
+  }
+  media.append(coverLink);
+
+  if (status.label) {
+    media.append(el('span', 'card-badge ' + status.cls, status.label));
+  }
+
+  const favBtn = el('button', 'fav-btn' + (favorites.has(String(property.id)) ? ' is-fav' : ''));
+  favBtn.type = 'button';
+  favBtn.setAttribute('aria-label', 'Salvar imóvel nos favoritos');
+  favBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+  favBtn.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleFavorite(property.id);
+    favBtn.classList.toggle('is-fav', favorites.has(String(property.id)));
+    if (activeTab === 'favoritos') renderShowcase();
+  });
+  media.append(favBtn);
+
+  if (photoList.length > 1 && imgEl) {
+    const maxSlides = Math.min(photoList.length, 5);
+    const dotsWrap = el('div', 'slide-dots');
+    const dots = [];
+    for (let i = 0; i < maxSlides; i++) {
+      const d = el('span', 'slide-dot' + (i === 0 ? ' active' : ''));
+      dots.push(d);
+      dotsWrap.append(d);
+    }
+    const updateSlide = nextIdx => {
+      slideIdx = (nextIdx + maxSlides) % maxSlides;
+      imgEl.src = supabase.storage.from('portal-imoveis').getPublicUrl(photoList[slideIdx]).data.publicUrl;
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === slideIdx));
+    };
+    const prevBtn = el('button', 'slide-arrow slide-prev', '‹');
+    prevBtn.type = 'button';
+    prevBtn.setAttribute('aria-label', 'Foto anterior');
+    prevBtn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); updateSlide(slideIdx - 1); });
+
+    const nextBtn = el('button', 'slide-arrow slide-next', '›');
+    nextBtn.type = 'button';
+    nextBtn.setAttribute('aria-label', 'Próxima foto');
+    nextBtn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); updateSlide(slideIdx + 1); });
+
+    media.append(prevBtn, nextBtn, dotsWrap);
+  }
+  card.append(media);
+
+  const content = el('div', 'property-content');
+  const metaParts = [labels[property.tipo] || property.tipo, property.codigo ? 'Cód. ' + property.codigo : null].filter(Boolean);
+  if (metaParts.length) content.append(el('div', 'property-meta', metaParts.join(' · ')));
+
+  const titleEl = el('h3');
+  const titleLink = el('a', '', property.titulo || (property.mostrar_empreendimento !== false && property.empreendimento) || 'Imóvel em Bauru');
+  titleLink.href = detailUrl;
+  titleLink.addEventListener('click', () => recordViewed(property.id));
+  titleEl.append(titleLink);
+  content.append(titleEl);
+
+  content.append(el('div', 'property-loc', [property.bairro, 'Bauru/SP'].filter(Boolean).join(' · ')));
+
+  const specs = [
+    property.quartos != null ? property.quartos + ' dormitórios' : null,
+    property.suites ? property.suites + ' suíte(s)' : null,
+    property.vagas != null ? property.vagas + ' vaga(s)' : null,
+    property.area_privativa ? property.area_privativa + ' m²' : null
+  ].filter(Boolean);
+  if (specs.length) content.append(el('div', 'property-specs', specs.join(' · ')));
+
+  content.append(el('div', 'property-price', formatMoney(property.preco)));
+
+  const btn = el('a', 'property-button', 'Ver detalhes do imóvel');
+  btn.href = detailUrl;
+  btn.addEventListener('click', () => recordViewed(property.id));
+  content.append(btn);
+
+  card.append(content);
+  return card;
+}
+
+let allRecords = [];
+const photosMap = new Map();
+let activeTab = 'todos';
+let sortMode = 'dinamica';
+let visibleCount = 12;
+
+function matchesTab(p, tab) {
+  const st = getPropertyStatus(p);
+  if (tab === 'novidades') return st.type === 'novidade' || st.type === 'atualizado';
+  if (tab === 'reduzido') return st.type === 'reduzido';
+  if (tab === 'apartamento') return p.tipo === 'apartamento';
+  if (tab === 'casa') return p.tipo === 'casa' || p.tipo === 'sobrado';
+  if (tab === 'favoritos') return favorites.has(String(p.id));
+  return true;
+}
+
+function syncTabVisibility() {
+  const dynamicTabs = ['novidades', 'reduzido', 'apartamento', 'casa'];
+  for (const tab of dynamicTabs) {
+    const btn = document.querySelector(`#filterTabs [data-tab="${tab}"]`);
+    if (!btn) continue;
+    const count = allRecords.filter(p => matchesTab(p, tab)).length;
+    btn.hidden = count === 0;
+    if (count === 0 && activeTab === tab) {
+      activeTab = 'todos';
+      document.querySelectorAll('#filterTabs .tab-pill').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === 'todos'));
+    }
+  }
+}
+
+function getFilteredAndSorted() {
+  const list = allRecords.filter(p => matchesTab(p, activeTab));
+
+  if (sortMode === 'menor' || sortMode === 'maior') {
+    list.sort((a, b) => {
+      const pa = Number(a.preco) > 0 ? Number(a.preco) : Infinity;
+      const pb = Number(b.preco) > 0 ? Number(b.preco) : Infinity;
+      return sortMode === 'menor' ? pa - pb : pb - pa;
+    });
+  } else if (sortMode === 'recentes') {
+    list.sort((a, b) => {
+      const da = String(b.criado_em || b.atualizado_relevante_em || b.atualizado_em || '');
+      const db = String(a.criado_em || a.atualizado_relevante_em || a.atualizado_em || '');
+      if (da !== db) return da.localeCompare(db);
+      return Number(b.id || 0) - Number(a.id || 0);
+    });
+  } else {
+    list.sort((a, b) => (a._smartRank ?? Number.MAX_SAFE_INTEGER) - (b._smartRank ?? Number.MAX_SAFE_INTEGER));
+  }
+  return list;
+}
+
+function renderShowcase() {
+  const grid = document.getElementById('propertiesGrid');
+  const loadWrap = document.getElementById('loadMoreWrap');
+  const filtered = getFilteredAndSorted();
+
+  grid.replaceChildren();
+  if (!filtered.length) {
+    loadWrap.hidden = true;
+    const msg = activeTab === 'favoritos'
+      ? 'Você ainda não salvou nenhum imóvel nos favoritos. Toque no coração no canto da foto para guardar suas opções.'
+      : 'Nenhum imóvel encontrado nesta aba no momento. Experimente ver todos os imóveis ou acione nossa curadoria.';
+    grid.append(el('div', 'empty', msg));
+    return;
+  }
+
+  const slice = filtered.slice(0, visibleCount);
+  for (const p of slice) grid.append(buildCard(p, photosMap));
+  loadWrap.hidden = filtered.length <= visibleCount;
+}
+
+function renderRecentlyViewed() {
+  const viewedIds = (readJson(localStorage, VIEWED_KEY, []) || []).map(String);
+  const sec = document.getElementById('recentViewedSec');
+  const grid = document.getElementById('recentViewedGrid');
+  if (!viewedIds.length || !allRecords.length) {
+    sec.hidden = true;
+    return;
+  }
+  const byId = new Map(allRecords.map(p => [String(p.id), p]));
+  const items = viewedIds.map(id => byId.get(id)).filter(Boolean).slice(0, 4);
+  if (!items.length) {
+    sec.hidden = true;
+    return;
+  }
+  sec.hidden = false;
+  grid.replaceChildren();
+  for (const p of items) grid.append(buildCard(p, photosMap));
+}
+
+function renderAutocompleteAndNeighborhoods(list) {
+  const datalist = document.getElementById('sugestoesBusca');
+  const nav = document.getElementById('activeNeighborhoods');
+  const seen = new Set();
+  if (datalist) {
+    datalist.replaceChildren();
+    for (const p of list) {
+      for (const val of [p.bairro, p.mostrar_empreendimento !== false ? p.empreendimento : null]) {
+        const clean = String(val || '').trim();
+        if (clean && !seen.has(clean.toLowerCase())) {
+          seen.add(clean.toLowerCase());
+          const opt = document.createElement('option');
+          opt.value = clean;
+          datalist.append(opt);
+        }
+      }
+    }
+  }
+  if (nav && list.length) {
+    const bairros = [...new Set(list.map(p => String(p.bairro || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    if (bairros.length) {
+      nav.replaceChildren();
+      for (const b of bairros) {
+        const a = el('a', '', b);
+        a.href = createLink('/imoveis', { finalidade: 'venda', busca: b });
+        nav.append(a);
+      }
+    }
+  }
+}
+
+document.querySelectorAll('#filterTabs .tab-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeTab = btn.getAttribute('data-tab') || 'todos';
+    visibleCount = 12;
+    document.querySelectorAll('#filterTabs .tab-pill').forEach(b => b.classList.toggle('active', b === btn));
+    renderShowcase();
+  });
+});
+
+document.getElementById('sortSelect').addEventListener('change', e => {
+  sortMode = e.target.value;
+  visibleCount = 12;
+  renderShowcase();
+});
+
+document.getElementById('loadMoreBtn').addEventListener('click', () => {
+  visibleCount += 12;
+  renderShowcase();
+});
+
+const mobileToggle = document.getElementById('mobileLayoutToggle');
+mobileToggle.addEventListener('click', () => {
+  const grid = document.getElementById('propertiesGrid');
+  const isTwo = grid.classList.toggle('mobile-two-cols');
+  mobileToggle.setAttribute('aria-pressed', String(isTwo));
+  mobileToggle.textContent = isTwo ? '1 coluna' : '2 colunas';
+});
+
+window.addEventListener('pageshow', event => {
+  if (event.persisted && allRecords.length) {
+    favorites = new Set((readJson(localStorage, FAV_KEY, []) || []).map(String));
+    updateFavBadge();
+    renderShowcase();
+    renderRecentlyViewed();
+  }
+});
+
+async function fetchMetadataGracefully() {
+  const columnSets = [
+    'id,destaque,criado_em,atualizado_em,atualizado_relevante_em,preco_reduzido_em,selo_definido_em,mostrar_empreendimento',
+    'id,destaque,criado_em,atualizado_em,mostrar_empreendimento',
+    'id,destaque,criado_em,atualizado_em',
+    'id,destaque,criado_em'
+  ];
+  for (const cols of columnSets) {
+    const res = await supabase.from('imoveis').select(cols).eq('publicado', true);
+    if (!res.error && res.data) return res.data;
+  }
+  return [];
+}
+
+async function fetchAllPhotos(ids) {
+  for (let i = 0; i < ids.length; i += 75) {
+    const lote = ids.slice(i, i + 75);
+    try {
+      const { data: fotosRows } = await supabase
+        .from('imovel_fotos')
+        .select('imovel_id,caminho,ordem')
+        .in('imovel_id', lote)
+        .order('ordem', { ascending: true });
+      for (const f of fotosRows || []) {
+        if (!f.caminho) continue;
+        if (!photosMap.has(f.imovel_id)) photosMap.set(f.imovel_id, []);
+        photosMap.get(f.imovel_id).push(f.caminho);
+      }
+    } catch (e) {
+      console.warn('Fotos:', e);
+    }
+  }
+}
+
+async function loadProperties() {
+  updateFavBadge();
+  const base = 'id,codigo,titulo,descricao,finalidade,tipo,empreendimento,preco,bairro,area_privativa,quartos,suites,vagas,situacao,selo,publicado';
+  try {
+    const { data, error } = await supabase.from('imoveis').select(base).eq('publicado', true);
+    if (error) throw error;
+
+    const activeRecords = (data || [])
+      .filter(p => String(p.finalidade || '').toLowerCase() === 'venda' && !['vendido', 'alugado'].includes(String(p.situacao || '').toLowerCase()))
+      .map(p => ({ ...p, mostrar_empreendimento: false }));
+
+    if (activeRecords.length) {
+      const ids = activeRecords.map(p => p.id);
+      const [metaRows] = await Promise.all([
+        fetchMetadataGracefully(),
+        fetchAllPhotos(ids)
+      ]);
+      const byId = new Map((metaRows || []).map(m => [m.id, m]));
+      allRecords = activeRecords.map(p => ({ ...p, ...(byId.get(p.id) || {}) }));
+    } else {
+      allRecords = [];
+    }
+
+    applySmartOrder(allRecords);
+    syncTabVisibility();
+    renderAutocompleteAndNeighborhoods(allRecords);
+    renderShowcase();
+    renderRecentlyViewed();
+  } catch (error) {
+    console.error('Portal Bauru Imóveis:', error);
+    const grid = document.getElementById('propertiesGrid');
+    grid.replaceChildren(el('div', 'empty', 'Não foi possível carregar os imóveis agora. Atualize a página para tentar novamente.'));
+  }
+}
+
+loadProperties();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').then(reg => reg.update()).catch(() => {});
+}
+</script>
+</body>
+</html>
