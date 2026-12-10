@@ -257,4 +257,475 @@ footer{padding:28px 0;background:var(--escuro);color:#FFFFFF}
 </style>
 </head>
 <body>
-<div class="
+<div class="hero-zone">
+  <header class="topbar">
+    <div class="wrap nav">
+      <a href="/" class="brand" id="homeLink" aria-label="Portal Bauru Imóveis, página inicial">
+        <svg class="brand-symbol" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="19" width="30" height="29" rx="8" stroke="#FFFFFF" stroke-width="5"/><rect x="18" y="4" width="30" height="30" rx="8" stroke="#F85F08" stroke-width="5"/></svg>
+        <span class="brand-copy"><span class="brand-name">PORTAL BAURU</span><span class="brand-second">IMÓVEIS</span></span>
+      </a>
+      <button class="menu-button" id="menuButton" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainMenu">☰</button>
+      <nav class="menu" id="mainMenu" aria-label="Menu principal">
+        <a href="/imoveis" id="menuProperties">Imóveis à venda</a>
+        <a href="/simulador" id="menuSimulador">Simulador Caixa</a>
+        <a href="/anuncie" id="menuAdvertise" class="anunciar">Anuncie seu imóvel</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="wrap hero-main" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <h1 id="heroTitle">Seu próximo imóvel em <span>Bauru</span> está aqui.</h1>
+      <p>Casas e apartamentos prontos selecionados com critério — ou acionamos nossa rede de parceiros na cidade para encontrar o que realmente encaixa na sua vida.</p>
+
+      <form id="searchForm" class="search-card" action="/imoveis" method="get">
+        <input type="hidden" name="finalidade" value="venda">
+        <div class="search-title">O que você procura?</div>
+        <div class="search-grid">
+          <div class="field">
+            <label for="tipo">Tipo de imóvel</label>
+            <select id="tipo" name="tipo">
+              <option value="">Todos os tipos</option>
+              <option value="apartamento">Apartamento</option>
+              <option value="casa">Casa</option>
+              <option value="sobrado">Sobrado</option>
+              <option value="terreno">Terreno</option>
+              <option value="chacara">Chácara</option>
+              <option value="comercial">Comercial</option>
+              <option value="outro">Outros</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="preco">Faixa de preço</label>
+            <select id="preco" name="preco">
+              <option value="">Sem limite</option>
+              <option value="150000">Até R$ 150 mil</option>
+              <option value="200000">Até R$ 200 mil</option>
+              <option value="250000">Até R$ 250 mil</option>
+              <option value="300000">Até R$ 300 mil</option>
+              <option value="350000">Até R$ 350 mil</option>
+              <option value="400000">Até R$ 400 mil</option>
+              <option value="450000">Até R$ 450 mil</option>
+              <option value="500000">Até R$ 500 mil</option>
+              <option value="600000">Até R$ 600 mil</option>
+              <option value="750000">Até R$ 750 mil</option>
+              <option value="1000000">Até R$ 1 milhão</option>
+            </select>
+          </div>
+          <div class="field field-wide">
+            <label for="busca">Bairro ou condomínio em Bauru</label>
+            <input type="search" id="busca" name="busca" placeholder="Ex.: Jardim Estoril, Higienópolis, Vila Cardia, Abrolhos..." autocomplete="off">
+          </div>
+        </div>
+        <button type="submit" class="btn-search">Buscar imóveis</button>
+      </form>
+    </div>
+
+    <div class="hero-photo-frame">
+      <img src="./hero-portal-bauru.webp" alt="Vista panorâmica da cidade de Bauru ao entardecer" width="1200" height="750">
+    </div>
+  </section>
+
+  <div class="hero-signoff">W. Rafael Gomes &amp; Débora Navas • Mais de 500 vendas realizadas em Bauru</div>
+</div>
+
+<!-- 3 CARTÕES DE ENTRADA RÁPIDA -->
+<section class="entry-cards" aria-label="Caminhos rápidos">
+  <div class="wrap entry-grid">
+    <a href="/imoveis?finalidade=venda" class="entry-item" id="cardVenda">
+      <div class="entry-thumb"><img id="thumb1" src="./hero-portal-bauru.webp" alt="Imóveis à venda em Bauru"></div>
+      <div class="entry-text">
+        <strong>Imóveis à venda</strong>
+        <span>Apartamentos, casas e sobrados prontos para morar em Bauru.</span>
+      </div>
+    </a>
+    <a href="#oportunidades" class="entry-item" id="cardDestaques">
+      <div class="entry-thumb"><img id="thumb2" src="./hero-portal-bauru.webp" alt="Oportunidades selecionadas"></div>
+      <div class="entry-text">
+        <strong>Oportunidades selecionadas</strong>
+        <span>Imóveis com documentação verificada que merecem sua visita.</span>
+      </div>
+    </a>
+    <a href="/imoveis?personalizada=1" class="entry-item" id="cardCuradoria">
+      <div class="entry-thumb"><img id="thumb3" src="./hero-portal-bauru.webp" alt="Curadoria sob medida"></div>
+      <div class="entry-text">
+        <strong>Curadoria sob medida</strong>
+        <span>Não achou o que busca? Acionamos parceiros em toda Bauru para você.</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<main>
+  <section class="section" id="oportunidades">
+    <div class="wrap">
+      <div class="section-head"><h2>Imóveis em destaque</h2><a href="/imoveis" id="allLink">Ver todos os imóveis</a></div>
+      <div class="properties" id="properties" aria-live="polite"><div class="empty">Carregando imóveis...</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="recentes" hidden>
+    <div class="wrap">
+      <div class="section-head"><h2>Recém-cadastrados</h2><a href="/imoveis" id="recentLink">Ver todos os imóveis</a></div>
+      <div class="properties" id="recentProperties" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- CURADORIA ATIVA E REDE DE PARCERIAS -->
+  <section class="curation-sec" aria-labelledby="curationTitle">
+    <div class="wrap">
+      <div class="curation-card">
+        <div class="curation-copy">
+          <span class="curation-kicker">Busca ativa • Carteira própria + Corretores parceiros</span>
+          <h2 id="curationTitle">Não encontrou o imóvel certo aqui? Nós vamos atrás dele para você.</h2>
+          <p>Muitas vezes o cliente chega procurando um tipo de imóvel e, em uma boa conversa, descobre o que realmente encaixa na rotina da família — ou o imóvel ideal está na carteira de um parceiro. Conte o que você precisa e nós fazemos acontecer.</p>
+        </div>
+        <div class="curation-actions">
+          <a href="/imoveis?personalizada=1" class="btn-orange" id="curationBtn">Contar o imóvel que procuro</a>
+          <a href="/simulador" class="btn-ghost-light" id="simLink">Simular meu poder de compra</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATENDIMENTO HUMANIZADO DE PONTA A PONTA + PROPRIETÁRIOS -->
+  <section class="human-sec" aria-labelledby="humanTitle">
+    <div class="wrap">
+      <div class="human-grid">
+        <div>
+          <div class="human-eyebrow">Atendimento humano, consultivo e completo</div>
+          <h2 id="humanTitle">Mais de 500 vendas acompanhadas do início ao pós-entrega das chaves</h2>
+          <p>Comprar um imóvel vai muito além de abrir uma porta. Ouvimos sua história para indicar opções que realmente fazem sentido, conectamos oportunidades com corretores parceiros de confiança e conduzimos toda a operação com transparência e respaldo jurídico.</p>
+          <div class="pillars-grid">
+            <div class="pillar">
+              <strong>Consultoria jurídica e documental</strong>
+              <span>Análise rigorosa de matrícula, certidões e contratos antes de assinar.</span>
+            </div>
+            <div class="pillar">
+              <strong>À vista, FGTS ou financiado</strong>
+              <span>Orientação completa na melhor estrutura de pagamento para o seu caso.</span>
+            </div>
+            <div class="pillar">
+              <strong>Cartório, ITBI e registro</strong>
+              <span>Acompanhamento próximo em cada trâmite até a escritura registrada.</span>
+            </div>
+            <div class="pillar">
+              <strong>Entrega e pós-chaves</strong>
+              <span>Suporte presencial na vistoria de entrega e após você entrar no imóvel.</span>
+            </div>
+          </div>
+          <a href="#contato" class="btn-wa" id="advisorWhatsApp">Conversar pelo WhatsApp</a>
+        </div>
+
+        <div class="brokers-stack">
+          <div class="broker-card">
+            <strong>W. Rafael Gomes</strong>
+            <small>Corretor de Imóveis • CRECI/SP 196.907-F</small>
+            <p>Especialista em negociação imobiliária, regularização documental e estruturação de compra à vista, com FGTS ou financiamento habitacional em Bauru.</p>
+          </div>
+          <div class="broker-card">
+            <strong>Débora Navas</strong>
+            <small>Corretora de Imóveis • CRECI/SP 196.899-F</small>
+            <p>Atendimento acolhedor e consultivo para famílias que buscam o primeiro imóvel ou uma mudança planejada em Bauru, com suporte em cada etapa.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="owner-box">
+        <div>
+          <h3>Quer vender seu imóvel em Bauru com segurança?</h3>
+          <p>Ao anunciar conosco, seu imóvel recebe fotografias bem produzidas, destaque no Portal Bauru Imóveis e divulgação ativa na nossa rede de corretores parceiros — com triagem de interessados e suporte jurídico até o fechamento.</p>
+        </div>
+        <a href="/anuncie" class="btn-outline" id="advertiseCta">Anunciar meu imóvel</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIAS E BAIRROS -->
+  <section class="categories">
+    <div class="wrap">
+      <h2>Explore por tipo de imóvel ou bairro</h2>
+      <p>Consulte casas, apartamentos, terrenos e residenciais prontos para morar em Bauru/SP.</p>
+      <nav class="category-grid" aria-label="Buscar imóveis por tipo">
+        <a href="/imoveis?tipo=apartamento">Apartamentos em Bauru</a>
+        <a href="/imoveis?tipo=casa">Casas em Bauru</a>
+        <a href="/imoveis?tipo=terreno">Terrenos em Bauru</a>
+        <a href="/imoveis?tipo=sobrado">Sobrados em Bauru</a>
+        <a href="/imoveis?tipo=chacara">Chácaras em Bauru</a>
+        <a href="/imoveis?tipo=comercial">Imóveis comerciais</a>
+      </nav>
+      <p><a id="residenciaisLink" class="btn-orange" href="/residencial.html">Conheça os residenciais em Bauru</a></p>
+
+      <div class="bairro-block">
+        <h3>Bairros e regiões atendidas em Bauru/SP</h3>
+        <p>Atuamos na venda de imóveis prontos e regularizados em toda a cidade de Bauru, incluindo Jardim Estoril, Higienópolis, Vila Aviação, Vila Cardia, Geisel, Mary Dota, Jardim Brasil, Jardim Pagani, Vila Universitária, Parque União, Quinta Ranieri e principais condomínios residenciais.</p>
+        <nav class="bairro-pills" id="activeNeighborhoods" aria-label="Bairros com imóveis disponíveis">
+          <a href="/imoveis?finalidade=venda&busca=Jardim+Estoril">Jardim Estoril</a>
+          <a href="/imoveis?finalidade=venda&busca=Higien%C3%B3polis">Higienópolis</a>
+          <a href="/imoveis?finalidade=venda&busca=Vila+Avia%C3%A7%C3%A3o">Vila Aviação</a>
+          <a href="/imoveis?finalidade=venda&busca=Vila+Cardia">Vila Cardia</a>
+          <a href="/imoveis?finalidade=venda&busca=Geisel">Geisel</a>
+          <a href="/imoveis?finalidade=venda&busca=Mary+Dota">Mary Dota</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div><strong>PORTAL BAURU IMÓVEIS</strong><small>W. Rafael Gomes — CRECI 196.907-F<br>Débora Navas — CRECI 196.899-F</small></div>
+    <small>Bauru/SP<br>Mais de 500 vendas realizadas · Atendimento completo do início ao pós-chaves.</small>
+  </div>
+</footer>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const supabase = createClient('https://dtkszimtovtqdojjpqsy.supabase.co', 'sb_publishable_sLtgD3fLRhSkrNWd_3M5Ww_a7q4gxJi');
+
+const parameters = new URLSearchParams(location.search);
+const urlRef = parameters.get('ref')?.toLowerCase();
+if (urlRef === 'rafael' || urlRef === 'debora') {
+  try { sessionStorage.setItem('portal_bauru_ref', urlRef); } catch (_) {}
+}
+let savedRef = null;
+try { savedRef = sessionStorage.getItem('portal_bauru_ref'); } catch (_) {}
+const corretor = ['rafael', 'debora'].includes(urlRef) ? urlRef : (['rafael', 'debora'].includes(savedRef) ? savedRef : null);
+
+const BROKERS = {
+  rafael: { nome: 'Rafael', whatsapp: '5514982329929' },
+  debora: { nome: 'Débora', whatsapp: '5514981306115' }
+};
+
+function createLink(page, filters = {}) {
+  const url = new URL(page, location.origin);
+  if (corretor) url.searchParams.set('ref', corretor);
+  for (const [key, value] of Object.entries(filters)) {
+    if (value !== null && value !== undefined && value !== '') url.searchParams.set(key, String(value));
+  }
+  return url.href;
+}
+
+document.getElementById('homeLink').href = createLink('/');
+document.getElementById('menuProperties').href = createLink('/imoveis', { finalidade: 'venda' });
+document.getElementById('menuSimulador').href = createLink('/simulador');
+document.getElementById('menuAdvertise').href = createLink('/anuncie');
+document.getElementById('cardVenda').href = createLink('/imoveis', { finalidade: 'venda' });
+document.getElementById('cardCuradoria').href = createLink('/imoveis', { personalizada: 1 });
+document.getElementById('allLink').href = createLink('/imoveis', { finalidade: 'venda' });
+document.getElementById('recentLink').href = createLink('/imoveis', { finalidade: 'venda' });
+document.getElementById('curationBtn').href = createLink('/imoveis', { personalizada: 1 });
+document.getElementById('simLink').href = createLink('/simulador');
+document.getElementById('advertiseCta').href = createLink('/anuncie');
+document.getElementById('residenciaisLink').href = createLink('/residencial.html');
+
+document.querySelectorAll('.category-grid a, .bairro-pills a').forEach(link => {
+  const url = new URL(link.getAttribute('href'), location.origin);
+  url.searchParams.set('finalidade', 'venda');
+  if (corretor) url.searchParams.set('ref', corretor);
+  link.href = url.href;
+});
+
+document.getElementById('advisorWhatsApp').addEventListener('click', async e => {
+  e.preventDefault();
+  let broker = corretor;
+  if (!broker) {
+    try {
+      const { data } = await supabase.rpc('portal_proximo_corretor');
+      if (BROKERS[data]) broker = data;
+    } catch (_) {}
+  }
+  const dest = BROKERS[broker || 'rafael'];
+  const msg = `Olá ${dest.nome}! Vim pelo Portal Bauru Imóveis e gostaria de conversar sobre um imóvel em Bauru.`;
+  window.open(`https://wa.me/${dest.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+});
+
+const menuButton = document.getElementById('menuButton');
+const mainMenu = document.getElementById('mainMenu');
+menuButton.addEventListener('click', () => {
+  const isOpen = mainMenu.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded', String(isOpen));
+  menuButton.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+});
+
+document.getElementById('searchForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const filters = { finalidade: 'venda' };
+  for (const id of ['busca', 'tipo', 'preco']) {
+    const value = document.getElementById(id).value.trim();
+    if (value) filters[id] = value;
+  }
+  location.href = createLink('/imoveis', filters);
+});
+
+function formatMoney(value) {
+  const number = Number(value);
+  if (value === null || value === undefined || value === '' || !Number.isFinite(number) || number <= 0) return 'Valor sob consulta';
+  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(number);
+}
+function element(tag, className, text) {
+  const item = document.createElement(tag);
+  if (className) item.className = className;
+  if (text !== undefined) item.textContent = text;
+  return item;
+}
+function buildCard(property, photos) {
+  const card = element('article', 'property');
+  const detailUrl = createLink('/imovel', { id: property.id });
+  const cover = element('a', 'property-photo');
+  cover.href = detailUrl;
+  const photoPath = photos.get(property.id);
+  if (photoPath) {
+    const img = element('img');
+    img.loading = 'lazy';
+    img.alt = 'Fotografia do imóvel ' + (property.titulo || 'em Bauru');
+    img.src = supabase.storage.from('portal-imoveis').getPublicUrl(photoPath).data.publicUrl;
+    img.onerror = () => { img.remove(); cover.prepend(element('span', '', 'Foto indisponível')); };
+    cover.append(img);
+  } else {
+    cover.append(element('span', '', 'Fotografias em breve'));
+  }
+  if (property.destaque === true) cover.append(element('span', 'featured-tag', 'Destaque'));
+  card.append(cover);
+
+  const content = element('div', 'property-content');
+  const metaParts = [property.tipo, property.codigo ? 'Cód. ' + property.codigo : null].filter(Boolean);
+  if (metaParts.length) content.append(element('div', 'property-meta', metaParts.join(' • ')));
+  content.append(element('p', '', [property.bairro, 'Bauru/SP'].filter(Boolean).join(' · ')));
+  content.append(element('h3', '', property.titulo || (property.mostrar_empreendimento !== false && property.empreendimento) || 'Imóvel em Bauru'));
+  const specs = [
+    property.quartos != null ? property.quartos + ' dormitórios' : null,
+    property.suites ? property.suites + ' suíte(s)' : null,
+    property.vagas != null ? property.vagas + ' vaga(s)' : null,
+    property.area_privativa ? property.area_privativa + ' m²' : null
+  ].filter(Boolean);
+  if (specs.length) content.append(element('p', '', specs.join(' · ')));
+  content.append(element('div', 'property-price', formatMoney(property.preco)));
+
+  const detailsButton = element('a', 'property-button', 'Ver detalhes do imóvel');
+  detailsButton.href = detailUrl;
+  content.append(detailsButton);
+  card.append(content);
+  return card;
+}
+
+function renderActiveNeighborhoods(list) {
+  const nav = document.getElementById('activeNeighborhoods');
+  if (!nav || !list.length) return;
+  const bairros = [...new Set(list.map(p => String(p.bairro || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  if (!bairros.length) return;
+  nav.replaceChildren();
+  for (const b of bairros) {
+    const a = element('a', '', b);
+    a.href = createLink('/imoveis', { finalidade: 'venda', busca: b });
+    nav.append(a);
+  }
+}
+
+function updateEntryThumbnails(photos) {
+  const urls = [...photos.values()].map(path => supabase.storage.from('portal-imoveis').getPublicUrl(path).data.publicUrl);
+  ['thumb1', 'thumb2', 'thumb3'].forEach((id, idx) => {
+    const img = document.getElementById(id);
+    if (img && urls[idx]) {
+      img.src = urls[idx];
+      img.onerror = () => { img.src = './hero-portal-bauru.webp'; };
+    }
+  });
+}
+
+async function loadProperties() {
+  const container = document.getElementById('properties');
+  const recent = document.getElementById('recentProperties');
+  const featuredSection = document.getElementById('oportunidades');
+  const recentSection = document.getElementById('recentes');
+  const base = 'id,codigo,titulo,descricao,finalidade,tipo,empreendimento,preco,bairro,area_privativa,quartos,suites,vagas,situacao,selo,publicado';
+  const photos = new Map();
+  let records = [], featured = [], newest = [];
+  let generation = 0;
+
+  function render() {
+    container.replaceChildren();
+    recent.replaceChildren();
+    for (const p of featured) container.append(buildCard(p, photos));
+    for (const p of newest) recent.append(buildCard(p, photos));
+    featuredSection.hidden = !featured.length;
+    recentSection.hidden = !newest.length && featured.length > 0;
+    if (!records.length) recent.append(element('div', 'empty', 'Ainda não há imóveis publicados. Você pode acionar nossa curadoria personalizada abaixo.'));
+  }
+
+  function group() {
+    const ordered = [...records].sort((a, b) => String(b.criado_em || '').localeCompare(String(a.criado_em || '')));
+    featured = ordered.filter(p => p.destaque === true).slice(0, 6);
+    const ids = new Set(featured.map(p => p.id));
+    newest = ordered.filter(p => !ids.has(p.id)).slice(0, 6);
+    render();
+  }
+
+  async function loadPhotos() {
+    const run = ++generation;
+    const ids = [...featured, ...newest].map(p => p.id).filter(id => !photos.has(id));
+    if (!ids.length) return;
+    try {
+      const { data, error } = await supabase.from('imovel_fotos').select('imovel_id,caminho,ordem').in('imovel_id', ids).order('ordem', { ascending: true });
+      if (error) throw error;
+      for (const photo of data || []) {
+        if (photo.caminho && !photos.has(photo.imovel_id)) photos.set(photo.imovel_id, photo.caminho);
+      }
+      if (run === generation) {
+        updateEntryThumbnails(photos);
+        render();
+      }
+    } catch (error) {
+      console.warn('Fotos:', error);
+    }
+  }
+
+  try {
+    const { data, error } = await supabase.from('imoveis').select(base).eq('publicado', true);
+    if (error) throw error;
+    records = (data || []).filter(p => String(p.finalidade || '').toLowerCase() === 'venda' && !['vendido', 'alugado'].includes(String(p.situacao || '').toLowerCase()));
+    renderActiveNeighborhoods(records);
+    group();
+    loadPhotos();
+    if (records.length) {
+      try {
+        let meta = await supabase.from('imoveis').select('id,destaque,criado_em').eq('publicado', true);
+        if (meta.error) meta = await supabase.from('imoveis').select('id,destaque').eq('publicado', true);
+        if (meta.error) throw meta.error;
+        const byId = new Map((meta.data || []).map(p => [p.id, p]));
+        records = records.map(p => ({ ...p, ...(byId.get(p.id) || {}) }));
+        group();
+        loadPhotos();
+      } catch (error) {
+        console.warn('Metadados de destaque:', error);
+      }
+    }
+  } catch (error) {
+    console.error('Portal Bauru Imóveis:', error);
+    featuredSection.hidden = false;
+    recentSection.hidden = true;
+    const notice = element('div', 'empty', 'Não foi possível carregar os imóveis agora.');
+    const diagnostic = element('small', '', 'Código: ' + String(error.code || error.name || 'consulta') + ' — ' + String(error.message || 'Falha de conexão').slice(0, 200));
+    const retry = element('button', 'btn-search', 'Tentar novamente');
+    retry.type = 'button';
+    retry.onclick = () => {
+      retry.disabled = true;
+      container.replaceChildren(element('div', 'empty', 'Carregando imóveis...'));
+      loadProperties();
+    };
+    const link = element('a', 'property-button', 'Ver todos os imóveis');
+    link.href = createLink('/imoveis', { finalidade: 'venda' });
+    notice.append(document.createElement('br'), diagnostic, document.createElement('br'), retry, link);
+    container.replaceChildren(notice);
+  }
+}
+
+loadProperties();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js');
+}
+</script>
+</body>
+</html>
