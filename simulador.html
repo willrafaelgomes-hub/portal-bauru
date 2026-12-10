@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#14253D">
-<title>Estimativa de Compra e Financiamento em Bauru | Portal Bauru Imóveis</title>
-<meta name="description" content="Descubra sua capacidade de financiamento e projeção de subsídio para imóveis prontos em Bauru/SP, mesmo sem entrada ou FGTS.">
+<title>Simulação de Financiamento Caixa em Bauru | Portal Bauru Imóveis</title>
+<meta name="description" content="Simule sua capacidade de financiamento Caixa e projeção de subsídio para imóveis prontos em Bauru/SP, mesmo sem entrada ou FGTS.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://portalbauruimoveis.com.br/simulador">
 <link rel="manifest" href="/manifest.json">
@@ -54,7 +54,7 @@ button{cursor:pointer}
 .hero h1 span{color:#FF812B}
 .hero p{margin:0;color:#DCE5EE;font-size:16px;line-height:1.58;max-width:740px}
 
-/* Aviso Imóveis Prontos vs Novos */
+/* Aviso Caixa vs Banco Privado */
 .notice-bar{
   margin-top:-16px;
   background:#FFF7F2;
@@ -72,10 +72,10 @@ button{cursor:pointer}
 .notice-bar-copy span{display:block;font-size:13.5px;color:#475668;line-height:1.48}
 .btn-new-prop{
   flex:none;display:inline-flex;align-items:center;justify-content:center;
-  padding:11px 16px;border-radius:9px;background:var(--azul);color:#FFF;
+  padding:11px 16px;border-radius:9px;background:var(--verde);color:#FFF;
   font-size:13px;font-weight:800;white-space:nowrap;
 }
-.btn-new-prop:hover{background:#223B5E}
+.btn-new-prop:hover{background:#11713E}
 
 /* Grid Principal */
 .sim-layout{padding:24px 0 42px;display:grid;grid-template-columns:1fr 1.12fr;gap:24px;align-items:start}
@@ -270,27 +270,27 @@ footer{padding:24px 0;background:#071322;color:#FFF}
 
 <section class="hero">
   <div class="wrap">
-    <span class="hero-kicker">Exclusivo para imóveis prontos em Bauru/SP</span>
-    <h1>Descubra sua <span>capacidade de compra</span> agora</h1>
-    <p>Veja uma estimativa clara do possível crédito, possível parcela, prazo e possível subsídio para imóveis prontos — mesmo sem entrada ou FGTS.</p>
+    <span class="hero-kicker">Simulação Caixa · Imóveis prontos em Bauru/SP</span>
+    <h1>Simule seu financiamento <span>Caixa</span> agora</h1>
+    <p>Veja uma estimativa clara do possível crédito, possível parcela, prazo e possível subsídio da Caixa para imóveis prontos — mesmo sem entrada ou FGTS.</p>
   </div>
 </section>
 
 <div class="wrap">
   <div class="notice-bar" role="note">
     <div class="notice-bar-copy">
-      <strong>Cálculo calibrado apenas para imóveis prontos</strong>
-      <span>O subsídio de imóveis prontos tem regra própria e diferente da de imóveis novos. Esta simulação não se aplica a imóveis novos.</span>
+      <strong>Simulação Caixa para imóveis prontos</strong>
+      <span>Se você deseja uma simulação em banco privado, chame no WhatsApp para atendimento personalizado.</span>
     </div>
-    <a href="#contato" class="btn-new-prop" id="consultNewBtn">Para simular imóveis novos, consulte os corretores</a>
+    <a href="#contato" class="btn-new-prop" id="consultPrivateBankBtn">Simulação em banco privado? Chame no WhatsApp</a>
   </div>
 </div>
 
 <main class="wrap sim-layout">
   <!-- FORMULÁRIO INTERATIVO -->
   <section class="panel" aria-labelledby="formTitle">
-    <h2 id="formTitle">Seus dados para estimativa</h2>
-    <p class="panel-sub">Informe sua renda para ver quanto o banco pode liberar. Entrada e FGTS são opcionais.</p>
+    <h2 id="formTitle">Seus dados para simulação Caixa</h2>
+    <p class="panel-sub">Informe sua renda para ver quanto a Caixa pode liberar. Entrada e FGTS são opcionais.</p>
 
     <div class="field">
       <div class="field-head">
@@ -388,7 +388,7 @@ footer{padding:24px 0;background:#071322;color:#FFF}
 
   <!-- PAINEL DE RESULTADO EM DESTAQUE -->
   <aside class="result-card" aria-live="polite">
-    <div class="result-eyebrow">Após a simulação · Estimativa para imóvel pronto</div>
+    <div class="result-eyebrow">Após a simulação Caixa · Imóvel pronto</div>
     <div class="result-hero-value" id="resTotalImovel">~R$ 152.840</div>
     <p class="result-hero-sub" id="resResumoLinha">Possível valor de compra para renda de R$ 2.550,00 com dependente, sem entrada inicial.</p>
 
@@ -442,7 +442,7 @@ footer{padding:24px 0;background:#071322;color:#FFF}
     </div>
 
     <p class="disclaimer">
-      *Estimativa inicial válida exclusivamente para imóveis prontos em Bauru/SP. O valor exato de crédito, subsídio e entrada depende da avaliação do imóvel, idade do comprador e análise oficial pelo CPF. Para uma simulação personalizada, envie suas informações no cadastro ou chame no WhatsApp. Para imóveis novos, consulte os corretores.
+      *Estimativa inicial baseada na lógica Caixa para imóveis prontos em Bauru/SP. O valor exato de crédito, subsídio e entrada depende da avaliação do imóvel, idade do comprador e análise oficial pelo CPF. Se quiser simulação em banco privado, chame no WhatsApp.
     </p>
   </aside>
 </main>
@@ -452,7 +452,7 @@ footer{padding:24px 0;background:#071322;color:#FFF}
   <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cadSimTitle">
     <button type="button" class="modal-close" id="cadSimClose" aria-label="Fechar">×</button>
     <h2 id="cadSimTitle">Cadastro para simulação completa</h2>
-    <p class="modal-sub">Envie seus dados e o resumo da sua estimativa para receber uma análise personalizada para imóvel pronto em Bauru.</p>
+    <p class="modal-sub">Envie seus dados e o resumo da sua simulação Caixa para receber uma análise personalizada em Bauru (ou informe se deseja banco privado).</p>
 
     <div class="summary-box" id="cadSimSummary"></div>
 
@@ -467,6 +467,13 @@ footer{padding:24px 0;background:#071322;color:#FFF}
       </div>
       <div class="row-2">
         <div class="m-field">
+          <label for="cadBancoPref">Modalidade / Banco</label>
+          <select id="cadBancoPref">
+            <option value="Caixa" selected>Caixa Econômica Federal</option>
+            <option value="Banco privado">Banco privado (chamar no WhatsApp)</option>
+          </select>
+        </div>
+        <div class="m-field">
           <label for="cadTipoImovel">Tipo de imóvel pronto de interesse</label>
           <select id="cadTipoImovel">
             <option value="Indiferente">Casa ou Apartamento</option>
@@ -475,10 +482,10 @@ footer{padding:24px 0;background:#071322;color:#FFF}
             <option value="Sobrado">Sobrado</option>
           </select>
         </div>
-        <div class="m-field">
-          <label for="cadBairro">Bairro ou região em Bauru</label>
-          <input id="cadBairro" type="text" maxlength="80" placeholder="Ex.: Geisel, Mary Dota, Centro...">
-        </div>
+      </div>
+      <div class="m-field">
+        <label for="cadBairro">Bairro ou região em Bauru</label>
+        <input id="cadBairro" type="text" maxlength="80" placeholder="Ex.: Geisel, Mary Dota, Centro...">
       </div>
       <div class="m-field">
         <label for="cadObs">Observações (composição de renda, parcelas pretendidas, etc.)</label>
@@ -486,7 +493,7 @@ footer{padding:24px 0;background:#071322;color:#FFF}
       </div>
       <label class="m-check">
         <input id="cadConsent" type="checkbox" required>
-        <span>Autorizo o contato pelo WhatsApp para receber minha simulação personalizada de imóvel pronto.</span>
+        <span>Autorizo o contato pelo WhatsApp para receber minha simulação personalizada.</span>
       </label>
       <button type="submit" class="m-submit" id="cadSimSubmit">Enviar informações para simulação</button>
       <div class="m-feedback" id="cadSimFeedback" role="status"></div>
@@ -677,7 +684,7 @@ function recalcular() {
 
   const depTexto = temDependente ? 'com dependente' : 'sem dependente';
   const entTexto = recursosProprios > 0 ? `com ${formatBRL(recursosProprios)} de entrada/FGTS` : 'sem entrada inicial';
-  $('resResumoLinha').textContent = `Possível compra para renda de ${formatBRL(renda)} (${depTexto}), ${entTexto}.`;
+  $('resResumoLinha').textContent = `Possível valor de compra para renda de ${formatBRL(renda)} (${depTexto}), ${entTexto}.`;
 
   const baseSoma = Math.max(1, capacidadeTotal);
   $('barFin').style.width = `${Math.round((creditoLiberado / baseSoma) * 100)}%`;
@@ -704,9 +711,9 @@ async function resolveBroker() {
 }
 
 function montarMensagemResumo(r, nomeBroker, extraInfo = '') {
-  if (!r) return `Olá ${nomeBroker}! Gostaria de fazer uma simulação de financiamento para imóvel pronto em Bauru.`;
+  if (!r) return `Olá ${nomeBroker}! Gostaria de fazer uma simulação Caixa para imóvel pronto em Bauru.`;
   const lines = [
-    `Olá ${nomeBroker}! Fiz uma estimativa para imóvel pronto no Portal Bauru Imóveis:`,
+    `Olá ${nomeBroker}! Fiz uma simulação Caixa para imóvel pronto no Portal Bauru Imóveis:`,
     `• Renda familiar: ${formatBRL(r.renda)}`,
     `• Dependente(s): ${r.temDependente ? 'Sim' : 'Não'} · 1º imóvel: ${r.primeiroImovel ? 'Sim' : 'Não'}`,
     `• Entrada + FGTS: ${formatBRL(r.entrada + r.fgts)}`,
@@ -728,18 +735,21 @@ $('enviarWaBtn').addEventListener('click', async e => {
   window.open(`https://wa.me/${dest.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
 });
 
-$('consultNewBtn').addEventListener('click', async e => {
+$('consultPrivateBankBtn').addEventListener('click', async e => {
   e.preventDefault();
   const dest = await resolveBroker();
-  const msg = `Olá ${dest.nome}! Vim pela página de simulação do Portal Bauru Imóveis e gostaria de consultar as condições para imóveis novos.`;
-  window.open(`https://wa.me/${dest.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  const r = lastResult;
+  const baseTxt = r
+    ? `Olá ${dest.nome}! Vim pelo simulador do Portal Bauru Imóveis e gostaria de fazer uma simulação em banco privado (renda informada: ${formatBRL(r.renda)}, entrada+FGTS: ${formatBRL(r.entrada + r.fgts)}).`
+    : `Olá ${dest.nome}! Vim pelo simulador do Portal Bauru Imóveis e gostaria de fazer uma simulação em banco privado.`;
+  window.open(`https://wa.me/${dest.whatsapp}?text=${encodeURIComponent(baseTxt)}`, '_blank', 'noopener,noreferrer');
 });
 
 /* Cadastro completo para simulação */
 $('abrirCadastroSimBtn').addEventListener('click', () => {
   const r = lastResult;
   $('cadSimSummary').innerHTML = r
-    ? `<strong>Resumo da estimativa atual (imóvel pronto):</strong><br>Renda: <strong>${formatBRL(r.renda)}</strong> · Dependente: <strong>${r.temDependente ? 'Sim' : 'Não'}</strong> · 1º imóvel: <strong>${r.primeiroImovel ? 'Sim' : 'Não'}</strong> · Entrada+FGTS: <strong>${formatBRL(r.entrada + r.fgts)}</strong><br>Possível crédito: <strong>~${formatBRL(r.creditoLiberado)}</strong> · Possível parcela: <strong>até ${formatBRL(r.parcelaMax)}/mês</strong> · Prazo: <strong>até ${r.meses}m</strong> · Possível subsídio: <strong>~${formatBRL(r.subsidio)}</strong>`
+    ? `<strong>Resumo da simulação Caixa (imóvel pronto):</strong><br>Renda: <strong>${formatBRL(r.renda)}</strong> · Dependente: <strong>${r.temDependente ? 'Sim' : 'Não'}</strong> · 1º imóvel: <strong>${r.primeiroImovel ? 'Sim' : 'Não'}</strong> · Entrada+FGTS: <strong>${formatBRL(r.entrada + r.fgts)}</strong><br>Possível crédito: <strong>~${formatBRL(r.creditoLiberado)}</strong> · Possível parcela: <strong>até ${formatBRL(r.parcelaMax)}/mês</strong> · Prazo: <strong>até ${r.meses}m</strong> · Possível subsídio: <strong>~${formatBRL(r.subsidio)}</strong>`
     : '';
   $('cadSimForm').reset();
   $('cadSimForm').hidden = false;
@@ -766,13 +776,14 @@ $('cadSimForm').addEventListener('submit', async e => {
     return;
   }
   const r = lastResult;
+  const bancoPref = $('cadBancoPref').value;
   const tipoPref = $('cadTipoImovel').value;
   const bairroPref = $('cadBairro').value.trim();
   const obsPref = $('cadObs').value.trim();
 
   const interesseResumo = r
-    ? `Simulação imóvel pronto | Renda: ${formatBRL(r.renda)} | Dep: ${r.temDependente ? 'Sim' : 'Não'} | 1º imov: ${r.primeiroImovel ? 'Sim' : 'Não'} | Ent+FGTS: ${formatBRL(r.entrada + r.fgts)} | Prazo: ${r.meses}m | Cred: ~${formatBRL(r.creditoLiberado)} | Parc: ${formatBRL(r.parcelaMax)} | Sub: ~${formatBRL(r.subsidio)} | Tipo: ${tipoPref}${bairroPref ? ' | Bairro: ' + bairroPref : ''}${obsPref ? ' | Obs: ' + obsPref : ''}`.slice(0, 500)
-    : `Simulação imóvel pronto | Tipo: ${tipoPref}`;
+    ? `Simulação (${bancoPref}) | Renda: ${formatBRL(r.renda)} | Dep: ${r.temDependente ? 'Sim' : 'Não'} | 1º imov: ${r.primeiroImovel ? 'Sim' : 'Não'} | Ent+FGTS: ${formatBRL(r.entrada + r.fgts)} | Prazo: ${r.meses}m | Cred: ~${formatBRL(r.creditoLiberado)} | Parc: ${formatBRL(r.parcelaMax)} | Sub: ~${formatBRL(r.subsidio)} | Tipo: ${tipoPref}${bairroPref ? ' | Bairro: ' + bairroPref : ''}${obsPref ? ' | Obs: ' + obsPref : ''}`.slice(0, 500)
+    : `Simulação (${bancoPref}) | Tipo: ${tipoPref}`;
 
   const btn = $('cadSimSubmit');
   btn.disabled = true;
@@ -780,7 +791,7 @@ $('cadSimForm').addEventListener('submit', async e => {
   $('cadSimFeedback').textContent = '';
 
   const dest = await resolveBroker();
-  const extraTxt = `• Cliente: ${nome} (${$('cadTelefone').value.trim()})\n• Preferência: ${tipoPref}${bairroPref ? ' em ' + bairroPref : ''}${obsPref ? '\n• Obs: ' + obsPref : ''}`;
+  const extraTxt = `• Cliente: ${nome} (${$('cadTelefone').value.trim()})\n• Modalidade: ${bancoPref} · Tipo: ${tipoPref}${bairroPref ? ' em ' + bairroPref : ''}${obsPref ? '\n• Obs: ' + obsPref : ''}`;
   const waUrl = `https://wa.me/${dest.whatsapp}?text=${encodeURIComponent(montarMensagemResumo(r, dest.nome, extraTxt))}`;
 
   try {
@@ -800,7 +811,7 @@ $('cadSimForm').addEventListener('submit', async e => {
   $('cadSimDone').hidden = false;
   $('cadSimDone').innerHTML = `
     <strong>Cadastro registrado!</strong>
-    <div>Recebemos suas informações para a simulação personalizada de imóvel pronto. Se preferir falar agora com ${dest.nome}, toque abaixo:</div>
+    <div>Recebemos suas informações (${bancoPref}). Se preferir falar agora com ${dest.nome}, toque abaixo:</div>
     <a href="${waUrl}" target="_blank" rel="noopener noreferrer">Abrir conversa com ${dest.nome} no WhatsApp</a>
   `;
 });
