@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="/logo.svg">
 <style>
 :root{font-family:Arial,Helvetica,sans-serif;color:#14253D;background:#F6F1EA}
-*{box-sizing:border-box}body{margin:0}a{color:inherit}
+*{box-sizing:border-box}body{margin:0;padding-bottom:96px}a{color:inherit}
 header{background:#14253D;color:#fff;padding:19px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}
 header strong{font-size:21px}header small{color:#D6BC7A}
 main{max-width:1100px;margin:25px auto;padding:0 15px}
@@ -20,7 +20,7 @@ h1{font-size:25px}h2{font-size:21px}h3{font-size:17px;margin:0 0 12px}
 input,select,textarea{width:100%;padding:12px;border:1px solid #D5D8DD;border-radius:9px;font:inherit;margin:7px 0 16px;background:#fff;color:#14253D;min-width:0}
 textarea{min-height:110px}input:focus,select:focus,textarea:focus{outline:2px solid #F85F08;outline-offset:1px}
 button,.button{border:0;border-radius:10px;background:#F85F08;color:white;padding:12px 18px;font-weight:700;cursor:pointer;font:inherit;text-decoration:none;display:inline-block;text-align:center}
-button.secondary{background:#14253D}button.ghost{background:#E9EDF2;color:#14253D}
+button.secondary{background:#14253D}button.ghost{background:#E9EDF2;color:#14253D}button.emerald{background:#168A4D;color:#fff}
 button:disabled{opacity:.55;cursor:wait}.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:170px}
 .hidden{display:none!important}.muted,.hint{color:#697386}.hint{font-size:13px;line-height:1.5}label{font-size:14px;font-weight:600}
 .error{color:#A12820}.success{color:#176D3B}#status{min-height:22px;font-size:14px}
@@ -32,9 +32,41 @@ button:disabled{opacity:.55;cursor:wait}.row{display:flex;gap:12px;flex-wrap:wra
 .options input{width:auto;margin:2px 0 0;flex-shrink:0}.check{display:flex;gap:8px;align-items:center;margin:12px 0}.check input{width:auto;margin:0}
 .cep-actions{display:flex;gap:10px;align-items:flex-start}.cep-actions input{flex:1}.cep-actions button{margin-top:7px;white-space:nowrap}
 .address-feedback{min-height:18px;margin:0 0 12px;font-size:13px}
+
+/* Lista de imóveis e seleção múltipla */
+.list-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
+.list-toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}
+.list-toolbar-actions button{font-size:12px;padding:8px 12px}
 .item{border-top:1px solid #EEE;padding:16px 0;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.item.is-selected{background:#FFF8F3;margin:0 -12px;padding:16px 12px;border-radius:12px;border-top-color:#FAD7C0}
+.item-left{display:flex;align-items:flex-start;gap:12px;min-width:0;flex:1}
+.item-select-box{width:21px;height:21px;margin:3px 0 0;accent-color:#F85F08;cursor:pointer;flex-shrink:0}
 .item-details{min-width:0;overflow-wrap:anywhere}.item-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
-.item-actions button{font-size:12px;padding:10px 12px}.search-info{font-size:13px;color:#697386;margin:0 0 8px}.copy-feedback{font-size:12px;color:#176D3B;margin-top:5px}
+.item-actions button{font-size:12px;padding:10px 12px}.search-info{font-size:13px;color:#697386;margin:0}.copy-feedback{font-size:12px;color:#176D3B;margin-top:5px}
+
+/* Gerador de links automáticos por condomínio/filtro */
+.link-builder{border:1px solid #DCE3EA;border-radius:14px;background:#F8FAFC;margin:10px 0 16px;overflow:hidden}
+.link-builder summary{padding:14px 16px;cursor:pointer;font-weight:700;color:#14253D;display:flex;align-items:center;justify-content:space-between}
+.link-builder-body{padding:16px;border-top:1px solid #DCE3EA;background:#FFF}
+.link-preview-box{background:#F1F5F9;border:1px solid #CBD5E1;border-radius:9px;padding:10px 12px;font-size:12.5px;color:#334155;word-break:break-all;margin:4px 0 12px}
+.link-builder-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* Barra flutuante de envio da seleção múltipla */
+.share-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:#14253D;color:#FFF;padding:14px 16px;
+  box-shadow:0 -8px 28px rgba(11,27,48,.28);border-top:2px solid #F85F08;
+}
+.share-bar-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.share-count-badge{background:#F85F08;color:#FFF;font-weight:800;font-size:13px;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.share-bar input,.share-bar select{margin:0;padding:10px 12px;font-size:14px;border-radius:9px;border:1px solid rgba(255,255,255,.25);background:#FFF;color:#14253D}
+.share-bar input{flex:1;min-width:190px}
+.share-bar select{width:auto;min-width:145px}
+.share-bar-btns{display:flex;gap:8px;flex-wrap:wrap}
+.share-bar-btns button{padding:10px 14px;font-size:13px;white-space:nowrap}
+.share-bar-status{width:100%;font-size:12.5px;color:#D6BC7A;margin-top:2px}
+.share-bar-status input{margin-top:6px;width:100%}
+
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:15px 0}
 .photo{border:1px solid #DDD;border-radius:12px;overflow:hidden;padding:8px;background:#FAFAFA}
 .photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:7px}
@@ -50,7 +82,12 @@ details.advanced summary{padding:17px 19px;cursor:pointer;font-weight:700}detail
 .watermark-info p{font-size:13px;color:#556578;line-height:1.55}#watermarkPreview{display:block;width:min(100%,520px);height:auto;margin:12px auto;border-radius:10px;background:#E8E9EA}
 .final-preview{border:1px solid #E1D6C7;background:#F6F1EA;border-radius:14px;padding:22px;margin:24px 0 4px}
 .final-preview h3{font-size:20px}.final-preview .button{margin:12px 0 4px}.final-preview p{line-height:1.5;font-size:14px}
-@media(max-width:550px){.card{padding:16px}.section{padding:15px}.item{display:block}.item-actions{justify-content:flex-start;margin-top:8px}.cep-actions{flex-wrap:wrap}.cep-actions button{margin-top:0}.options{grid-template-columns:1fr 1fr}header strong{font-size:18px}.button{width:100%}}
+@media(max-width:650px){
+  .card{padding:16px}.section{padding:15px}.item{display:block}.item-actions{justify-content:flex-start;margin-top:10px;padding-left:33px}
+  .cep-actions{flex-wrap:wrap}.cep-actions button{margin-top:0}.options{grid-template-columns:1fr 1fr}header strong{font-size:18px}.button{width:100%}
+  .share-bar-inner{flex-direction:column;align-items:stretch}
+  .share-bar select,.share-bar-btns button{width:100%}
+}
 @media(max-width:380px){.options{grid-template-columns:1fr}}
 </style>
 </head>
@@ -65,8 +102,58 @@ details.advanced summary{padding:17px 19px;cursor:pointer;font-weight:700}detail
 </section>
 <section id="dashboard" class="hidden">
   <div class="row" style="align-items:center"><h1>Gerenciar imóveis</h1><div style="text-align:right"><a class="button" href="residenciais-admin.html" style="background:#14253D;margin:0 6px 6px 0">Gerenciar residenciais</a><a class="button" href="visitas-admin.html" style="background:#14253D;margin:0 6px 6px 0">Agendar visitas</a><a class="button" href="pesquisas-admin.html" style="background:#14253D;margin:0 6px 6px 0">Pesquisas pós-visita</a><button id="logout" class="ghost">Sair</button></div></div>
-  <section class="card"><div class="row"><input id="search" placeholder="Buscar condomínio, bairro, código ou características" aria-label="Buscar imóveis"><button id="new" type="button" style="flex:0 0 auto">+ Novo imóvel</button></div>
-  <label>Filtrar anúncios<select id="filtroV2"><option value="">Todos</option><option value="ativos">Ativos</option><option value="inativos">Desativados</option><option value="destaques">Destacados</option><option value="vendidos">Vendidos</option></select></label><p id="searchCount" class="search-info" role="status"></p><div id="items"></div></section>
+
+  <section class="card">
+    <div class="row"><input id="search" placeholder="Buscar condomínio, bairro, código ou características" aria-label="Buscar imóveis"><button id="new" type="button" style="flex:0 0 auto">+ Novo imóvel</button></div>
+    <label>Filtrar anúncios<select id="filtroV2"><option value="">Todos</option><option value="ativos">Ativos</option><option value="inativos">Desativados</option><option value="destaques">Destacados</option><option value="vendidos">Vendidos</option></select></label>
+
+    <!-- GERADOR AUTOMÁTICO DE LINK POR CONDOMÍNIO OU FILTRO -->
+    <details class="link-builder" id="linkBuilderDetails">
+      <summary><span>🔗 Gerar link automático por Condomínio, Bairro ou Faixa de Preço</span><span class="muted" style="font-size:12px">Abrir</span></summary>
+      <div class="link-builder-body">
+        <p class="hint" style="margin-top:0">Ideal quando o cliente pede tudo de um condomínio (ex.: Residencial Berati) ou de uma faixa de valor. O link atualiza sozinho conforme o estoque.</p>
+        <div class="row">
+          <label>Condomínio / Residencial
+            <select id="lbCondominio"><option value="">Todos os condomínios</option></select>
+          </label>
+          <label>Tipo de imóvel
+            <select id="lbTipo"><option value="">Todos os tipos</option><option value="apartamento">Apartamento</option><option value="casa">Casa</option><option value="sobrado">Sobrado</option><option value="terreno">Terreno</option><option value="chacara">Chácara</option><option value="comercial">Comercial</option></select>
+          </label>
+          <label>Valor máximo
+            <select id="lbPreco"><option value="">Sem limite</option><option value="150000">Até R$ 150 mil</option><option value="200000">Até R$ 200 mil</option><option value="250000">Até R$ 250 mil</option><option value="300000">Até R$ 300 mil</option><option value="350000">Até R$ 350 mil</option><option value="400000">Até R$ 400 mil</option><option value="500000">Até R$ 500 mil</option><option value="600000">Até R$ 600 mil</option><option value="750000">Até R$ 750 mil</option><option value="1000000">Até R$ 1 milhão</option></select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Bairro ou palavra-chave (opcional)
+            <input id="lbBusca" placeholder="Ex.: Jardim Estoril, Higienópolis">
+          </label>
+          <label>Título da página para o cliente (opcional)
+            <input id="lbTitulo" placeholder="Ex.: Apartamentos até R$ 200 mil em Bauru">
+          </label>
+          <label>Corretor responsável
+            <select id="lbBroker"><option value="rafael">Rafael</option><option value="debora">Débora</option></select>
+          </label>
+        </div>
+        <div class="link-preview-box" id="lbPreviewUrl">https://portalbauruimoveis.com.br/imoveis?ref=rafael</div>
+        <div class="link-builder-actions">
+          <button type="button" class="secondary" id="lbCopyBtn">Copiar link filtrado</button>
+          <button type="button" class="emerald" id="lbWaBtn">Enviar no WhatsApp</button>
+          <button type="button" class="ghost" id="lbOpenBtn">Testar link</button>
+          <span id="lbFeedback" class="copy-feedback" role="status"></span>
+        </div>
+      </div>
+    </details>
+
+    <div class="list-toolbar">
+      <p id="searchCount" class="search-info" role="status"></p>
+      <div class="list-toolbar-actions">
+        <button type="button" class="ghost" id="selectAllVisible">Marcar visíveis para link único</button>
+        <button type="button" class="ghost hidden" id="clearSelectionTop">Limpar marcação</button>
+      </div>
+    </div>
+    <div id="items"></div>
+  </section>
+
   <section id="editor" class="card hidden">
     <h2 id="editorTitle">Novo imóvel</h2>
     <p class="hint">Siga a sequência: endereço, características, valores, descrição, fotografias e visualização do anúncio.</p>
@@ -148,8 +235,8 @@ details.advanced summary{padding:17px 19px;cursor:pointer;font-weight:700}detail
       <section class="section">
         <h3>10. Situação e publicação</h3>
         <div class="row"><label>Situação<select id="situacao"><option value="disponivel">Disponível</option><option value="reservado">Reservado</option><option value="vendido">Vendido</option><option value="alugado">Alugado</option></select></label>
-        <label>Selo comercial<select id="selo"><option value="nenhum">Sem selo</option><option value="destaque">Destaque</option><option value="exclusivo">Exclusivo</option><option value="novidade">Novidade</option></select></label></div>
-        <label class="check"><input id="destaque" type="checkbox">Exibir na página inicial</label>
+        <label>Selo comercial<select id="selo"><option value="nenhum">Sem selo</option><option value="novidade">Novidade</option><option value="preco_reduzido">Preço reduzido</option><option value="atualizado">Atualizado</option><option value="destaque">Destaque</option><option value="exclusivo">Exclusivo</option></select></label></div>
+        <label class="check"><input id="destaque" type="checkbox">Sinalização interna de destaque</label>
         <label class="check"><input id="publicado" type="checkbox">Publicar anúncio no site</label>
         <details class="advanced"><summary>Confirmação de disponibilidade (opcional)</summary><div class="details-body"><label>Última confirmação<input id="disponibilidade_confirmada_em" type="date"></label></div></details>
         <div class="notice">Se preferir, deixe como rascunho, envie as fotos e clique em <strong>Publicar anúncio</strong> na última etapa. Informações confidenciais e contatos de proprietários não devem aparecer nos campos públicos.</div>
@@ -181,6 +268,25 @@ details.advanced summary{padding:17px 19px;cursor:pointer;font-weight:700}detail
 </section>
 <p id="status" role="status"></p>
 </main>
+
+<!-- BARRA FLUTUANTE PARA COMPARTILHAR SELEÇÃO MÚLTIPLA -->
+<div id="shareBar" class="share-bar hidden" role="region" aria-label="Compartilhar seleção de imóveis">
+  <div class="share-bar-inner">
+    <span id="shareCountBadge" class="share-count-badge">0 selecionados</span>
+    <input id="shareTitle" type="text" placeholder="Título opcional (ex.: Residencial Berati ou Seleção para você)">
+    <select id="shareBroker" aria-label="Corretor do link">
+      <option value="rafael">Corretor: Rafael</option>
+      <option value="debora">Corretor: Débora</option>
+    </select>
+    <div class="share-bar-btns">
+      <button type="button" id="shareCopyBtn">Copiar link único</button>
+      <button type="button" class="emerald" id="shareWaBtn">Enviar no WhatsApp</button>
+      <button type="button" class="ghost" id="shareClearBtn">Limpar</button>
+    </div>
+    <div id="shareBarStatus" class="share-bar-status hidden" role="status"></div>
+  </div>
+</div>
+
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const supabase=createClient('https://dtkszimtovtqdojjpqsy.supabase.co','sb_publishable_sLtgD3fLRhSkrNWd_3M5Ww_a7q4gxJi');
@@ -210,9 +316,192 @@ const groups={
 };
 const legacy={planejados:['Cozinha planejada','Quarto(s) com planejados','Banheiro(s) com planejados'],climatizacao:['Infraestrutura para ar-condicionado'],condominio_seguranca:['Portaria virtual'],apartamento_posicao:['Térreo comum','Térreo garden (quintal privativo)'],acabamentos:['Projeto luminotécnico']};
 let records=[],editing=null,currentProperty=null,currentDetails={},photoRecords=[],orderBusy=false,cepRequest=0,originalAddress={quadra:null,numero:null};
+const selectedShareIds=new Set();
 const inform=(msg,bad=false)=>{$('status').textContent=msg;$('status').className=bad?'error':'success'};
 const normalized=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
-const propertyLink=(id,broker)=>{const u=new URL('imovel.html',location.href);u.searchParams.set('id',id);u.searchParams.set('ref',broker);return u.href};
+const slugify=v=>normalized(v).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const propertyLink=(id,broker)=>{const u=new URL('/imovel',location.origin);u.searchParams.set('id',id);u.searchParams.set('ref',broker);return u.href};
+
+// Sincroniza preferência de corretor entre o gerador de filtros e a barra de seleção múltipla
+const BROKER_PREF_KEY='portal_bauru_admin_broker_pref';
+try{
+  const savedBroker=localStorage.getItem(BROKER_PREF_KEY);
+  if(savedBroker==='rafael'||savedBroker==='debora'){
+    $('shareBroker').value=savedBroker;
+    $('lbBroker').value=savedBroker;
+  }
+}catch(_){}
+function syncBrokerPref(val){
+  $('shareBroker').value=val;
+  $('lbBroker').value=val;
+  try{localStorage.setItem(BROKER_PREF_KEY,val)}catch(_){}
+  updateFilteredLinkPreview();
+}
+$('shareBroker').addEventListener('change',e=>syncBrokerPref(e.target.value));
+$('lbBroker').addEventListener('change',e=>syncBrokerPref(e.target.value));
+
+async function copyTextToClipboard(text){
+  if(navigator.clipboard&&window.isSecureContext){
+    await navigator.clipboard.writeText(text);
+    return true;
+  }
+  const x=document.createElement('textarea');
+  x.value=text;
+  x.style.cssText='position:fixed;opacity:0';
+  document.body.append(x);
+  x.select();
+  const ok=document.execCommand('copy');
+  x.remove();
+  if(!ok)throw Error('Cópia indisponível');
+  return true;
+}
+
+/* ============================================================================
+   GERADOR DE LINK ÚNICO (SELEÇÃO MÚLTIPLA + CONDOMÍNIO / FILTROS)
+   ============================================================================ */
+function buildSelectionShareUrl(){
+  const selectedRecords=records.filter(r=>selectedShareIds.has(String(r.id)));
+  const tokens=selectedRecords.map(r=>(r.codigo&&String(r.codigo).trim())?String(r.codigo).trim():String(r.id));
+  const u=new URL('/imoveis',location.origin);
+  u.searchParams.set('selecao',tokens.join(','));
+  const title=$('shareTitle').value.trim();
+  if(title)u.searchParams.set('titulo',title);
+  u.searchParams.set('ref',$('shareBroker').value||'rafael');
+  return{url:u.href,count:selectedRecords.length,title};
+}
+
+function updateShareBar(){
+  const count=selectedShareIds.size;
+  const bar=$('shareBar');
+  const clearTop=$('clearSelectionTop');
+  bar.classList.toggle('hidden',count===0);
+  clearTop.classList.toggle('hidden',count===0);
+  $('shareCountBadge').textContent=count===1?'1 imóvel selecionado':`${count} imóveis selecionados`;
+  const st=$('shareBarStatus');
+  st.classList.add('hidden');
+  st.replaceChildren();
+}
+
+$('shareCopyBtn').addEventListener('click',async()=>{
+  const{url,count}=buildSelectionShareUrl();
+  if(!count)return;
+  const st=$('shareBarStatus');
+  st.classList.remove('hidden');
+  st.replaceChildren();
+  try{
+    await copyTextToClipboard(url);
+    st.textContent='Link único com '+count+' imóvel(is) copiado! Cole no WhatsApp do cliente.';
+  }catch(_){
+    st.textContent='Copie o link abaixo:';
+    const inp=document.createElement('input');
+    inp.value=url;inp.readOnly=true;inp.onclick=()=>inp.select();
+    st.append(inp);inp.focus();inp.select();
+  }
+});
+
+$('shareWaBtn').addEventListener('click',()=>{
+  const{url,count,title}=buildSelectionShareUrl();
+  if(!count)return;
+  const intro=title
+    ?`Olá! Separei esta seleção especial (${title}) com ${count} ${count===1?'opção':'opções'} no Portal Bauru Imóveis:`
+    :`Olá! Separei ${count} ${count===1?'opção de imóvel':'opções de imóveis'} no Portal Bauru Imóveis para você conferir:`;
+  const msg=`${intro}\n\n${url}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,'_blank','noopener,noreferrer');
+});
+
+function clearAllSelection(){
+  selectedShareIds.clear();
+  updateShareBar();
+  render();
+}
+$('shareClearBtn').addEventListener('click',clearAllSelection);
+$('clearSelectionTop').addEventListener('click',clearAllSelection);
+
+function buildFilteredShareUrl(){
+  const u=new URL('/imoveis',location.origin);
+  const cond=$('lbCondominio').value.trim();
+  const tipo=$('lbTipo').value.trim();
+  const preco=$('lbPreco').value.trim();
+  const busca=$('lbBusca').value.trim();
+  const titulo=$('lbTitulo').value.trim();
+  const broker=$('lbBroker').value||'rafael';
+
+  if(cond)u.searchParams.set('condominio',cond);
+  if(tipo)u.searchParams.set('tipo',tipo);
+  if(preco)u.searchParams.set('preco',preco);
+  if(busca)u.searchParams.set('busca',busca);
+  if(titulo)u.searchParams.set('titulo',titulo);
+  u.searchParams.set('ref',broker);
+  return u.href;
+}
+
+function updateFilteredLinkPreview(){
+  const box=$('lbPreviewUrl');
+  if(box)box.textContent=buildFilteredShareUrl();
+}
+for(const id of ['lbCondominio','lbTipo','lbPreco','lbBusca','lbTitulo']){
+  $(id).addEventListener('input',updateFilteredLinkPreview);
+  $(id).addEventListener('change',updateFilteredLinkPreview);
+}
+
+$('lbCopyBtn').addEventListener('click',async()=>{
+  const url=buildFilteredShareUrl();
+  const fb=$('lbFeedback');
+  try{
+    await copyTextToClipboard(url);
+    fb.textContent='Link copiado!';
+  }catch(_){
+    fb.textContent='Copie o endereço exibido acima.';
+  }
+});
+
+$('lbWaBtn').addEventListener('click',()=>{
+  const url=buildFilteredShareUrl();
+  const condText=$('lbCondominio').selectedOptions[0]?.textContent||'';
+  const hasCond=Boolean($('lbCondominio').value);
+  const titulo=$('lbTitulo').value.trim();
+  const label=titulo||(hasCond?condText:'opções selecionadas em Bauru');
+  const msg=`Olá! Separei este link atualizado (${label}) no Portal Bauru Imóveis para você conferir:\n\n${url}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,'_blank','noopener,noreferrer');
+});
+
+$('lbOpenBtn').addEventListener('click',()=>{
+  window.open(buildFilteredShareUrl(),'_blank','noopener,noreferrer');
+});
+
+function refreshLinkBuilderCondominios(){
+  const sel=$('lbCondominio');
+  if(!sel)return;
+  const current=sel.value;
+  const map=new Map();
+  for(const r of records){
+    if(r.publicado&&r.empreendimento&&String(r.empreendimento).trim()){
+      const name=String(r.empreendimento).trim();
+      const sl=slugify(name);
+      if(sl&&!map.has(sl))map.set(sl,name);
+    }
+  }
+  for(const c of condosV2){
+    if(c.nome&&String(c.nome).trim()){
+      const name=String(c.nome).trim();
+      const sl=slugify(name);
+      if(sl&&!map.has(sl))map.set(sl,name);
+    }
+  }
+  sel.replaceChildren();
+  const optAll=document.createElement('option');
+  optAll.value='';optAll.textContent='Todos os condomínios';
+  sel.append(optAll);
+  const sorted=[...map.entries()].sort((a,b)=>a[1].localeCompare(b[1],'pt-BR'));
+  for(const [sl,name] of sorted){
+    const opt=document.createElement('option');
+    opt.value=sl;opt.textContent=name;
+    sel.append(opt);
+  }
+  if([...map.keys()].includes(current))sel.value=current;
+  updateFilteredLinkPreview();
+}
+
 function moneyInput(value){
  const v=String(value??'').replace(/[^\d,]/g,''),comma=v.indexOf(',');
  const part=(comma<0?v:v.slice(0,comma)).replace(/^0+(?=\d)/,'')||'0';
@@ -297,30 +586,63 @@ async function check(){
 }
 async function load(){
  const {data,error}=await supabase.from('imoveis').select('*').order('atualizado_em',{ascending:false});
- if(error){inform('Erro ao consultar imóveis: '+error.message,true);return}records=data||[];render();await refreshCondosV2();
+ if(error){inform('Erro ao consultar imóveis: '+error.message,true);return}records=data||[];render();await refreshCondosV2();refreshLinkBuilderCondominios();
 }
 async function copyBrokerLink(id,broker,feedback){
  const url=propertyLink(id,broker);
  try{
-   if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(url);
-   else{const x=document.createElement('textarea');x.value=url;x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();const ok=document.execCommand('copy');x.remove();if(!ok)throw Error('Cópia indisponível')}
+   await copyTextToClipboard(url);
    feedback.textContent='Link de '+(broker==='rafael'?'Rafael':'Débora')+' copiado!';
  }catch(e){feedback.textContent='Copie este endereço:';const x=document.createElement('input');x.value=url;x.readOnly=true;x.onclick=()=>x.select();feedback.append(x);x.focus();x.select()}
 }
-function render(){
+
+function getFilteredList(){
  const words=normalized($('search').value.trim()).split(/\s+/).filter(Boolean);
- const list=records.filter(r=>{
+ return records.filter(r=>{
    const txt=normalized([r.codigo,r.logradouro,r.numero,r.complemento,r.titulo,r.empreendimento,r.bairro,r.tipo,r.finalidade,r.descricao,r.diferenciais,JSON.stringify(r.detalhes||{}),...(Array.isArray(r.caracteristicas)?r.caracteristicas:[])].join(' '));
    const f=$('filtroV2').value;return words.every(w=>txt.includes(w))&&(!f||(f==='ativos'&&r.publicado)||(f==='inativos'&&!r.publicado)||(f==='destaques'&&r.destaque)||(f==='vendidos'&&r.situacao==='vendido'));
  });
+}
+
+$('selectAllVisible').addEventListener('click',()=>{
+  const visiblePublished=getFilteredList().filter(r=>r.publicado&&r.id);
+  for(const r of visiblePublished)selectedShareIds.add(String(r.id));
+  updateShareBar();
+  render();
+});
+
+function render(){
+ const list=getFilteredList();
  const root=$('items');root.replaceChildren();$('searchCount').textContent=list.length+' imóvel(is) encontrado(s).';
  if(!list.length){const p=document.createElement('p');p.className='muted';p.textContent='Nenhum imóvel encontrado.';root.append(p)}
  for(const r of list){
-   const item=document.createElement('div');item.className='item';
+   const isChecked=selectedShareIds.has(String(r.id));
+   const item=document.createElement('div');item.className='item'+(isChecked?' is-selected':'');
+
+   const left=document.createElement('div');left.className='item-left';
+   if(r.publicado&&r.id){
+     const cb=document.createElement('input');
+     cb.type='checkbox';
+     cb.className='item-select-box';
+     cb.checked=isChecked;
+     cb.setAttribute('aria-label','Selecionar '+(r.titulo||'imóvel')+' para link compartilhado');
+     cb.addEventListener('change',()=>{
+       const key=String(r.id);
+       if(cb.checked)selectedShareIds.add(key);
+       else selectedShareIds.delete(key);
+       item.classList.toggle('is-selected',cb.checked);
+       updateShareBar();
+     });
+     left.append(cb);
+   }
+
    const info=document.createElement('div');info.className='item-details';
    const title=document.createElement('strong');title.textContent=r.titulo||'Imóvel sem título';
-   const sub=document.createElement('div');sub.className='muted';sub.textContent=[r.codigo,r.empreendimento,r.bairro,r.publicado?'Ativo':'Desativado'].filter(Boolean).join(' • ');
+   const priceText=r.preco?'R$ '+moneyDisplay(r.preco):null;
+   const sub=document.createElement('div');sub.className='muted';sub.textContent=[r.codigo,r.empreendimento,r.bairro,priceText,r.publicado?'Ativo':'Desativado'].filter(Boolean).join(' • ');
    const feedback=document.createElement('div');feedback.className='copy-feedback';feedback.setAttribute('role','status');info.append(title,sub,feedback);
+   left.append(info);
+
    const actions=document.createElement('div');actions.className='item-actions';
    const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Editar';edit.onclick=()=>openEditor(r);actions.append(edit); 
    function action(label,fn,cls='ghost'){const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.onclick=async()=>{if(photoUploading||$('saveProperty').disabled)return;b.disabled=true;try{await fn()}catch(e){inform(e.message,true)}finally{b.disabled=false}};actions.append(b)}
@@ -333,7 +655,7 @@ function render(){
    if(r.publicado&&r.id){for(const broker of ['rafael','debora']){
      const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent='Copiar link '+(broker==='rafael'?'Rafael':'Débora');b.onclick=()=>copyBrokerLink(r.id,broker,feedback);actions.append(b);
    }}
-   item.append(info,actions);root.append(item);
+   item.append(left,actions);root.append(item);
  }
 }
 const dateForInput=v=>{if(!v)return '';const d=new Date(v);return Number.isNaN(d.getTime())?'':d.toISOString().slice(0,10)};
@@ -348,6 +670,8 @@ function previewState(){
 async function changeProperty(r,values){
  const {data,error}=await supabase.from('imoveis').update(values).eq('id',r.id).select('id').single();if(error||!data)throw Error(error?.message||'Alteração não confirmada');
  if(editing===r.id){currentProperty={...currentProperty,...values};for(const k of Object.keys(values)){const el=$(k);if(el){if(el.type==='checkbox')el.checked=values[k];else el.value=moneyFields.includes(k)?moneyDisplay(values[k]):values[k]??''}};previewState()}
+ if(values.publicado===false)selectedShareIds.delete(String(r.id));
+ updateShareBar();
  await load();inform('Anúncio atualizado.');
 }
 async function removeProperty(r){
@@ -356,6 +680,8 @@ async function removeProperty(r){
  const original=await supabase.storage.from(bucket).list(String(r.id)+'/originais',{limit:1000});
  const paths=[...(photos.data||[]).map(x=>x.caminho),...(original.data||[]).filter(x=>x.id).map(x=>String(r.id)+'/originais/'+x.name)].filter(Boolean);
  const result=await supabase.from('imoveis').delete().eq('id',r.id).select('id').single();if(result.error||!result.data)throw Error(result.error?.message||'Exclusão não confirmada');
+ selectedShareIds.delete(String(r.id));
+ updateShareBar();
  if(editing===r.id){editing=null;currentProperty=null;clearPending();$('editor').classList.add('hidden')}
  let storageError=null;if(paths.length){const result=await supabase.storage.from(bucket).remove([...new Set(paths)]);storageError=result.error}
  await load();inform(storageError?'Anúncio excluído, mas houve falha na limpeza das fotos: '+storageError.message:'Anúncio excluído definitivamente.',!!storageError);
@@ -525,11 +851,11 @@ const sharedKeysV2=['condominio_seguranca','condominio_lazer','condominio_servic
 $('aplicarCondominioV2').onclick=()=>{const c=condoMatchV2();if(!c){inform('Residencial não cadastrado. Preencha normalmente.');return}for(const k of ['cep','logradouro','bairro','cidade'])if(c[k])$(k).value=c[k];if(c.uf)$('estado').value=c.uf;fillDetails({...readDetails(),...Object.fromEntries(sharedKeysV2.filter(k=>c.infraestrutura?.[k]).map(k=>[k,c.infraestrutura[k]]))});inform('Dados do residencial preenchidos. Confira antes de salvar.')};
 async function linkCondominioV2(p){const nome=p.empreendimento?.trim();if(!nome){p.condominio_id=null;return}let c=condoMatchV2();if(!c&&$('guardarCondominioV2').checked){const {data,error}=await supabase.from('portal_condominios').insert({nome,cep:p.cep,logradouro:p.logradouro,bairro:p.bairro,cidade:p.cidade,uf:p.estado,infraestrutura:Object.fromEntries(sharedKeysV2.filter(k=>p.detalhes?.[k]).map(k=>[k,p.detalhes[k]]))}).select().single();if(error)throw error;c=data;await refreshCondosV2()}p.condominio_id=c?.id??null}
 $('filtroV2').onchange=render;
-buildGroups();updateType();check();
+buildGroups();updateType();updateFilteredLinkPreview();check();
 </script>
 <script>
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js');
+  navigator.serviceWorker.register('/sw.js').then(reg => reg.update()).catch(() => {});
 }
 </script>
 </body>
