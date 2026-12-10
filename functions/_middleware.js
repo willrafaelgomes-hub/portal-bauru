@@ -1,6 +1,6 @@
 /*
-  PORTAL BAURU IMOVEIS
-  SEO local automatico por bairro + textos locais + sitemap + links da home + redirects canonicos
+  PORTAL BAURU IMÓVEIS
+  Automação completa de SEO e GEO (Google, Bing, IAs e prévias do WhatsApp)
   Arquivo completo: functions/_middleware.js
 */
 
@@ -9,19 +9,15 @@ const API = 'https://dtkszimtovtqdojjpqsy.supabase.co';
 const KEY = 'sb_publishable_sLtgD3fLRhSkrNWd_3M5Ww_a7q4gxJi';
 const IMAGEM_PADRAO = `${SITE}/hero-portal-bauru.webp`;
 
-const CATEGORIAS = [
-  ['catApartamento', 'apartamentos-a-venda-em-bauru'],
-  ['catCasa', 'casas-a-venda-em-bauru'],
-  ['catTerreno', 'terrenos-a-venda-em-bauru']
-];
-
-const NAVEGACAO = `for (const [id, slug] of [
- ['catApartamento', 'apartamentos-a-venda-em-bauru'],
- ['catCasa', 'casas-a-venda-em-bauru'],
- ['catTerreno', 'terrenos-a-venda-em-bauru']
-]) {
- document.getElementById(id).href = linked('imoveis/' + slug);
-}`;
+const TIPOS_IMOVEL = {
+  apartamento: 'Apartamento',
+  casa: 'Casa',
+  sobrado: 'Sobrado',
+  terreno: 'Terreno',
+  chacara: 'Chácara',
+  comercial: 'Imóvel comercial',
+  outro: 'Imóvel'
+};
 
 const PESSOAS = {
   '@context': 'https://schema.org',
@@ -86,8 +82,9 @@ const TEXTOS_BAIRROS = {
 
 const CAMPOS = [
   'id', 'codigo', 'titulo', 'descricao', 'tipo',
-  'finalidade', 'preco', 'bairro', 'quartos',
-  'suites', 'vagas', 'area_privativa', 'situacao'
+  'finalidade', 'preco', 'bairro', 'empreendimento',
+  'quartos', 'suites', 'banheiros', 'vagas',
+  'area_privativa', 'situacao', 'atualizado_em', 'mostrar_empreendimento'
 ].join(',');
 
 const ESTILO = `
@@ -164,6 +161,14 @@ function comRef(destino, ref) {
   return u.href;
 }
 
+function urlStorageFoto(caminho) {
+  const limpo = String(caminho || '')
+    .split('/')
+    .map(encodeURIComponent)
+    .join('/');
+  return `${API}/storage/v1/object/public/portal-imoveis/${limpo}`;
+}
+
 function resposta(html, status = 200) {
   return new Response(html, {
     status,
@@ -194,16 +199,16 @@ async function consultar(tabela, select, filtros) {
   return data;
 }
 
-async function imoveisPublicos(apenasBairros = false) {
+async function imoveisPublicos(apenasResumo = false) {
   const todos = [];
   const limite = 500;
   for (let n = 0; n < 20; n++) {
     const dados = await consultar(
       'imoveis',
-      apenasBairros ? 'bairro,situacao' : CAMPOS,
+      apenasResumo ? 'id,bairro,finalidade,situacao,atualizado_em' : CAMPOS,
       {
         publicado: 'eq.true',
-        order: 'id.asc',
+        order: 'atualizado_em.desc',
         limit: limite,
         offset: n * limite
       }
@@ -212,7 +217,6 @@ async function imoveisPublicos(apenasBairros = false) {
     if (dados.length < limite) break;
   }
   return todos.filter(p =>
-    bairroValido(p.bairro) &&
     !['vendido', 'alugado'].includes(texto(p.situacao).toLowerCase())
   );
 }
@@ -220,6 +224,7 @@ async function imoveisPublicos(apenasBairros = false) {
 function agruparPorBairro(imoveis) {
   const mapa = new Map();
   for (const p of imoveis) {
+    if (!bairroValido(p.bairro)) continue;
     const slug = slugify(p.bairro);
     if (!mapa.has(slug)) {
       mapa.set(slug, { slug, nome: texto(p.bairro), imoveis: [] });
@@ -248,6 +253,8 @@ function estruturaSEO({ titulo, descricao, canonical, objeto, indexar, imagem })
 <meta property="og:description" content="${seguro(descricao)}">
 <meta property="og:url" content="${seguro(canonical)}">
 <meta property="og:image" content="${seguro(ogImage)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${seguro(ogImage)}">
 <script type="application/ld+json">${json}</script>
 <style>${ESTILO}</style>`;
 }
@@ -293,12 +300,7 @@ async function capaDosImoveis(lista) {
     });
     for (const f of rows) {
       if (!f.caminho || fotos.has(f.imovel_id)) continue;
-      const caminho = String(f.caminho)
-        .split('/').map(encodeURIComponent).join('/');
-      fotos.set(
-        f.imovel_id,
-        `${API}/storage/v1/object/public/portal-imoveis/${caminho}`
-      );
+      fotos.set(f.imovel_id, urlStorageFoto(f.caminho));
     }
   } catch (e) {
     console.warn('Capas dos bairros:', e.message);
@@ -330,9 +332,9 @@ async function paginaDeBairros(context, slug) {
     const canonical = `${SITE}/bairros`;
     const titulo = 'Imóveis por bairro em Bauru/SP | Portal Bauru Imóveis';
     const descricao = 'Explore os bairros com imóveis anunciados em Bauru/SP. Consulte opções publicadas, valores e características no Portal Bauru Imóveis.';
-    const itens = bairros.map(b => ({
+    const itens = bairros.map((b, idx) => ({
       '@type': 'ListItem',
-      position: bairros.indexOf(b) + 1,
+      position: idx + 1,
       name: b.nome,
       url: `${SITE}/bairros/${b.slug}`
     }));
@@ -421,8 +423,6 @@ ${bairros.length ? `<section class="grid" aria-label="Bairros">${cards}</section
   const fotos = await capaDosImoveis(imoveis);
   const primeiraFoto = fotos.values().next().value || IMAGEM_PADRAO;
 
-  // Páginas com um único anúncio continuam acessíveis, mas não são
-  // enviadas para indexação até oferecerem uma seleção mais útil.
   const head = estruturaSEO({
     titulo, descricao, canonical, objeto: schema,
     indexar: imoveis.length >= 2,
@@ -470,20 +470,172 @@ ${textoLocal}
   return resposta(corpoPagina(head, corpo, ref));
 }
 
+async function enriquecerImovel(context, url) {
+  const original = await context.next();
+  if (!original.ok || !original.headers.get('content-type')?.includes('text/html')) {
+    return original;
+  }
+
+  const id = texto(url.searchParams.get('id'));
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+    return original;
+  }
+
+  try {
+    const lista = await consultar('imoveis', CAMPOS, {
+      id: `eq.${id}`,
+      publicado: 'eq.true',
+      limit: 1
+    });
+    const p = lista[0];
+    if (!p) return original;
+
+    const fotosRows = await consultar('imovel_fotos', 'caminho,ordem', {
+      imovel_id: `eq.${id}`,
+      order: 'ordem.asc',
+      limit: 10
+    });
+    const fotos = fotosRows
+      .filter(f => f.caminho)
+      .map(f => urlStorageFoto(f.caminho));
+
+    const tipoNome = TIPOS_IMOVEL[p.tipo] || 'Imóvel';
+    const finalidadeNome = p.finalidade === 'locacao' ? 'para alugar' : 'à venda';
+    const localNome = p.bairro ? `no ${texto(p.bairro)}, em Bauru/SP` : 'em Bauru/SP';
+    const rawTitle = texto(p.titulo);
+    const titulo = rawTitle
+      ? `${rawTitle} | Portal Bauru Imóveis`
+      : `${tipoNome} ${finalidadeNome} ${localNome} | Portal Bauru Imóveis`;
+
+    const specs = [
+      p.quartos != null ? `${p.quartos} quarto(s)` : '',
+      Number(p.suites) > 0 ? `${p.suites} suíte(s)` : '',
+      p.vagas != null ? `${p.vagas} vaga(s)` : '',
+      Number(p.area_privativa) > 0 ? `${p.area_privativa} m²` : ''
+    ].filter(Boolean).join(', ');
+
+    const precoTexto = dinheiro(p.preco);
+    const descricao = [
+      `${tipoNome} ${finalidadeNome} ${localNome}.`,
+      specs ? `${specs}.` : '',
+      precoTexto !== 'Valor sob consulta' ? `Valor: ${precoTexto}.` : '',
+      p.descricao ? texto(p.descricao) : ''
+    ].filter(Boolean).join(' ').slice(0, 165).trim();
+
+    const canonical = `${SITE}/imovel?id=${encodeURIComponent(p.id)}`;
+    const imagemCapa = fotos[0] || IMAGEM_PADRAO;
+    const disponivel = String(p.finalidade || '').toLowerCase() === 'venda' &&
+      !['vendido', 'alugado'].includes(String(p.situacao || '').toLowerCase());
+
+    const schema = {
+      '@context': 'https://schema.org',
+      '@type': 'RealEstateListing',
+      '@id': `${canonical}#anuncio`,
+      url: canonical,
+      name: rawTitle || `${tipoNome} ${finalidadeNome} ${localNome}`,
+      description: texto(p.descricao) || descricao,
+      inLanguage: 'pt-BR',
+      mainEntity: {
+        '@type': 'Accommodation',
+        name: rawTitle || `${tipoNome} em Bauru`,
+        description: texto(p.descricao) || descricao,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Bauru',
+          addressRegion: 'SP',
+          addressCountry: 'BR',
+          ...(p.bairro ? { addressSubregion: texto(p.bairro) } : {})
+        },
+        ...(Number(p.area_privativa) > 0 ? {
+          floorSize: { '@type': 'QuantitativeValue', value: Number(p.area_privativa), unitCode: 'MTK' }
+        } : {}),
+        ...(p.quartos != null ? { numberOfBedrooms: Number(p.quartos) } : {}),
+        ...(p.banheiros != null ? { numberOfBathroomsTotal: Number(p.banheiros) } : {}),
+        ...(fotos.length ? { image: fotos } : {})
+      },
+      ...(Number(p.preco) > 0 ? {
+        offers: {
+          '@type': 'Offer',
+          price: Number(p.preco),
+          priceCurrency: 'BRL',
+          availability: p.situacao === 'reservado'
+            ? 'https://schema.org/LimitedAvailability'
+            : 'https://schema.org/InStock',
+          url: canonical
+        }
+      } : {}),
+      publisher: {
+        '@type': 'RealEstateAgent',
+        name: 'Portal Bauru Imóveis',
+        url: `${SITE}/`
+      }
+    };
+
+    let html = await original.clone().text();
+    html = html
+      .replace(/<title>[\s\S]*?<\/title>/i, `<title>${seguro(titulo)}</title>`)
+      .replace(/(<meta\b[^>]*\bid="robots-meta"[^>]*\bcontent=")[^"]*(")/i, `$1${disponivel ? 'index,follow,max-image-preview:large' : 'noindex,follow'}$2`)
+      .replace(/(<meta\b[^>]*\bid="seo-description"[^>]*\bcontent=")[^"]*(")/i, `$1${seguro(descricao)}$2`)
+      .replace(/(<meta\b[^>]*\bid="og-title"[^>]*\bcontent=")[^"]*(")/i, `$1${seguro(titulo)}$2`)
+      .replace(/(<meta\b[^>]*\bid="og-description"[^>]*\bcontent=")[^"]*(")/i, `$1${seguro(descricao)}$2`)
+      .replace(/(<meta\b[^>]*\bid="og-url"[^>]*\bcontent=")[^"]*(")/i, `$1${seguro(canonical)}$2`)
+      .replace(/(<meta\b[^>]*\bid="og-image"[^>]*\bcontent=")[^"]*(")/i, `$1${seguro(imagemCapa)}$2`)
+      .replace(/(<meta\b[^>]*\bid="twitter-image"[^>]*\bcontent=")[^"]*(")/i, `$1${seguro(imagemCapa)}$2`);
+
+    const headExtra = `<link rel="canonical" href="${seguro(canonical)}">
+<script type="application/ld+json" id="seo-structured-data">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
+    html = html.replace('</head>', `${headExtra}\n</head>`);
+
+    const noscriptHtml = `<noscript><article class="status"><h1>${seguro(rawTitle || `${tipoNome} ${finalidadeNome} ${localNome}`)}</h1><p><strong>${seguro(precoTexto)}</strong> · ${seguro(localNome)}</p>${specs ? `<p>${seguro(specs)}</p>` : ''}${p.descricao ? `<p>${seguro(texto(p.descricao))}</p>` : ''}</article></noscript>`;
+    html = html.replace('<div id="status"', `${noscriptHtml}\n<div id="status"`);
+
+    const headers = new Headers(original.headers);
+    headers.delete('Content-Length');
+    headers.delete('Content-Encoding');
+    headers.delete('ETag');
+    return new Response(html, { status: 200, headers });
+  } catch (e) {
+    console.warn('SEO dinâmico imóvel:', e.message);
+    return original;
+  }
+}
+
 async function enriquecerSitemap(context) {
   const original = await context.next();
   if (!original.ok) return original;
   let xml = await original.clone().text();
   if (!xml.includes('</urlset>')) return original;
   try {
-    const bairros = agruparPorBairro(await imoveisPublicos(true));
-    if (!bairros.length) return original;
-    const entradas = [`<url><loc>${SITE}/bairros</loc></url>`];
-    for (const b of bairros) {
-      if (b.imoveis.length >= 2) {
-        entradas.push(`<url><loc>${SITE}/bairros/${b.slug}</loc></url>`);
+    const imoveis = await imoveisPublicos(true);
+    const bairros = agruparPorBairro(imoveis);
+    const urls = new Set();
+    const entradas = [];
+
+    const addUrl = (loc, lastmod = null) => {
+      if (urls.has(loc)) return;
+      urls.add(loc);
+      const dataIso = lastmod && !Number.isNaN(Date.parse(lastmod))
+        ? `<lastmod>${new Date(lastmod).toISOString().slice(0, 10)}</lastmod>`
+        : '';
+      entradas.push(`<url><loc>${loc}</loc>${dataIso}</url>`);
+    };
+
+    if (bairros.length) {
+      addUrl(`${SITE}/bairros`);
+      for (const b of bairros) {
+        if (b.imoveis.length >= 2) {
+          addUrl(`${SITE}/bairros/${b.slug}`);
+        }
       }
     }
+
+    for (const p of imoveis) {
+      if (String(p.finalidade || '').toLowerCase() === 'venda' && p.id) {
+        addUrl(`${SITE}/imovel?id=${encodeURIComponent(p.id)}`, p.atualizado_em);
+      }
+    }
+
+    if (!entradas.length) return original;
     xml = xml.replace('</urlset>', `${entradas.join('\n')}\n</urlset>`);
     const headers = new Headers(original.headers);
     headers.set('Content-Type', 'application/xml; charset=utf-8');
@@ -492,7 +644,58 @@ async function enriquecerSitemap(context) {
     headers.delete('ETag');
     return new Response(xml, { status: 200, headers });
   } catch (e) {
-    console.error('Sitemap bairros:', e);
+    console.error('Sitemap dinâmico:', e);
+    return original;
+  }
+}
+
+async function enriquecerLlms(context) {
+  const original = await context.next();
+  if (!original.ok) return original;
+  let txt = await original.clone().text();
+  try {
+    const imoveis = (await imoveisPublicos(false))
+      .filter(p => String(p.finalidade || '').toLowerCase() === 'venda');
+    const bairros = agruparPorBairro(imoveis);
+    if (!imoveis.length) return original;
+
+    const linhas = [
+      '',
+      '## Portfólio Atualizado em Tempo Real (Bauru/SP)',
+      `- Total de imóveis disponíveis à venda: ${imoveis.length}`,
+      `- Página de bairros atendidos: ${SITE}/bairros`,
+      ''
+    ];
+
+    if (bairros.length) {
+      linhas.push('### Bairros com imóveis disponíveis:');
+      for (const b of bairros) {
+        linhas.push(`- ${b.nome} (${b.imoveis.length} imóvel/is): ${SITE}/bairros/${b.slug}`);
+      }
+      linhas.push('');
+    }
+
+    linhas.push('### Destaques e imóveis recentes:');
+    for (const p of imoveis.slice(0, 30)) {
+      const specs = [
+        p.quartos != null ? `${p.quartos} quartos` : '',
+        p.vagas != null ? `${p.vagas} vagas` : '',
+        Number(p.area_privativa) > 0 ? `${p.area_privativa} m²` : ''
+      ].filter(Boolean).join(', ');
+      linhas.push(
+        `- ${texto(p.titulo) || 'Imóvel em Bauru'} | Bairro: ${texto(p.bairro) || 'Bauru'} | ${dinheiro(p.preco)}${specs ? ` (${specs})` : ''} -> ${SITE}/imovel?id=${encodeURIComponent(p.id)}`
+      );
+    }
+
+    txt = `${txt.trim()}\n${linhas.join('\n')}\n`;
+    const headers = new Headers(original.headers);
+    headers.set('Content-Type', 'text/plain; charset=utf-8');
+    headers.delete('Content-Length');
+    headers.delete('Content-Encoding');
+    headers.delete('ETag');
+    return new Response(txt, { status: 200, headers });
+  } catch (e) {
+    console.warn('llms.txt dinâmico:', e.message);
     return original;
   }
 }
@@ -503,36 +706,21 @@ async function enriquecerHome(context) {
     return original;
   }
   let pagina = await original.clone().text();
-  const inicio = pagina.indexOf('for(const [id,tipo] of [');
-  const fim = pagina.indexOf("\ndocument.getElementById('searchForm')", inicio);
-  if (inicio < 0 || fim < 0 || !pagina.includes('id="catApartamento"')) {
-    return original;
-  }
-
-  // Mantém os três links de categoria e o rastreamento ?ref.
-  pagina = pagina.slice(0, inicio) + NAVEGACAO + '\n' + pagina.slice(fim);
-  for (const [id, slug] of CATEGORIAS) {
-    const padrao = new RegExp(`(<a\\b[^>]*\\bid="${id}"[^>]*\\bhref=")[^"]*(")`, 'i');
-    pagina = pagina.replace(padrao, `$1/imoveis/${slug}$2`);
-  }
 
   const identidade = `<script type="application/ld+json" id="equipe-seo">${JSON.stringify(PESSOAS).replace(/</g, '\\u003c')}</script>`;
   pagina = pagina.replace('</head>', `${identidade}\n</head>`);
 
-  // Insere links de bairro apenas se existirem anúncios públicos.
   try {
     const bairros = agruparPorBairro(await imoveisPublicos(true));
     if (bairros.length) {
-      const lista = bairros.slice(0, 12).map(b =>
-        `<a href="/bairros/${b.slug}" style="display:inline-block;padding:9px 12px;border:1px solid #D5DDE4;border-radius:9px;text-decoration:none;color:#14253D;background:#fff;font-weight:650;font-size:13px">${seguro(b.nome)} (${b.imoveis.length})</a>`
-      ).join('\n');
-      const bloco = `<div class="bairros-seo" style="margin-top:28px">
-<h3 style="font-size:20px;margin:0 0 9px">Imóveis por bairro em Bauru</h3>
-<p style="font-size:14px;color:#53647A;margin:0 0 15px">Explore os bairros com imóveis anunciados no Portal Bauru.</p>
-<div style="display:flex;flex-wrap:wrap;gap:9px">${lista}</div>
-<a href="/bairros" style="display:inline-block;color:#B34A0B;margin-top:15px;font-size:14px;font-weight:750">Ver todos os bairros com imóveis</a>
-</div>`;
-      pagina = pagina.replace(/(<div class="local-links"[^>]*>[\s\S]*?<\/div>)/i, `$1\n${bloco}`);
+      const pills = bairros.slice(0, 14).map(b =>
+        `<a href="/bairros/${b.slug}">${seguro(b.nome)} (${b.imoveis.length})</a>`
+      ).join('\n  ');
+      const blocoNav = `<nav class="bairro-pills" id="activeNeighborhoods" aria-label="Bairros com imóveis disponíveis">
+  ${pills}
+  <a href="/bairros" style="background:#14253D;color:#FFFFFF;border-color:#14253D">Ver todos os bairros (${bairros.length})</a>
+</nav>`;
+      pagina = pagina.replace(/<nav class="bairro-pills" id="activeNeighborhoods"[\s\S]*?<\/nav>/i, blocoNav);
     }
   } catch (e) {
     console.warn('Links dos bairros na home:', e.message);
@@ -575,7 +763,9 @@ export async function onRequestGet(context) {
   const match = /^\/bairros\/([a-z0-9-]+)$/.exec(path);
   if (match) return paginaDeBairros(context, match[1]);
 
+  if (path === '/imovel') return enriquecerImovel(context, url);
   if (path === '/sitemap.xml') return enriquecerSitemap(context);
+  if (path === '/llms.txt') return enriquecerLlms(context);
   if (['/', '/index', '/index.html'].includes(path)) return enriquecerHome(context);
 
   return context.next();
