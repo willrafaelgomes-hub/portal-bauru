@@ -156,7 +156,7 @@ h2{margin:0;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.5px;color:var(--az
 }
 .property:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(20,37,61,.11)}
 
-/* SKELETON LOADING (EVITA SALTO VISUAL DURANTE O CARREGAMENTO) */
+/* SKELETON LOADING */
 .skeleton-card{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:15px;overflow:hidden}
 .skeleton-media{aspect-ratio:16/10;background:linear-gradient(90deg,#ECE9E2 25%,#F6F4EF 50%,#ECE9E2 75%);background-size:200% 100%;animation:shimmer 1.4s infinite}
 .skeleton-body{padding:15px;display:grid;gap:9px}
@@ -661,8 +661,8 @@ document.getElementById('searchForm').addEventListener('submit', event => {
 /* FAVORITOS, HISTÓRICO LOCAL E CONTROLE DE SESSÃO */
 const FAV_KEY = 'portal_bauru_favoritos';
 const VIEWED_KEY = 'portal_bauru_vistos';
-const SESSION_ORDER_KEY = 'portal_bauru_vitrine_sessao_v1';
-const RECENT_TOP_KEY = 'portal_bauru_vitrine_recent_top_v1';
+const SESSION_ORDER_KEY = 'portal_bauru_vitrine_sessao_v2';
+const RECENT_TOP_KEY = 'portal_bauru_vitrine_recent_top_v2';
 
 function readJson(storage, key, fallback) {
   try {
@@ -700,6 +700,8 @@ function recordViewed(id) {
    - Atualizações relevantes: 3 dias ("Atualizado")
    - Sem destaque manual permanente; todos os selos expiram automaticamente
    - Quantidade de fotos não gera prioridade (apenas sem foto fica no final)
+   - Abertura sempre na faixa principal de procura (<= R$ 750 mil) e sem repetir
+     o primeiro imóvel da visualização anterior
    ============================================================================ */
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -754,23 +756,45 @@ function hasPhotos(p) {
   return (photosMap.get(p.id) || []).length > 0;
 }
 
+function isCoreMarketPrice(p) {
+  const n = Number(p.preco);
+  return Number.isFinite(n) && n > 0 && n <= 750000;
+}
+
 function getPriceBand(preco) {
   const n = Number(preco);
   if (!Number.isFinite(n) || n <= 0) return 0;
   if (n <= 250000) return 1;
   if (n <= 400000) return 2;
   if (n <= 600000) return 3;
-  if (n <= 900000) return 4;
-  return 5;
+  return 4;
 }
 
 function normKey(val) {
   return String(val || '').trim().toLowerCase();
 }
 
-function pickDiverseCandidate(pool, selectedSoFar, recentTopSet) {
+function pickDiverseCandidate(pool, selectedSoFar, recentTopSet, isOpeningSlot = false) {
   if (!pool.length) return null;
-  if (pool.length === 1) return pool.splice(0, 1)[0];
+
+  let workingPool = pool;
+
+  // Na primeira posição da vitrine, prioriza imóveis na faixa principal (até R$ 750 mil)
+  // e evita repetir os 3 primeiros da visualização anterior
+  if (isOpeningSlot) {
+    const corePool = workingPool.filter(isCoreMarketPrice);
+    if (corePool.length) workingPool = corePool;
+
+    const freshOpeningPool = workingPool.filter(p => !recentTopSet.has(String(p.id)));
+    if (freshOpeningPool.length) workingPool = freshOpeningPool;
+  }
+
+  if (workingPool.length === 1) {
+    const chosen = workingPool[0];
+    const idxInOriginal = pool.indexOf(chosen);
+    if (idxInOriginal >= 0) pool.splice(idxInOriginal, 1);
+    return chosen;
+  }
 
   const last1 = selectedSoFar[selectedSoFar.length - 1] || null;
   const last2 = selectedSoFar[selectedSoFar.length - 2] || null;
@@ -779,24 +803,21 @@ function pickDiverseCandidate(pool, selectedSoFar, recentTopSet) {
   const tipoCounts = new Map();
   const bairroCounts = new Map();
   const empCounts = new Map();
-  const bandCounts = new Map();
 
   for (const item of selectedSoFar) {
     const t = normKey(item.tipo);
     const b = normKey(item.bairro);
     const e = item.mostrar_empreendimento !== false ? normKey(item.empreendimento) : '';
-    const band = getPriceBand(item.preco);
     if (t) tipoCounts.set(t, (tipoCounts.get(t) || 0) + 1);
     if (b) bairroCounts.set(b, (bairroCounts.get(b) || 0) + 1);
     if (e) empCounts.set(e, (empCounts.get(e) || 0) + 1);
-    bandCounts.set(band, (bandCounts.get(band) || 0) + 1);
   }
 
-  let bestIndex = 0;
+  let bestCandidate = workingPool[0];
   let bestScore = Infinity;
 
-  for (let i = 0; i < pool.length; i++) {
-    const cand = pool[i];
+  for (let i = 0; i < workingPool.length; i++) {
+    const cand = workingPool[i];
     const t = normKey(cand.tipo);
     const b = normKey(cand.bairro);
     const e = cand.mostrar_empreendimento !== false ? normKey(cand.empreendimento) : '';
@@ -808,13 +829,13 @@ function pickDiverseCandidate(pool, selectedSoFar, recentTopSet) {
       if (t && normKey(last1.tipo) === t) penalty += 4.2;
       if (b && normKey(last1.bairro) === b) penalty += 5.2;
       if (e && last1.mostrar_empreendimento !== false && normKey(last1.empreendimento) === e) penalty += 7.5;
-      if (getPriceBand(last1.preco) === band) penalty += 2.6;
+      if (getPriceBand(last1.preco) === band) penalty += 2.4;
     }
     if (last2) {
       if (t && normKey(last2.tipo) === t) penalty += 2.0;
       if (b && normKey(last2.bairro) === b) penalty += 2.6;
       if (e && last2.mostrar_empreendimento !== false && normKey(last2.empreendimento) === e) penalty += 4.2;
-      if (getPriceBand(last2.preco) === band) penalty += 1.2;
+      if (getPriceBand(last2.preco) === band) penalty += 1.1;
     }
     if (last3) {
       if (b && normKey(last3.bairro) === b) penalty += 1.2;
@@ -824,18 +845,19 @@ function pickDiverseCandidate(pool, selectedSoFar, recentTopSet) {
     if (t) penalty += (tipoCounts.get(t) || 0) * 0.85;
     if (b) penalty += (bairroCounts.get(b) || 0) * 1.15;
     if (e) penalty += (empCounts.get(e) || 0) * 1.9;
-    penalty += (bandCounts.get(band) || 0) * 0.55;
 
-    if (recentTopSet.has(String(cand.id))) penalty += 2.1;
+    if (recentTopSet.has(String(cand.id))) penalty += 3.5;
 
-    const score = penalty + Math.random() * 2.4;
+    const score = penalty + Math.random() * 2.6;
     if (score < bestScore) {
       bestScore = score;
-      bestIndex = i;
+      bestCandidate = cand;
     }
   }
 
-  return pool.splice(bestIndex, 1)[0];
+  const idxInOriginal = pool.indexOf(bestCandidate);
+  if (idxInOriginal >= 0) pool.splice(idxInOriginal, 1);
+  return bestCandidate;
 }
 
 const INITIAL_SLOT_TEMPLATE = [
@@ -844,12 +866,12 @@ const INITIAL_SLOT_TEMPLATE = [
   'normal', 'novidade', 'normal', 'normal'
 ];
 
-function generateSmartSequence(records, avoidRecentTop = true) {
+function generateSmartSequence(records) {
   const withPhotos = records.filter(hasPhotos);
   const withoutPhotos = records.filter(p => !hasPhotos(p));
 
-  const recentTopIds = avoidRecentTop ? (readJson(localStorage, RECENT_TOP_KEY, []) || []).map(String) : [];
-  const recentTopSet = new Set(recentTopIds);
+  const recentTopIds = (readJson(localStorage, RECENT_TOP_KEY, []) || []).map(String);
+  const recentTopSet = new Set(recentTopIds.slice(0, 6));
 
   const buckets = {
     novidade: [],
@@ -867,20 +889,22 @@ function generateSmartSequence(records, avoidRecentTop = true) {
   const ordered = [];
   const usedIds = new Set();
 
-  for (const targetType of INITIAL_SLOT_TEMPLATE) {
+  for (let slotIndex = 0; slotIndex < INITIAL_SLOT_TEMPLATE.length; slotIndex++) {
+    const targetType = INITIAL_SLOT_TEMPLATE[slotIndex];
+    const isOpeningSlot = slotIndex === 0;
     let chosen = null;
 
     if (buckets[targetType] && buckets[targetType].length) {
-      chosen = pickDiverseCandidate(buckets[targetType], ordered, recentTopSet);
+      chosen = pickDiverseCandidate(buckets[targetType], ordered, recentTopSet, isOpeningSlot);
     }
 
     if (!chosen && buckets.normal.length) {
-      chosen = pickDiverseCandidate(buckets.normal, ordered, recentTopSet);
+      chosen = pickDiverseCandidate(buckets.normal, ordered, recentTopSet, isOpeningSlot);
     }
     if (!chosen) {
       for (const fallbackType of ['novidade', 'reduzido', 'atualizado']) {
         if (buckets[fallbackType].length) {
-          chosen = pickDiverseCandidate(buckets[fallbackType], ordered, recentTopSet);
+          chosen = pickDiverseCandidate(buckets[fallbackType], ordered, recentTopSet, isOpeningSlot);
           if (chosen) break;
         }
       }
@@ -900,7 +924,7 @@ function generateSmartSequence(records, avoidRecentTop = true) {
   ].filter(p => !usedIds.has(String(p.id)));
 
   while (remainingWithPhotos.length) {
-    const next = pickDiverseCandidate(remainingWithPhotos, ordered, recentTopSet);
+    const next = pickDiverseCandidate(remainingWithPhotos, ordered, recentTopSet, false);
     if (next && !usedIds.has(String(next.id))) {
       usedIds.add(String(next.id));
       ordered.push(next);
@@ -909,7 +933,7 @@ function generateSmartSequence(records, avoidRecentTop = true) {
 
   const remainingNoPhotos = withoutPhotos.filter(p => !usedIds.has(String(p.id)));
   while (remainingNoPhotos.length) {
-    const next = pickDiverseCandidate(remainingNoPhotos, ordered, recentTopSet);
+    const next = pickDiverseCandidate(remainingNoPhotos, ordered, recentTopSet, false);
     if (next && !usedIds.has(String(next.id))) {
       usedIds.add(String(next.id));
       ordered.push(next);
@@ -935,19 +959,30 @@ function buildCatalogSignature(records) {
     .join('|');
 }
 
+function isBackForwardNavigation() {
+  try {
+    const navEntries = performance.getEntriesByType('navigation');
+    if (navEntries && navEntries.length && navEntries[0].type === 'back_forward') return true;
+  } catch (_) {}
+  return false;
+}
+
 function applySmartOrder(records) {
   const signature = buildCatalogSignature(records);
   const byId = new Map(records.map(p => [String(p.id), p]));
   let orderedIds = null;
 
-  const saved = readJson(sessionStorage, SESSION_ORDER_KEY, null);
-  if (saved && saved.signature === signature && Array.isArray(saved.orderedIds) && saved.orderedIds.length === records.length) {
-    const valid = saved.orderedIds.every(id => byId.has(String(id)));
-    if (valid) orderedIds = saved.orderedIds.map(String);
+  // Preserva a ordem na mesma sessão ao voltar de um anúncio; gera nova ordem ao abrir ou recarregar
+  if (isBackForwardNavigation()) {
+    const saved = readJson(sessionStorage, SESSION_ORDER_KEY, null);
+    if (saved && saved.signature === signature && Array.isArray(saved.orderedIds) && saved.orderedIds.length === records.length) {
+      const valid = saved.orderedIds.every(id => byId.has(String(id)));
+      if (valid) orderedIds = saved.orderedIds.map(String);
+    }
   }
 
   if (!orderedIds) {
-    orderedIds = generateSmartSequence(records, true);
+    orderedIds = generateSmartSequence(records);
     writeJson(sessionStorage, SESSION_ORDER_KEY, { signature, orderedIds });
   }
 
