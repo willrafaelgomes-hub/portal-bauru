@@ -16,6 +16,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(180deg,#0E1B2E 0%,#142
 .brand-ring img{width:100%;height:100%;object-fit:contain}
 h1{font-size:24px;margin:0 0 8px;letter-spacing:.3px}
 .subtitle{font-size:14px;line-height:1.5;color:#D8DFE8;margin:0 0 26px}
+.broker-tag{display:inline-block;font-size:12px;color:#D6BC7A;margin-top:6px;font-weight:600}
 .links{display:flex;flex-direction:column;gap:13px}
 .card-link{display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;background:#F6F1EA;color:#14253D;padding:15px 18px;border-radius:14px;text-align:left;box-shadow:0 4px 16px #00000026;transition:transform .15s ease}
 .card-link:active{transform:scale(.98)}
@@ -33,10 +34,13 @@ footer{margin-top:34px;font-size:12px;color:#9AA8BA;line-height:1.5}
     <img src="/logo.svg" alt="Portal Bauru Imóveis">
   </div>
   <h1>Portal Bauru Imóveis</h1>
-  <p class="subtitle">Casas e apartamentos prontos em Bauru/SP.<br>Atendimento direto do financiamento à entrega das chaves.</p>
+  <p class="subtitle">
+    Casas e apartamentos prontos em Bauru/SP.<br>Atendimento direto do financiamento à entrega das chaves.<br>
+    <span class="broker-tag" id="brokerInfo">W. Rafael Gomes • CRECI 196.907-F</span>
+  </p>
 
   <nav class="links" aria-label="Canais de atendimento">
-    <a class="card-link primary" href="/">
+    <a class="card-link primary" id="linkSite" href="/?ref=rafael">
       <div class="card-text">
         <strong>Ver imóveis disponíveis</strong>
         <small>portalbauruimoveis.com.br</small>
@@ -44,7 +48,7 @@ footer{margin-top:34px;font-size:12px;color:#9AA8BA;line-height:1.5}
       <span class="arrow">›</span>
     </a>
 
-    <a class="card-link" href="https://wa.me/5514999999999?text=Ol%C3%A1!%20Vim%20pelo%20link%20da%20bio%20e%20quero%20ver%20im%C3%B3veis%20dispon%C3%ADveis%20em%20Bauru." target="_blank" rel="noopener">
+    <a class="card-link" id="linkComprar" href="https://wa.me/5514982329929?text=Ol%C3%A1%20Rafael!%20Vim%20pelo%20link%20da%20bio%20e%20quero%20ver%20im%C3%B3veis%20dispon%C3%ADveis%20em%20Bauru." target="_blank" rel="noopener">
       <div class="card-text">
         <strong>Falar no WhatsApp</strong>
         <small>Comprar imóvel ou simular financiamento</small>
@@ -52,7 +56,7 @@ footer{margin-top:34px;font-size:12px;color:#9AA8BA;line-height:1.5}
       <span class="arrow">›</span>
     </a>
 
-    <a class="card-link" href="https://wa.me/5514999999999?text=Ol%C3%A1!%20Tenho%20um%20im%C3%B3vel%20em%20Bauru%20e%20gostaria%20de%20avaliar%20e%20anunciar%20no%20portal." target="_blank" rel="noopener">
+    <a class="card-link" id="linkVender" href="https://wa.me/5514982329929?text=Ol%C3%A1%20Rafael!%20Tenho%20um%20im%C3%B3vel%20em%20Bauru%20e%20gostaria%20de%20avaliar%20e%20anunciar%20no%20portal." target="_blank" rel="noopener">
       <div class="card-text">
         <strong>Quero vender meu imóvel</strong>
         <small>Avaliação de mercado e anúncio profissional</small>
@@ -74,5 +78,33 @@ footer{margin-top:34px;font-size:12px;color:#9AA8BA;line-height:1.5}
     © 2026 Portal Bauru Imóveis
   </footer>
 </main>
+
+<script>
+const PERFIS = {
+  rafael: {
+    nome: 'Rafael',
+    assinatura: 'W. Rafael Gomes • CRECI 196.907-F',
+    whatsapp: '5514982329929'
+  },
+  debora: {
+    nome: 'Débora',
+    assinatura: 'Débora Navas • CRECI 196.899-F',
+    whatsapp: '5514981306115'
+  }
+};
+
+const refParam = new URLSearchParams(location.search).get('ref')?.toLowerCase();
+const chave = refParam === 'debora' ? 'debora' : 'rafael';
+const p = PERFIS[chave];
+
+document.getElementById('brokerInfo').textContent = p.assinatura;
+document.getElementById('linkSite').href = '/?ref=' + chave;
+document.getElementById('linkComprar').href =
+  'https://wa.me/' + p.whatsapp + '?text=' +
+  encodeURIComponent('Olá ' + p.nome + '! Vim pelo link da bio e quero ver imóveis disponíveis em Bauru.');
+document.getElementById('linkVender').href =
+  'https://wa.me/' + p.whatsapp + '?text=' +
+  encodeURIComponent('Olá ' + p.nome + '! Tenho um imóvel em Bauru e gostaria de avaliar e anunciar no portal.');
+</script>
 </body>
 </html>
