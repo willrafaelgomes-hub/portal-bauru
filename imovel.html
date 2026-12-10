@@ -4,15 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#14253D">
-<meta name="robots" content="index,follow" id="robots-meta">
+<meta name="robots" content="index,follow,max-image-preview:large" id="robots-meta">
 <meta name="description" content="Conheça imóveis em Bauru/SP no Portal Bauru Imóveis. Fotografias reais, informações e atendimento profissional." id="seo-description">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/logo.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Portal Bauru Imóveis">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Imóvel | Portal Bauru Imóveis" id="og-title">
 <meta property="og:description" content="Conheça este imóvel no Portal Bauru Imóveis." id="og-description">
 <meta property="og:url" content="https://portalbauruimoveis.com.br/imovel" id="og-url">
+<meta property="og:image" content="https://portalbauruimoveis.com.br/hero-portal-bauru.webp" id="og-image">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://portalbauruimoveis.com.br/hero-portal-bauru.webp" id="twitter-image">
 <title>Detalhes do imóvel | Portal Bauru Imóveis</title>
 <style>
 :root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#14253D;background:#F6F1EA}
@@ -269,7 +274,11 @@ const supabase=createClient('https://dtkszimtovtqdojjpqsy.supabase.co','sb_publi
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const id=params.get('id');
-const ref=['rafael','debora'].includes(params.get('ref'))?params.get('ref'):null;
+const urlRef=params.get('ref')?.toLowerCase();
+if(urlRef==='rafael'||urlRef==='debora'){try{sessionStorage.setItem('portal_bauru_ref',urlRef)}catch(_){}}
+let savedRef=null;
+try{savedRef=sessionStorage.getItem('portal_bauru_ref')}catch(_){}
+const ref=['rafael','debora'].includes(urlRef)?urlRef:(['rafael','debora'].includes(savedRef)?savedRef:null);
 const homeUrl=new URL('/',location.origin);
 const listUrl=new URL('/imoveis',location.origin);
 if(ref){homeUrl.searchParams.set('ref',ref);listUrl.searchParams.set('ref',ref)}
@@ -446,9 +455,8 @@ function prepareSEO(p){
   if(!canonicalTag){canonicalTag=document.createElement('link');canonicalTag.rel='canonical';document.head.append(canonicalTag)}
   canonicalTag.href=canonical;
   if(photos.length){
-    let image=document.querySelector('meta[property="og:image"]');
-    if(!image){image=document.createElement('meta');image.setAttribute('property','og:image');document.head.append(image)}
-    image.setAttribute('content',photos[0]);
+    setMeta('#og-image','content',photos[0]);
+    setMeta('#twitter-image','content',photos[0]);
   }
   const realEstate={'@context':'https://schema.org','@type':'RealEstateListing','@id':canonical+'#anuncio',url:canonical,name:rawTitle||`${type} ${purpose} ${place}`,description:cleanText(p.descricao)||description,inLanguage:'pt-BR',mainEntity:{'@type':'Accommodation',name:rawTitle||`${type} em Bauru`,description:cleanText(p.descricao)||description,address:{'@type':'PostalAddress',addressLocality:'Bauru',addressRegion:'SP',addressCountry:'BR'},...(p.area_privativa?{floorSize:{'@type':'QuantitativeValue',value:Number(p.area_privativa),unitCode:'MTK'}}:{}),...(p.quartos!=null?{numberOfBedrooms:Number(p.quartos)}:{}),...(p.banheiros!=null?{numberOfBathroomsTotal:Number(p.banheiros)}:{}),...(photos.length?{image:photos}:{})},...(p.preco!=null?{offers:{'@type':'Offer',price:Number(p.preco),priceCurrency:'BRL',availability:p.situacao==='reservado'?'https://schema.org/LimitedAvailability':'https://schema.org/InStock',url:canonical}}:{}),publisher:{'@type':'RealEstateAgent',name:'Portal Bauru Imóveis',url:'https://portalbauruimoveis.com.br/'}};
   if(p.bairro)realEstate.mainEntity.address.addressSubregion=p.bairro;
