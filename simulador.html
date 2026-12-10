@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14253D">
+<title>Simulador de Poder de Compra e Financiamento Caixa em Bauru | Portal Bauru Imóveis</title>
+<meta name="description" content="Calcule seu poder de compra para casas e apartamentos prontos em Bauru/SP pelas regras do Minha Casa, Minha Vida 2026 (até R$ 600 mil) e SBPE, e veja imóveis compatíveis na hora.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://portalbauruimoveis.com.br/simulador">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/logo.svg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Portal Bauru Imóveis">
+<meta property="og:title" content="Simulador de Poder de Compra em Bauru | Portal Bauru Imóveis">
+<meta property="og:description" content="Descubra o valor máximo de imóvel pronto que cabe no seu orçamento em Bauru e veja opções disponíveis na hora.">
+<meta property="og:url" content="https://portalbauruimoveis.com.br/simulador">
+<meta property="og:image" content="https://portalbauruimoveis.com.br/hero-portal-bauru.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Simulador de Poder de Compra Imobiliário - Bauru/SP",
+  "url": "https://portalbauruimoveis.com.br/simulador",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "pt-BR",
+  "description": "Calculadora estimativa de capacidade de financiamento habitacional (MCMV 2026 até R$ 600 mil e SBPE) integrada ao estoque de imóveis prontos em Bauru/SP.",
+  "provider": {
+    "@type": "RealEstateAgent",
+    "name": "Portal Bauru Imóveis",
+    "url": "https://portalbauruimoveis.com.br/"
+  }
+}
+</script>
+<style>
+:root{--azul:#14253D;--escuro:#081F35;--laranja:#F85F08;--areia:#F6F1EA;--cinza:#596779;--verde:#168A4D;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--azul);background:#F6F1EA}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:0}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.65;cursor:wait}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
+.wrap{width:min(1120px,calc(100% - 36px));margin:0 auto}
+header{background:var(--azul);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;color:#fff}
+.brand-symbol{width:40px;height:40px;flex:none}
+.brand-copy{display:flex;flex-direction:column;padding-left:11px;border-left:1px solid rgba(255,255,255,.75);line-height:1.1}
+.brand-name{font-size:18px;font-weight:800;white-space:nowrap}
+.brand-second{color:#FF812B;font-weight:800;letter-spacing:3.5px;font-size:11px;margin-top:4px}
+.nav-links{display:flex;gap:10px;align-items:center}
+.nav-links a{font-size:13.5px;font-weight:700;padding:10px 13px;border-radius:9px;color:#F6F1EA;border:1px solid rgba(255,255,255,.22)}
+.nav-links a:hover{background:rgba(255,255,255,.12)}
+
+.hero-sim{background:linear-gradient(180deg,#0E1B2E 0%,#14253D 100%);color:#fff;padding:32px 0 42px}
+.hero-sim h1{margin:0 0 10px;font-size:clamp(26px,4vw,40px);line-height:1.14;letter-spacing:-.8px}
+.hero-sim h1 span{color:#FF812B}
+.hero-sim p{margin:0;max-width:720px;color:#D6DFE8;font-size:15px;line-height:1.55}
+
+.sim-grid{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:22px;margin-top:-22px;padding-bottom:42px;align-items:start}
+.card-box{background:#fff;border:1px solid #E5DFD6;border-radius:16px;padding:22px;box-shadow:0 8px 28px rgba(20,37,61,.07)}
+.card-box h2{margin:0 0 6px;font-size:20px;letter-spacing:-.3px}
+.card-sub{margin:0 0 18px;color:var(--cinza);font-size:13px;line-height:1.5}
+
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:750;margin-bottom:5px}
+.field small{display:block;font-size:11.5px;color:var(--cinza);margin-top:4px;line-height:1.4}
+.field input,.field select{width:100%;height:45px;padding:0 12px;border:1px solid #CFD7DF;border-radius:10px;background:#fff;color:var(--azul)}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-calc{width:100%;height:48px;border:0;border-radius:11px;background:var(--laranja);color:#fff;font-weight:800;font-size:15px;margin-top:6px}
+.btn-calc:hover{background:#DB5106}
+
+.placeholder-result{text-align:center;padding:34px 18px;color:var(--cinza)}
+.placeholder-result strong{display:block;color:var(--azul);font-size:18px;margin-bottom:8px}
+.placeholder-result p{margin:0 auto;max-width:440px;font-size:14px;line-height:1.6}
+
+.result-panel[hidden]{display:none!important}
+.badge-faixa{display:inline-block;padding:6px 12px;border-radius:999px;background:#FFF1E8;color:#B84908;font-size:12px;font-weight:800;margin-bottom:10px}
+.teto-label{font-size:13px;color:var(--cinza);font-weight:700}
+.teto-valor{font-size:clamp(30px,4.5vw,42px);font-weight:850;color:var(--azul);letter-spacing:-1px;margin:4px 0 14px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.metric{background:var(--areia);border-radius:11px;padding:12px}
+.metric small{display:block;font-size:11.5px;color:var(--cinza);margin-bottom:4px}
+.metric strong{font-size:16px;display:block}
+.alert-box{background:#F4F7FA;border-left:4px solid var(--azul);padding:13px 14px;border-radius:9px;font-size:13px;line-height:1.55;color:#334357;margin-bottom:16px}
+.alert-box.warn{background:#FFF8F1;border-left-color:var(--laranja);color:#5A3418}
+
+.lead-box{border-top:1px solid #E6E1D8;padding-top:18px;margin-top:18px}
+.lead-box h3{margin:0 0 6px;font-size:17px}
+.lead-box p{margin:0 0 12px;font-size:13px;color:var(--cinza);line-height:1.5}
+.lead-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.consent-line{display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:var(--cinza);line-height:1.45;margin:8px 0 12px}
+.consent-line input{margin-top:2px;accent-color:var(--laranja)}
+.btn-wa{width:100%;min-height:48px;padding:12px 16px;border:0;border-radius:11px;background:var(--verde);color:#fff;font-weight:800;font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-wa:hover{background:#11713E}
+.feedback-msg{font-size:12.5px;color:#A12E24;margin:8px 0 0;min-height:16px}
+.disclaimer{margin-top:14px;font-size:11.5px;color:#6A7788;line-height:1.5}
+
+.matches-section{padding:12px 0 54px}
+.matches-section[hidden]{display:none!important}
+.matches-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.matches-head h2{margin:0;font-size:clamp(21px,3vw,28px)}
+.matches-head a{color:#BC4B0B;font-weight:800;font-size:14px}
+.properties{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.property{background:#fff;border:1px solid #E5E8EB;border-radius:14px;overflow:hidden;box-shadow:0 5px 17px rgba(20,37,61,.06);display:flex;flex-direction:column}
+.property-photo{display:flex;align-items:center;justify-content:center;height:195px;background:#EFF1F3;color:#697687;font-size:13px;position:relative}
+.property-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.property-content{padding:16px;display:flex;flex-direction:column;flex:1}
+.property-meta{font-size:11px;font-weight:800;text-transform:uppercase;color:#BC4B0B;margin-bottom:4px}
+.property-content h3{margin:3px 0 6px;font-size:17.5px;line-height:1.3}
+.property-content p{margin:4px 0;color:var(--cinza);font-size:13.5px;line-height:1.45}
+.property-price{font-size:21px;font-weight:800;color:var(--laranja);margin:10px 0}
+.property-actions{display:flex;gap:8px;margin-top:auto}
+.property-button{flex:1;border:1px solid var(--azul);border-radius:9px;padding:10px;text-align:center;font-size:13px;font-weight:800}
+.whatsapp-card-btn{padding:10px 13px;border-radius:9px;background:var(--verde);color:#fff;font-size:13px;font-weight:800;white-space:nowrap}
+.empty-matches{background:#fff;border:1px solid #E5E8EB;border-radius:14px;padding:22px;color:var(--cinza);line-height:1.6}
+.honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden}
+
+footer{padding:26px 0;background:var(--escuro);color:#fff}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-inner small{color:#DAE3EA;line-height:1.7}
+
+@media(max-width:860px){.sim-grid{grid-template-columns:1fr}.properties{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wrap{width:calc(100% - 28px)}.brand-name{font-size:14px}.brand-second{font-size:9.5px}.nav-links a{padding:8px 10px;font-size:12px}.metrics{grid-template-columns:1fr}.lead-row,.row-2{grid-template-columns:1fr}.properties{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="/" class="brand" id="homeLink" aria-label="Portal Bauru Imóveis">
+    <svg class="brand-symbol" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="19" width="30" height="29" rx="8" stroke="#FFFFFF" stroke-width="5"/><rect x="18" y="4" width="30" height="30" rx="8" stroke="#F85F08" stroke-width="5"/></svg>
+    <span class="brand-copy"><span class="brand-name">PORTAL BAURU</span><span class="brand-second">IMÓVEIS</span></span>
+  </a>
+  <nav class="nav-links" aria-label="Navegação">
+    <a href="/imoveis" id="allLink">Ver imóveis</a>
+    <a href="/" id="backHomeLink">Início</a>
+  </nav>
+</div></header>
+
+<section class="hero-sim">
+  <div class="wrap">
+    <h1>Simulador de <span>Poder de Compra</span> em Bauru</h1>
+    <p>Calcule o valor estimado de imóvel pronto que cabe no seu orçamento pelas faixas do Minha Casa, Minha Vida 2026 (até R$ 600 mil) e SBPE, e veja opções disponíveis agora.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="sim-grid">
+    <section class="card-box" aria-labelledby="formHeading">
+      <h2 id="formHeading">Seus dados financeiros</h2>
+      <p class="card-sub">Preencha os 5 campos abaixo. Não pedimos CPF nem documentos nesta etapa.</p>
+
+      <form id="calcForm">
+        <div class="field">
+          <label for="renda">Renda familiar bruta mensal (R$) *</label>
+          <input type="number" id="renda" min="500" max="500000" step="100" inputmode="decimal" placeholder="Ex.: 5500" required>
+          <small>Soma da renda bruta de quem vai compor o financiamento.</small>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="entrada">Entrada disponível (R$) *</label>
+            <input type="number" id="entrada" min="0" max="5000000" step="500" inputmode="decimal" placeholder="Ex.: 30000" value="0" required>
+          </div>
+          <div class="field">
+            <label for="fgts">Saldo de FGTS (R$) *</label>
+            <input type="number" id="fgts" min="0" max="2000000" step="500" inputmode="decimal" placeholder="Ex.: 15000" value="0" required>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="nascimento">Data de nascimento *</label>
+            <input type="date" id="nascimento" required>
+            <small>Do comprador mais velho.</small>
+          </div>
+          <div class="field">
+            <label for="carteira">3 anos de carteira (FGTS)? *</label>
+            <select id="carteira" required>
+              <option value="sim">Sim (tenho 3+ anos)</option>
+              <option value="nao">Não</option>
+            </select>
+            <small>Reduz a taxa de juros no MCMV.</small>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-calc">Calcular meu poder de compra</button>
+      </form>
+    </section>
+
+    <section class="card-box" aria-live="polite">
+      <div id="placeholderResult" class="placeholder-result">
+        <strong>Descubra seu teto de compra em segundos</strong>
+        <p>Informe sua renda bruta, recursos próprios (entrada + FGTS) e data de nascimento ao lado para calcularmos seu potencial estimado na Caixa e filtrarmos os imóveis compatíveis em Bauru.</p>
+      </div>
+
+      <div id="resultPanel" class="result-panel" hidden>
+        <span class="badge-faixa" id="resFaixa">Enquadramento</span>
+        <div class="teto-label">Potencial estimado de compra (imóvel pronto)</div>
+        <div class="teto-valor" id="resTeto">R$ 0</div>
+
+        <div class="metrics">
+          <div class="metric">
+            <small>Financiamento est.</small>
+            <strong id="resFinanciado">R$ 0</strong>
+          </div>
+          <div class="metric">
+            <small>Parcela máx. (30%)</small>
+            <strong id="resParcela">R$ 0</strong>
+          </div>
+          <div class="metric">
+            <small>Prazo / Doc. est.</small>
+            <strong id="resPrazoDoc">—</strong>
+          </div>
+        </div>
+
+        <div class="alert-box" id="resDiagnostico"></div>
+
+        <div class="lead-box" id="leadBox">
+          <h3>Quer a simulação oficial da Caixa (PDF)?</h3>
+          <p>Receba o cálculo exato no sistema da Caixa com as melhores taxas e agende visita nos imóveis compatíveis.</p>
+          <form id="leadForm">
+            <div class="lead-row">
+              <div class="field" style="margin:0">
+                <label for="leadNome">Seu nome *</label>
+                <input type="text" id="leadNome" placeholder="Nome completo" maxlength="100" required>
+              </div>
+              <div class="field" style="margin:0">
+                <label for="leadWhats">WhatsApp com DDD *</label>
+                <input type="tel" id="leadWhats" placeholder="(14) 99999-9999" maxlength="22" required>
+              </div>
+            </div>
+            <div class="honeypot" aria-hidden="true"><input type="text" id="leadSite" tabindex="-1" autocomplete="off"></div>
+            <label class="consent-line">
+              <input type="checkbox" id="leadConsent" checked required>
+              <span>Autorizo o contato pelo WhatsApp para envio da simulação oficial de financiamento.</span>
+            </label>
+            <button type="submit" class="btn-wa" id="btnSendLead">Receber simulação oficial no WhatsApp</button>
+            <p class="feedback-msg" id="leadFeedback" role="status"></p>
+          </form>
+        </div>
+
+        <p class="disclaimer">
+          *Estimativa preliminar baseada nos parâmetros do Minha Casa, Minha Vida 2026 (Faixas 1 a 4 até R$ 600 mil) e SBPE para imóveis usados em Bauru/SP, considerando comprometimento máximo de 30% da renda e limite etário de 80 anos e 6 meses. Valores exatos de entrada, subsídio e taxa dependem da análise de crédito e avaliação de engenharia da Caixa.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <section class="matches-section" id="matchesSection" hidden>
+    <div class="matches-head">
+      <h2 id="matchesTitle">Imóveis compatíveis com seu orçamento</h2>
+      <a href="/imoveis" id="seeAllFiltered">Ver todos no catálogo</a>
+    </div>
+    <div class="properties" id="matchesGrid"></div>
+  </section>
+</main>
+
+<footer><div class="wrap footer-inner">
+  <div><strong>PORTAL BAURU IMÓVEIS</strong><br><small>W. Rafael Gomes — CRECI 196.907-F · Débora Navas — CRECI 196.899-F</small></div>
+  <small>Bauru/SP · Conectando pessoas às oportunidades certas.</small>
+</div></footer>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const supabase = createClient('https://dtkszimtovtqdojjpqsy.supabase.co', 'sb_publishable_sLtgD3fLRhSkrNWd_3M5Ww_a7q4gxJi');
+
+const params = new URLSearchParams(location.search);
+const urlRef = params.get('ref')?.toLowerCase();
+if (urlRef === 'rafael' || urlRef === 'debora') {
+  try { sessionStorage.setItem('portal_bauru_ref', urlRef); } catch (_) {}
+}
+let savedRef = null;
+try { savedRef = sessionStorage.getItem('portal_bauru_ref'); } catch (_) {}
+const corretor = ['rafael', 'debora'].includes(urlRef) ? urlRef : (['rafael', 'debora'].includes(savedRef) ? savedRef : null);
+
+const BROKERS = {
+  rafael: { nome: 'Rafael', whatsapp: '5514982329929' },
+  debora: { nome: 'Débora', whatsapp: '5514981306115' }
+};
+const activeBroker = BROKERS[corretor || 'rafael'];
+
+function createLink(path, filters = {}) {
+  const url = new URL(path, location.origin);
+  if (corretor) url.searchParams.set('ref', corretor);
+  for (const [k, v] of Object.entries(filters)) {
+    if (v !== null && v !== undefined && v !== '') url.searchParams.set(k, String(v));
+  }
+  return url.href;
+}
+
+document.getElementById('homeLink').href = createLink('/');
+document.getElementById('backHomeLink').href = createLink('/');
+document.getElementById('allLink').href = createLink('/imoveis', { finalidade: 'venda' });
+
+const money = v => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(Math.max(0, Math.round(Number(v) || 0)));
+const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; };
+
+function calcularIdadeMeses(dataStr) {
+  const nasc = new Date(dataStr + 'T12:00:00');
+  if (Number.isNaN(nasc.getTime())) return 360;
+  const hoje = new Date();
+  let meses = (hoje.getFullYear() - nasc.getFullYear()) * 12 + (hoje.getMonth() - nasc.getMonth());
+  if (hoje.getDate() < nasc.getDate()) meses--;
+  return Math.max(216, meses);
+}
+
+// Regras calibradas MCMV 2026 (Faixas 1 a 4 até R$ 600 mil) + SBPE para imóveis prontos em Bauru/SP
+function obterParametrosFaixa(renda, cotistaFgts, valorImovelAlvo = 0) {
+  const redutor = cotistaFgts ? 0.005 : 0; // -0,50% a.a. para cotista FGTS (3+ anos)
+  if (renda <= 3200 && valorImovelAlvo <= 265000) {
+    return {
+      nome: 'MCMV 2026 · Faixa 1',
+      tetoImovel: 265000,
+      taxaAnual: 0.0475 - redutor,
+      cotaMaxUsado: 0.70, // Conservador para usado (30% recursos próprios)
+      prazoMax: 420
+    };
+  }
+  if (renda <= 5000 && valorImovelAlvo <= 265000) {
+    return {
+      nome: 'MCMV 2026 · Faixa 2',
+      tetoImovel: 265000,
+      taxaAnual: 0.065 - redutor,
+      cotaMaxUsado: 0.70,
+      prazoMax: 420
+    };
+  }
+  if (renda <= 9600 && valorImovelAlvo <= 400000) {
+    return {
+      nome: 'MCMV 2026 · Faixa 3',
+      tetoImovel: 400000,
+      taxaAnual: 0.0816 - redutor,
+      cotaMaxUsado: 0.75, // 25% recursos próprios
+      prazoMax: 420
+    };
+  }
+  if (renda <= 13000 && valorImovelAlvo <= 600000) {
+    return {
+      nome: 'MCMV 2026 · Faixa 4 (Classe Média)',
+      tetoImovel: 600000,
+      taxaAnual: 0.10 - (cotistaFgts ? 0.0025 : 0),
+      cotaMaxUsado: 0.80, // 20% recursos próprios
+      prazoMax: 420
+    };
+  }
+  return {
+    nome: 'SBPE · Crédito Imobiliário',
+    tetoImovel: Infinity,
+    taxaAnual: 0.1099,
+    cotaMaxUsado: 0.80,
+    prazoMax: 360
+  };
+}
+
+function simularCapacidade(renda, entrada, fgts, nascimento, cotistaFgts) {
+  const idadeMeses = calcularIdadeMeses(nascimento);
+  const limiteEtarioMeses = 966 - idadeMeses; // 80 anos e 6 meses = 966 meses
+  if (limiteEtarioMeses < 60) {
+    return { erro: 'Pela regra bancária (idade + prazo máximo de 80 anos e 6 meses), o prazo mínimo de 60 meses não é atingido para o proponente principal.' };
+  }
+
+  const recursosProprios = entrada + fgts;
+  const parcelaMax = renda * 0.30;
+  // Desconta margem média de taxa administrativa + seguros MIP/DFI
+  const parcelaLiquida = Math.max(0, parcelaMax - 35);
+
+  let faixa = obterParametrosFaixa(renda, cotistaFgts, 0);
+
+  function calcularComFaixa(f) {
+    const prazo = Math.min(f.prazoMax, limiteEtarioMeses);
+    const taxaMensal = Math.pow(1 + f.taxaAnual, 1 / 12) - 1 + 0.00035; // +0,035% buffer seguros
+    const financiadoRenda = parcelaLiquida * (1 - Math.pow(1 + taxaMensal, -prazo)) / taxaMensal;
+    const tetoPelaRenda = financiadoRenda + recursosProprios;
+    const percentualEntradaMin = 1 - f.cotaMaxUsado;
+    const tetoPelaEntrada = recursosProprios > 0 ? (recursosProprios / percentualEntradaMin) : 0;
+    const bruto = Math.min(tetoPelaRenda, tetoPelaEntrada, f.tetoImovel);
+    return { prazo, financiadoRenda, tetoPelaRenda, tetoPelaEntrada, bruto, percentualEntradaMin };
+  }
+
+  let calc = calcularComFaixa(faixa);
+
+  // Se a entrada + renda comportam imóvel acima do teto da faixa atual, reclassifica automaticamente na faixa superior
+  if (calc.tetoPelaRenda > faixa.tetoImovel && calc.tetoPelaEntrada > faixa.tetoImovel) {
+    const potencial = Math.min(calc.tetoPelaRenda, calc.tetoPelaEntrada);
+    faixa = obterParametrosFaixa(renda, cotistaFgts, potencial);
+    calc = calcularComFaixa(faixa);
+  }
+
+  const tetoFinal = Math.floor(calc.bruto / 1000) * 1000;
+  const valorFinanciadoReal = Math.max(0, tetoFinal - recursosProprios);
+  const docEstimada = Math.round(tetoFinal * 0.045);
+
+  let gargalo = 'equilibrado';
+  if (recursosProprios === 0 || calc.tetoPelaEntrada < calc.tetoPelaRenda * 0.92) {
+    gargalo = 'entrada';
+  } else if (calc.tetoPelaRenda < calc.tetoPelaEntrada * 0.92) {
+    gargalo = 'renda';
+  }
+
+  return {
+    faixa,
+    tetoFinal,
+    valorFinanciadoReal,
+    parcelaMax,
+    prazo: calc.prazo,
+    docEstimada,
+    recursosProprios,
+    tetoPelaRenda: calc.tetoPelaRenda,
+    percentualEntradaMin: calc.percentualEntradaMin,
+    gargalo
+  };
+}
+
+let ultimoResultado = null;
+let estoqueCache = null;
+
+async function carregarEstoque() {
+  if (estoqueCache) return estoqueCache;
+  const { data, error } = await supabase
+    .from('imoveis')
+    .select('id,codigo,titulo,finalidade,tipo,empreendimento,preco,bairro,area_privativa,quartos,suites,vagas,situacao,aceita_financiamento,destaque')
+    .eq('publicado', true);
+  if (error) throw error;
+  estoqueCache = (data || []).filter(p =>
+    String(p.finalidade || '').toLowerCase() === 'venda' &&
+    !['vendido', 'alugado'].includes(String(p.situacao || '').toLowerCase()) &&
+    p.aceita_financiamento !== false &&
+    Number(p.preco) > 0
+  );
+  return estoqueCache;
+}
+
+function buildCard(property, photos) {
+  const card = el('article', 'property');
+  const detailUrl = createLink('/imovel', { id: property.id });
+  const cover = el('a', 'property-photo');
+  cover.href = detailUrl;
+  const photoPath = photos.get(property.id);
+  if (photoPath) {
+    const img = el('img');
+    img.loading = 'lazy';
+    img.alt = property.titulo || 'Imóvel em Bauru';
+    img.src = supabase.storage.from('portal-imoveis').getPublicUrl(photoPath).data.publicUrl;
+    img.onerror = () => { img.remove(); cover.textContent = 'Foto indisponível'; };
+    cover.append(img);
+  } else {
+    cover.textContent = 'Fotografias em breve';
+  }
+  card.append(cover);
+
+  const content = el('div', 'property-content');
+  const meta = [property.tipo, property.codigo ? 'Cód. ' + property.codigo : null].filter(Boolean);
+  if (meta.length) content.append(el('div', 'property-meta', meta.join(' • ')));
+  content.append(el('p', '', [property.bairro, 'Bauru/SP'].filter(Boolean).join(' · ')));
+  content.append(el('h3', '', property.titulo || property.empreendimento || 'Imóvel em Bauru'));
+  const specs = [
+    property.quartos != null ? property.quartos + ' dorm.' : null,
+    property.suites ? property.suites + ' suíte(s)' : null,
+    property.vagas != null ? property.vagas + ' vaga(s)' : null,
+    property.area_privativa ? property.area_privativa + ' m²' : null
+  ].filter(Boolean);
+  if (specs.length) content.append(el('p', '', specs.join(' · ')));
+  content.append(el('div', 'property-price', money(property.preco)));
+
+  const actions = el('div', 'property-actions');
+  const btnDet = el('a', 'property-button', 'Ver detalhes');
+  btnDet.href = detailUrl;
+  const msg = `Olá ${activeBroker.nome}! Fiz a simulação no site e tenho interesse neste imóvel (${property.codigo || property.titulo || ''}): ${detailUrl}`;
+  const btnWa = el('a', 'whatsapp-card-btn', 'WhatsApp');
+  btnWa.href = `https://wa.me/${activeBroker.whatsapp}?text=${encodeURIComponent(msg)}`;
+  btnWa.target = '_blank';
+  btnWa.rel = 'noopener noreferrer';
+  actions.append(btnDet, btnWa);
+  content.append(actions);
+  card.append(content);
+  return card;
+}
+
+async function exibirImoveisCompativeis(teto) {
+  const sec = document.getElementById('matchesSection');
+  const grid = document.getElementById('matchesGrid');
+  const title = document.getElementById('matchesTitle');
+  const linkAll = document.getElementById('seeAllFiltered');
+  sec.hidden = false;
+  grid.replaceChildren(el('div', 'empty-matches', 'Buscando imóveis compatíveis no estoque...'));
+
+  try {
+    const todos = await carregarEstoque();
+    const limiteComMargem = teto * 1.05; // +5% margem de negociação
+    const compativeis = todos
+      .filter(p => Number(p.preco) <= limiteComMargem)
+      .sort((a, b) => Number(b.preco) - Number(a.preco))
+      .slice(0, 6);
+
+    linkAll.href = createLink('/imoveis', { finalidade: 'venda', preco: Math.round(limiteComMargem) });
+
+    if (!compativeis.length) {
+      title.textContent = 'Imóveis próximos ao seu perfil';
+      grid.replaceChildren(
+        el('div', 'empty-matches', 'No momento não há imóveis publicados exatamente nessa faixa de valor, mas temos oportunidades em captação e opções de negociação direta. Envie sua simulação acima pelo WhatsApp para receber sugestões personalizadas.')
+      );
+      return;
+    }
+
+    title.textContent = `Imóveis compatíveis (até ${money(limiteComMargem)})`;
+    const ids = compativeis.map(p => p.id);
+    const { data: fotosRows } = await supabase
+      .from('imovel_fotos')
+      .select('imovel_id,caminho,ordem')
+      .in('imovel_id', ids)
+      .order('ordem', { ascending: true });
+
+    const photos = new Map();
+    for (const f of fotosRows || []) {
+      if (f.caminho && !photos.has(f.imovel_id)) photos.set(f.imovel_id, f.caminho);
+    }
+
+    grid.replaceChildren();
+    for (const p of compativeis) grid.append(buildCard(p, photos));
+  } catch (err) {
+    console.warn('Estoque simulador:', err);
+    grid.replaceChildren(el('div', 'empty-matches', 'Não foi possível carregar os imóveis agora. Você pode solicitar sua simulação oficial no botão acima.'));
+  }
+}
+
+document.getElementById('calcForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const renda = Number(document.getElementById('renda').value) || 0;
+  const entrada = Number(document.getElementById('entrada').value) || 0;
+  const fgts = Number(document.getElementById('fgts').value) || 0;
+  const nascimento = document.getElementById('nascimento').value;
+  const cotista = document.getElementById('carteira').value === 'sim';
+
+  const res = simularCapacidade(renda, entrada, fgts, nascimento, cotista);
+  document.getElementById('placeholderResult').hidden = true;
+  const panel = document.getElementById('resultPanel');
+  panel.hidden = false;
+
+  const diag = document.getElementById('resDiagnostico');
+  diag.className = 'alert-box';
+
+  if (res.erro) {
+    document.getElementById('resFaixa').textContent = 'Atenção ao prazo';
+    document.getElementById('resTeto').textContent = 'Consultar especialista';
+    document.getElementById('resFinanciado').textContent = '—';
+    document.getElementById('resParcela').textContent = money(renda * 0.30);
+    document.getElementById('resPrazoDoc').textContent = '—';
+    diag.classList.add('warn');
+    diag.textContent = res.erro;
+    return;
+  }
+
+  ultimoResultado = { ...res, renda, entrada, fgts, nascimento, cotista };
+
+  document.getElementById('resFaixa').textContent = res.faixa.nome;
+  document.getElementById('resTeto').textContent = res.tetoFinal > 0 ? `Até ${money(res.tetoFinal)}` : 'Necessário compor entrada';
+  document.getElementById('resFinanciado').textContent = money(res.valorFinanciadoReal);
+  document.getElementById('resParcela').textContent = money(res.parcelaMax);
+  document.getElementById('resPrazoDoc').textContent = `${res.prazo} meses · ~${money(res.docEstimada)}`;
+
+  if (res.gargalo === 'entrada') {
+    diag.classList.add('warn');
+    const entradaIdeal = Math.round(Math.min(res.tetoPelaRenda, res.faixa.tetoImovel) * res.percentualEntradaMin);
+    const falta = Math.max(0, entradaIdeal - res.recursosProprios);
+    diag.textContent = `Seu limite atual é definido pelo valor de entrada + FGTS (${money(res.recursosProprios)}). Sua renda comportaria um imóvel de até ${money(Math.min(res.tetoPelaRenda, res.faixa.tetoImovel))}, mas para imóveis prontos nessa faixa a Caixa costuma exigir cerca de ${Math.round(res.percentualEntradaMin * 100)}% de recursos próprios (aprox. ${money(entradaIdeal)} — diferença de ${money(falta)}).`;
+  } else if (res.gargalo === 'renda') {
+    diag.textContent = `Seu limite atual é definido pela parcela máxima de 30% da renda (${money(res.parcelaMax)}/mês). Se quiser alcançar imóveis de maior valor, é possível compor renda com cônjuge ou familiar. Reserve também cerca de ${money(res.docEstimada)} (4,5%) para ITBI, cartório e vistoria.`;
+  } else {
+    diag.textContent = `Excelente equilíbrio entre renda e entrada (${money(res.recursosProprios)}). Lembre-se de reservar aproximadamente ${money(res.docEstimada)} (4,5%) para despesas de ITBI, registro em cartório e engenharia da Caixa.`;
+  }
+
+  if (res.tetoFinal >= 90000) {
+    await exibirImoveisCompativeis(res.tetoFinal);
+  } else {
+    document.getElementById('matchesSection').hidden = true;
+  }
+});
+
+document.getElementById('leadForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!ultimoResultado) return;
+
+  const nome = document.getElementById('leadNome').value.trim().replace(/\s+/g, ' ');
+  const whats = document.getElementById('leadWhats').value.replace(/\D/g, '');
+  const feedback = document.getElementById('leadFeedback');
+  const btn = document.getElementById('btnSendLead');
+
+  if (nome.length < 2 || whats.length < 10) {
+    feedback.textContent = 'Por favor, informe seu nome completo e WhatsApp com DDD.';
+    return;
+  }
+
+  const r = ultimoResultado;
+  const resumoCrm = [
+    'Simulador Poder de Compra',
+    r.faixa.nome,
+    `Teto est.: ${money(r.tetoFinal)}`,
+    `Renda: ${money(r.renda)}`,
+    `Entrada: ${money(r.entrada)}`,
+    `FGTS: ${money(r.fgts)}`,
+    `3a CLT: ${r.cotista ? 'Sim' : 'Não'}`,
+    `Nasc.: ${r.nascimento}`,
+    `Gargalo: ${r.gargalo}`
+  ].join(' | ').slice(0, 500);
+
+  btn.disabled = true;
+  btn.textContent = 'Preparando WhatsApp...';
+  feedback.textContent = '';
+
+  let brokerFinal = corretor;
+  try {
+    const { data } = await supabase.rpc('portal_receber_interessado', {
+      p_nome: nome,
+      p_telefone: whats,
+      p_interesse: resumoCrm,
+      p_referencia: corretor,
+      p_consentiu: true,
+      p_site: document.getElementById('leadSite').value
+    });
+    if (data?.corretor && BROKERS[data.corretor]) brokerFinal = data.corretor;
+  } catch (err) {
+    console.warn('Registro CRM simulador:', err);
+  }
+
+  if (!brokerFinal) {
+    try {
+      const { data } = await supabase.rpc('portal_proximo_corretor');
+      if (BROKERS[data]) brokerFinal = data;
+    } catch (_) {}
+  }
+  const dest = BROKERS[brokerFinal || 'rafael'];
+
+  const textoWa = `Olá ${dest.nome}! Fiz a simulação de poder de compra no Portal Bauru Imóveis:\n• Enquadramento: ${r.faixa.nome}\n• Teto estimado: ${money(r.tetoFinal)}\n• Renda bruta: ${money(r.renda)}\n• Entrada + FGTS: ${money(r.recursosProprios)}\nGostaria da simulação oficial da Caixa!`;
+
+  btn.disabled = false;
+  btn.textContent = 'Receber simulação oficial no WhatsApp';
+  window.location.assign(`https://wa.me/${dest.whatsapp}?text=${encodeURIComponent(textoWa)}`);
+});
+</script>
+</body>
+</html>
