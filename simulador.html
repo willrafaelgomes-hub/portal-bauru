@@ -311,7 +311,7 @@ function obterParametrosFaixa(renda, cotistaFgts, valorImovelAlvo = 0) {
       nome: 'MCMV 2026 · Faixa 1',
       tetoImovel: 265000,
       taxaAnual: 0.0475 - redutor,
-      cotaMaxUsado: 0.70, // Conservador para usado (30% recursos próprios)
+      cotaMaxUsado: 0.70,
       prazoMax: 420
     };
   }
@@ -329,7 +329,7 @@ function obterParametrosFaixa(renda, cotistaFgts, valorImovelAlvo = 0) {
       nome: 'MCMV 2026 · Faixa 3',
       tetoImovel: 400000,
       taxaAnual: 0.0816 - redutor,
-      cotaMaxUsado: 0.75, // 25% recursos próprios
+      cotaMaxUsado: 0.75,
       prazoMax: 420
     };
   }
@@ -338,7 +338,7 @@ function obterParametrosFaixa(renda, cotistaFgts, valorImovelAlvo = 0) {
       nome: 'MCMV 2026 · Faixa 4 (Classe Média)',
       tetoImovel: 600000,
       taxaAnual: 0.10 - (cotistaFgts ? 0.0025 : 0),
-      cotaMaxUsado: 0.80, // 20% recursos próprios
+      cotaMaxUsado: 0.80,
       prazoMax: 420
     };
   }
@@ -360,14 +360,13 @@ function simularCapacidade(renda, entrada, fgts, nascimento, cotistaFgts) {
 
   const recursosProprios = entrada + fgts;
   const parcelaMax = renda * 0.30;
-  // Desconta margem média de taxa administrativa + seguros MIP/DFI
   const parcelaLiquida = Math.max(0, parcelaMax - 35);
 
   let faixa = obterParametrosFaixa(renda, cotistaFgts, 0);
 
   function calcularComFaixa(f) {
     const prazo = Math.min(f.prazoMax, limiteEtarioMeses);
-    const taxaMensal = Math.pow(1 + f.taxaAnual, 1 / 12) - 1 + 0.00035; // +0,035% buffer seguros
+    const taxaMensal = Math.pow(1 + f.taxaAnual, 1 / 12) - 1 + 0.00035;
     const financiadoRenda = parcelaLiquida * (1 - Math.pow(1 + taxaMensal, -prazo)) / taxaMensal;
     const tetoPelaRenda = financiadoRenda + recursosProprios;
     const percentualEntradaMin = 1 - f.cotaMaxUsado;
@@ -378,7 +377,6 @@ function simularCapacidade(renda, entrada, fgts, nascimento, cotistaFgts) {
 
   let calc = calcularComFaixa(faixa);
 
-  // Se a entrada + renda comportam imóvel acima do teto da faixa atual, reclassifica automaticamente na faixa superior
   if (calc.tetoPelaRenda > faixa.tetoImovel && calc.tetoPelaEntrada > faixa.tetoImovel) {
     const potencial = Math.min(calc.tetoPelaRenda, calc.tetoPelaEntrada);
     faixa = obterParametrosFaixa(renda, cotistaFgts, potencial);
@@ -485,7 +483,7 @@ async function exibirImoveisCompativeis(teto) {
 
   try {
     const todos = await carregarEstoque();
-    const limiteComMargem = teto * 1.05; // +5% margem de negociação
+    const limiteComMargem = teto * 1.05;
     const compativeis = todos
       .filter(p => Number(p.preco) <= limiteComMargem)
       .sort((a, b) => Number(b.preco) - Number(a.preco))
@@ -557,15 +555,19 @@ document.getElementById('calcForm').addEventListener('submit', async e => {
   document.getElementById('resParcela').textContent = money(res.parcelaMax);
   document.getElementById('resPrazoDoc').textContent = `${res.prazo} meses · ~${money(res.docEstimada)}`;
 
+  const avisoSubsidio = renda <= 5000
+    ? ' Além disso, como sua renda bruta está na faixa de até R$ 5.000,00 (MCMV Faixas 1 ou 2), pode haver subsídio adicional conforme seu perfil familiar e o imóvel escolhido — peça a simulação oficial abaixo para confirmar.'
+    : '';
+
   if (res.gargalo === 'entrada') {
     diag.classList.add('warn');
     const entradaIdeal = Math.round(Math.min(res.tetoPelaRenda, res.faixa.tetoImovel) * res.percentualEntradaMin);
     const falta = Math.max(0, entradaIdeal - res.recursosProprios);
-    diag.textContent = `Seu limite atual é definido pelo valor de entrada + FGTS (${money(res.recursosProprios)}). Sua renda comportaria um imóvel de até ${money(Math.min(res.tetoPelaRenda, res.faixa.tetoImovel))}, mas para imóveis prontos nessa faixa a Caixa costuma exigir cerca de ${Math.round(res.percentualEntradaMin * 100)}% de recursos próprios (aprox. ${money(entradaIdeal)} — diferença de ${money(falta)}).`;
+    diag.textContent = `Seu limite atual é definido pelo valor de entrada + FGTS (${money(res.recursosProprios)}). Sua renda comportaria um imóvel de até ${money(Math.min(res.tetoPelaRenda, res.faixa.tetoImovel))}, mas para imóveis prontos nessa faixa a Caixa costuma exigir cerca de ${Math.round(res.percentualEntradaMin * 100)}% de recursos próprios (aprox. ${money(entradaIdeal)} — diferença de ${money(falta)}).${avisoSubsidio}`;
   } else if (res.gargalo === 'renda') {
-    diag.textContent = `Seu limite atual é definido pela parcela máxima de 30% da renda (${money(res.parcelaMax)}/mês). Se quiser alcançar imóveis de maior valor, é possível compor renda com cônjuge ou familiar. Reserve também cerca de ${money(res.docEstimada)} (4,5%) para ITBI, cartório e vistoria.`;
+    diag.textContent = `Seu limite atual é definido pela parcela máxima de 30% da renda (${money(res.parcelaMax)}/mês). Se quiser alcançar imóveis de maior valor, é possível compor renda com cônjuge ou familiar. Reserve também cerca de ${money(res.docEstimada)} (4,5%) para ITBI, cartório e vistoria.${avisoSubsidio}`;
   } else {
-    diag.textContent = `Excelente equilíbrio entre renda e entrada (${money(res.recursosProprios)}). Lembre-se de reservar aproximadamente ${money(res.docEstimada)} (4,5%) para despesas de ITBI, registro em cartório e engenharia da Caixa.`;
+    diag.textContent = `Excelente equilíbrio entre renda e entrada (${money(res.recursosProprios)}). Lembre-se de reservar aproximadamente ${money(res.docEstimada)} (4,5%) para despesas de ITBI, registro em cartório e engenharia da Caixa.${avisoSubsidio}`;
   }
 
   if (res.tetoFinal >= 90000) {
