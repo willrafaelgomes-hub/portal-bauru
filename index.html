@@ -162,7 +162,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .btn-search{height:45px;white-space:nowrap;padding:0 23px;border:0;border-radius:9px;background:var(--laranja);color:#FFFFFF;font-weight:800}
 .btn-search:hover,.btn-orange:hover{background:var(--laranja-hover)}
 
-/* Atalhos rápidos focados nos imóveis */
+/* Atalhos rápidos priorizando tipo de imóvel e depois faixa de valor */
 .quick-bar{padding:14px 0 6px}
 .quick-row{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
 .quick-row::-webkit-scrollbar{display:none}
@@ -362,11 +362,11 @@ footer{padding:28px 0;background:var(--escuro);color:#FFFFFF}
 
 <nav class="quick-bar" aria-label="Atalhos de busca">
   <div class="wrap quick-row">
+    <a href="/imoveis?finalidade=venda&tipo=apartamento" class="quick-chip">Apartamentos</a>
+    <a href="/imoveis?finalidade=venda&tipo=casa" class="quick-chip">Casas</a>
     <a href="/imoveis?finalidade=venda&preco=250000" class="quick-chip">Até R$ 250 mil</a>
     <a href="/imoveis?finalidade=venda&preco=400000" class="quick-chip">Até R$ 400 mil</a>
     <a href="/imoveis?finalidade=venda&preco=600000" class="quick-chip">Até R$ 600 mil</a>
-    <a href="/imoveis?finalidade=venda&tipo=apartamento" class="quick-chip">Apartamentos</a>
-    <a href="/imoveis?finalidade=venda&tipo=casa" class="quick-chip">Casas</a>
     <a href="/simulador" class="quick-chip" id="chipSimulador">Simular financiamento</a>
   </div>
 </nav>
