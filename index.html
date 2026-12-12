@@ -327,17 +327,17 @@ footer{padding:26px 0;background:#071322;color:#FFFFFF;border-top:1px solid rgba
   .menu a{justify-content:flex-start;min-height:44px;padding:10px 14px;font-size:14.5px}
   .menu a.nav-wa{margin:6px 0 0;justify-content:center}
 
-  /* BARRA FLUTUANTE QUASE TRANSPARENTE (ESTILO X/TWITTER) */
+  /* BARRA FLUTUANTE BEM TRANSLÚCIDA (ESTILO X/TWITTER) */
   .floating-pill-nav{
     display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
     position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));
     max-width:390px;margin:0 auto;z-index:55;
     padding:4px 5px;border-radius:999px;
-    background:rgba(255,255,255,.38);
-    backdrop-filter:blur(14px) saturate(160%);
-    -webkit-backdrop-filter:blur(14px) saturate(160%);
-    border:1px solid rgba(255,255,255,.55);
-    box-shadow:0 8px 24px rgba(11,27,48,.14);
+    background:rgba(255,255,255,.14);
+    backdrop-filter:blur(12px) saturate(140%);
+    -webkit-backdrop-filter:blur(12px) saturate(140%);
+    border:1px solid rgba(255,255,255,.28);
+    box-shadow:0 6px 18px rgba(8,31,53,.10);
     transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .22s ease;
     will-change:transform,opacity;
   }
@@ -348,12 +348,11 @@ footer{padding:26px 0;background:#071322;color:#FFFFFF;border-top:1px solid rgba
   }
   .floating-pill-nav a{
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-    padding:5px 2px;border-radius:999px;color:#0B1B30;font-size:9.5px;font-weight:850;
-    text-shadow:0 1px 6px rgba(255,255,255,.85);
+    padding:5px 2px;border-radius:999px;color:var(--azul);font-size:9.5px;font-weight:850;
     transition:background .15s,color .15s;
   }
-  .floating-pill-nav a svg{width:18px;height:18px;filter:drop-shadow(0 1px 3px rgba(255,255,255,.75))}
-  .floating-pill-nav a.active{background:rgba(255,255,255,.52);color:var(--azul)}
+  .floating-pill-nav a svg{width:18px;height:18px}
+  .floating-pill-nav a.active{background:rgba(255,255,255,.22);color:var(--azul)}
   .floating-pill-nav a.active svg{color:var(--laranja)}
   .floating-pill-nav a.pill-wa{color:#11713E}
   .floating-pill-nav a.pill-wa svg{color:#168A4D}
