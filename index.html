@@ -149,25 +149,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .profile-card-copy strong{display:block;font-size:15px;font-weight:850;line-height:1.25}
 .profile-card-copy span{display:block;font-size:12px;opacity:.9;margin-top:3px;line-height:1.35}
 
-/* VITRINE INTELIGENTE */
+/* VITRINE LIMPA */
 .showcase-sec{padding:28px 0 28px;background:#FAF8F5}
-.showcase-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.showcase-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
 h2{margin:0;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.5px;color:var(--azul)}
 .showcase-head h2::before,.section-head h2::before{content:"";display:inline-block;vertical-align:-4px;height:24px;width:4px;margin-right:10px;border-radius:4px;background:var(--laranja)}
 .showcase-head a{color:var(--laranja-texto);font-weight:800;font-size:14px;white-space:nowrap}
 .showcase-head a:hover{text-decoration:underline}
-
-.showcase-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-.filter-tabs{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.filter-tabs::-webkit-scrollbar{display:none}
-.tab-pill{
-  flex:none;display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;
-  border:1px solid #DCD5CA;background:#FFFFFF;color:var(--azul);font-size:13px;font-weight:800;transition:all .15s;
-}
-.tab-pill:hover{border-color:var(--laranja);color:var(--laranja-texto)}
-.tab-pill.active{background:var(--laranja);border-color:var(--laranja);color:#FFFFFF}
-.tab-count{font-size:11.5px;padding:1px 6px;border-radius:999px;background:rgba(20,37,61,.08)}
-.tab-pill.active .tab-count{background:rgba(255,255,255,.24);color:#FFFFFF}
 
 .active-quick-banner{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -179,10 +167,6 @@ h2{margin:0;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.5px;color:var(--az
   border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;
 }
 .btn-clear-quick:hover{background:var(--laranja);color:#FFFFFF}
-
-.sort-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.sort-controls select{height:38px;padding:0 12px;border:1px solid #D5DCE4;border-radius:999px;background:#FFFFFF;color:var(--azul);font-size:13px;font-weight:700}
-.layout-toggle{display:none;height:38px;padding:0 12px;border:1px solid #D5DCE4;border-radius:999px;background:#FFFFFF;color:var(--azul);font-size:12.5px;font-weight:800;align-items:center;gap:5px}
 
 /* GRADE RESPONSIVA: 4 COLUNAS NO DESKTOP */
 .properties{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -285,7 +269,7 @@ h2{margin:0;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.5px;color:var(--az
 .recent-viewed-sec{padding:28px 0;background:#FAF8F5;border-top:1px solid #E7E0D6}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
 
-/* QUEM SOMOS, SIMULADOR E BAIRROS EM AZUL-MARINHO E LARANJA */
+/* QUEM SOMOS, SIMULADOR E VENDA/AVALIAÇÃO */
 .human-sec{
   padding:44px 0;
   background:linear-gradient(180deg,var(--escuro) 0%,var(--azul) 100%);
@@ -320,28 +304,14 @@ h2{margin:0;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.5px;color:var(--az
 .btn-sim-white{display:block;width:100%;padding:12px;border-radius:10px;background:#FFFFFF;color:var(--laranja-texto);text-align:center;font-size:13.5px;font-weight:850;transition:background .15s}
 .btn-sim-white:hover{background:#FFF7F2}
 
-.bairro-panel{background:#FFFFFF;color:var(--azul);border-radius:16px;padding:22px;box-shadow:0 12px 28px rgba(4,12,24,.22)}
-.bairro-panel h3{margin:0 0 8px;font-size:18px;color:var(--azul);display:flex;align-items:center;gap:7px}
-.bairro-panel p{margin:0 0 14px;font-size:13.5px;color:var(--cinza);line-height:1.5}
-.bairro-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.bairro-pills a{padding:8px 13px;background:var(--areia);border:1px solid #E0D8CC;border-radius:999px;font-size:12.5px;font-weight:750;color:var(--azul);transition:all .15s}
-.bairro-pills a:hover{border-color:var(--laranja);background:#FFF5EE;color:var(--laranja-texto)}
-.btn-res-full{display:block;width:100%;padding:12px;border-radius:10px;background:var(--azul);color:#FFFFFF;text-align:center;font-size:13.5px;font-weight:800}
+.eval-panel{background:#FFFFFF;color:var(--azul);border-radius:16px;padding:22px;box-shadow:0 12px 28px rgba(4,12,24,.22)}
+.eval-panel h3{margin:0 0 8px;font-size:18px;color:var(--azul);display:flex;align-items:center;gap:8px}
+.eval-panel p{margin:0 0 14px;font-size:13.5px;color:var(--cinza);line-height:1.55}
+.eval-list{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:7px}
+.eval-list li{font-size:13px;font-weight:650;color:var(--azul);display:flex;align-items:center;gap:8px}
+.eval-list li::before{content:"✓";color:var(--verde);font-weight:900}
+.btn-res-full{display:block;width:100%;padding:12px;border-radius:10px;background:var(--azul);color:#FFFFFF;text-align:center;font-size:13.5px;font-weight:800;transition:background .15s}
 .btn-res-full:hover{background:#1E3656}
-
-.owner-box{
-  margin-top:30px;padding:24px;
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:15px;
-  display:flex;align-items:center;justify-content:space-between;gap:20px;
-}
-.owner-box h3{margin:0 0 7px;font-size:18.5px;color:#FFFFFF}
-.owner-box p{margin:0;font-size:14px;color:#D6E0EB;line-height:1.58;max-width:760px}
-.btn-outline-light{
-  display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;
-  border:1.5px solid #FFFFFF;color:#FFFFFF;background:rgba(255,255,255,.1);
-  font-weight:800;font-size:14px;border-radius:10px;white-space:nowrap;transition:all .15s;
-}
-.btn-outline-light:hover{background:#FFFFFF;color:var(--escuro)}
 
 footer{padding:26px 0;background:#071322;color:#FFFFFF;border-top:1px solid rgba(255,255,255,.08)}
 .footer-inner{display:flex;justify-content:space-between;gap:25px}
@@ -364,7 +334,6 @@ footer{padding:26px 0;background:#071322;color:#FFFFFF;border-top:1px solid rgba
   .curation-card{flex-direction:column;align-items:flex-start}
   .curation-actions{width:100%}
   .human-grid{grid-template-columns:1fr}
-  .owner-box{flex-direction:column;align-items:flex-start}
 }
 @media(max-width:768px){
   body{padding-bottom:78px}
@@ -379,17 +348,17 @@ footer{padding:26px 0;background:#071322;color:#FFFFFF;border-top:1px solid rgba
   .menu a{justify-content:flex-start;min-height:44px;padding:10px 14px;font-size:14.5px}
   .menu a.nav-wa{margin:6px 0 0;justify-content:center}
 
-  /* BARRA FLUTUANTE COMPACTA E TRANSLÚCIDA (ESTILO X/TWITTER) */
+  /* BARRA FLUTUANTE QUASE TRANSPARENTE (ESTILO X/TWITTER) */
   .floating-pill-nav{
     display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
     position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));
     max-width:390px;margin:0 auto;z-index:55;
     padding:4px 5px;border-radius:999px;
-    background:rgba(255,255,255,.70);
-    backdrop-filter:blur(20px) saturate(180%);
-    -webkit-backdrop-filter:blur(20px) saturate(180%);
-    border:1px solid rgba(255,255,255,.65);
-    box-shadow:0 8px 24px rgba(11,27,48,.16);
+    background:rgba(255,255,255,.38);
+    backdrop-filter:blur(14px) saturate(160%);
+    -webkit-backdrop-filter:blur(14px) saturate(160%);
+    border:1px solid rgba(255,255,255,.55);
+    box-shadow:0 8px 24px rgba(11,27,48,.14);
     transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .22s ease;
     will-change:transform,opacity;
   }
@@ -400,14 +369,15 @@ footer{padding:26px 0;background:#071322;color:#FFFFFF;border-top:1px solid rgba
   }
   .floating-pill-nav a{
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-    padding:5px 2px;border-radius:999px;color:#14253D;font-size:9.5px;font-weight:800;
+    padding:5px 2px;border-radius:999px;color:#0B1B30;font-size:9.5px;font-weight:850;
+    text-shadow:0 1px 6px rgba(255,255,255,.85);
     transition:background .15s,color .15s;
   }
-  .floating-pill-nav a svg{width:18px;height:18px}
-  .floating-pill-nav a.active{background:rgba(20,37,61,.12);color:var(--azul)}
+  .floating-pill-nav a svg{width:18px;height:18px;filter:drop-shadow(0 1px 3px rgba(255,255,255,.75))}
+  .floating-pill-nav a.active{background:rgba(255,255,255,.52);color:var(--azul)}
   .floating-pill-nav a.active svg{color:var(--laranja)}
-  .floating-pill-nav a.pill-wa{color:var(--verde)}
-  .floating-pill-nav a.pill-wa svg{color:var(--verde)}
+  .floating-pill-nav a.pill-wa{color:#0F6E3D}
+  .floating-pill-nav a.pill-wa svg{color:#0F6E3D}
 }
 @media(max-width:600px){
   .wrap{width:calc(100% - 28px)}
@@ -421,17 +391,11 @@ footer{padding:26px 0;background:#071322;color:#FFFFFF;border-top:1px solid rgba
   .profile-badge-icon{width:36px;height:36px}
   .profile-card-copy strong{font-size:13.5px}
   .profile-card-copy span{font-size:11px}
-  .layout-toggle{display:inline-flex}
   .properties{grid-template-columns:1fr;gap:16px}
-  .properties.mobile-two-cols{grid-template-columns:1fr 1fr;gap:10px}
-  .properties.mobile-two-cols .property-content{padding:11px}
-  .properties.mobile-two-cols .property-content h3{font-size:13.5px}
-  .properties.mobile-two-cols .property-price{font-size:16px}
-  .properties.mobile-two-cols .property-button{padding:8px;font-size:12px}
   .slide-arrow{opacity:.9;width:26px;height:26px}
   .curation-card{padding:24px 18px}
   .pillars-grid,.brokers-inline{grid-template-columns:1fr}
-  .btn-wa,.btn-outline-light,.btn-orange{width:100%}
+  .btn-wa,.btn-orange{width:100%}
   .footer-inner{display:block}
   .footer-inner small{display:block;margin-bottom:12px}
 }
@@ -614,7 +578,7 @@ footer{padding:26px 0;background:#071322;color:#FFFFFF;border-top:1px solid rgba
 </section>
 
 <main>
-  <!-- VITRINE INTELIGENTE -->
+  <!-- VITRINE LIMPA -->
   <section class="showcase-sec" id="oportunidades" aria-labelledby="showcaseTitle">
     <div class="wrap">
       <div class="showcase-head">
@@ -622,30 +586,9 @@ footer{padding:26px 0;background:#071322;color:#FFFFFF;border-top:1px solid rgba
         <a href="/imoveis" id="allLink">Ver todos os imóveis →</a>
       </div>
 
-      <div class="showcase-controls">
-        <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filtrar vitrine">
-          <button type="button" class="tab-pill active" data-tab="todos">Todos</button>
-          <button type="button" class="tab-pill" data-tab="novidades" hidden>Novidades</button>
-          <button type="button" class="tab-pill" data-tab="reduzido" hidden>Preço reduzido</button>
-          <button type="button" class="tab-pill" data-tab="apartamento" hidden>Apartamentos</button>
-          <button type="button" class="tab-pill" data-tab="casa" hidden>Casas</button>
-          <button type="button" class="tab-pill" data-tab="favoritos" id="favTabBtn">Favoritos <span class="tab-count" id="favCount">0</span></button>
-        </div>
-
-        <div class="sort-controls">
-          <button type="button" class="layout-toggle" id="mobileLayoutToggle" aria-pressed="false">2 colunas</button>
-          <select id="sortSelect" aria-label="Ordenar imóveis">
-            <option value="dinamica">Vitrine inteligente</option>
-            <option value="recentes">Mais recentes</option>
-            <option value="menor">Menor preço</option>
-            <option value="maior">Maior preço</option>
-          </select>
-        </div>
-      </div>
-
       <div class="active-quick-banner" id="activeQuickBanner" hidden>
         <span id="activeQuickText">Filtro ativo</span>
-        <button type="button" class="btn-clear-quick" id="clearQuickBtn">Limpar filtro</button>
+        <button type="button" class="btn-clear-quick" id="clearQuickBtn">Ver todos</button>
       </div>
 
       <div class="properties" id="propertiesGrid" aria-live="polite">
@@ -688,7 +631,7 @@ footer{padding:26px 0;background:#071322;color:#FFFFFF;border-top:1px solid rgba
     </div>
   </section>
 
-  <!-- QUEM SOMOS (+9 ANOS E +500 FAMÍLIAS), SIMULADOR E BAIRROS -->
+  <!-- QUEM SOMOS (+9 ANOS E +500 FAMÍLIAS), SIMULADOR E VENDA/AVALIAÇÃO -->
   <section class="human-sec" id="quemSomos" aria-labelledby="humanTitle">
     <div class="wrap">
       <div class="human-grid">
@@ -741,31 +684,21 @@ footer{padding:26px 0;background:#071322;color:#FFFFFF;border-top:1px solid rgba
             <a href="/simulador" class="btn-sim-white" id="simCardBtn">Abrir simulador agora</a>
           </div>
 
-          <aside class="bairro-panel" id="bairrosSection" aria-labelledby="bairrosTitle">
-            <h3 id="bairrosTitle">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F85F08" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
-              Explore por bairro em Bauru
+          <aside class="eval-panel" aria-labelledby="evalTitle">
+            <h3 id="evalTitle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F85F08" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              Quer vender ou avaliar seu imóvel?
             </h3>
-            <p>Selecione uma região para ver casas e apartamentos prontos disponíveis agora:</p>
-            <nav class="bairro-pills" id="activeNeighborhoods" aria-label="Bairros com imóveis disponíveis">
-              <a href="/imoveis?finalidade=venda&busca=Jardim+Estoril">Jardim Estoril</a>
-              <a href="/imoveis?finalidade=venda&busca=Higien%C3%B3polis">Higienópolis</a>
-              <a href="/imoveis?finalidade=venda&busca=Vila+Avia%C3%A7%C3%A3o">Vila Aviação</a>
-              <a href="/imoveis?finalidade=venda&busca=Vila+Cardia">Vila Cardia</a>
-              <a href="/imoveis?finalidade=venda&busca=Geisel">Geisel</a>
-              <a href="/imoveis?finalidade=venda&busca=Mary+Dota">Mary Dota</a>
-            </nav>
-            <a id="residenciaisLink" class="btn-res-full" href="/residencial.html">Ver residenciais e condomínios em Bauru</a>
+            <p>Cuidamos de todo o processo para você vender em Bauru com agilidade, segurança e sem dor de cabeça:</p>
+            <ul class="eval-list">
+              <li>Avaliação real de mercado</li>
+              <li>Fotografias e divulgação profissional</li>
+              <li>Triagem prévia de compradores</li>
+              <li>Suporte completo no financiamento e cartório</li>
+            </ul>
+            <a id="advertiseCta" class="btn-res-full" href="/anuncie">Anunciar ou avaliar meu imóvel</a>
           </aside>
         </div>
-      </div>
-
-      <div class="owner-box">
-        <div>
-          <h3>Quer vender ou avaliar seu imóvel em Bauru com segurança?</h3>
-          <p>Fazemos avaliação real de mercado, fotografias profissionais e divulgação ativa no Portal Bauru Imóveis e entre corretores parceiros. Cuidamos da triagem prévia dos compradores, da agilidade no financiamento bancário e de todo o respaldo jurídico até o dinheiro na sua conta.</p>
-        </div>
-        <a href="/anuncie" class="btn-outline-light" id="advertiseCta">Vender meu imóvel</a>
       </div>
     </div>
   </section>
@@ -845,7 +778,6 @@ document.getElementById('curationBtn').href = createLink('/imoveis', { personali
 document.getElementById('simLink').href = createLink('/simulador');
 document.getElementById('simCardBtn').href = createLink('/simulador');
 document.getElementById('advertiseCta').href = createLink('/anuncie');
-document.getElementById('residenciaisLink').href = createLink('/residencial.html');
 
 async function openWhatsApp(e) {
   e.preventDefault();
@@ -933,16 +865,11 @@ function writeJson(storage, key, value) {
 }
 
 let favorites = new Set((readJson(localStorage, FAV_KEY, []) || []).map(String));
-function updateFavBadge() {
-  const badge = document.getElementById('favCount');
-  if (badge) badge.textContent = String(favorites.size);
-}
 function toggleFavorite(id) {
   const strId = String(id);
   if (favorites.has(strId)) favorites.delete(strId);
   else favorites.add(strId);
   writeJson(localStorage, FAV_KEY, [...favorites]);
-  updateFavBadge();
 }
 function recordViewed(id) {
   const strId = String(id);
@@ -952,7 +879,7 @@ function recordViewed(id) {
 }
 
 /* ============================================================================
-   VITRINE INTELIGENTE: PRIORIDADES TEMPORÁRIAS, INTERCALAÇÃO E DIVERSIDADE
+   VITRINE INTELIGENTE (AUTOMÁTICA NOS BASTIDORES)
    ============================================================================ */
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -1287,7 +1214,7 @@ function buildCard(property, photosMap) {
     e.stopPropagation();
     toggleFavorite(property.id);
     favBtn.classList.toggle('is-fav', favorites.has(String(property.id)));
-    if (activeTab === 'favoritos') renderShowcase();
+    if (showOnlyFavorites) renderShowcase();
   });
   media.append(favBtn);
 
@@ -1332,7 +1259,6 @@ function buildCard(property, photosMap) {
 
   content.append(el('div', 'property-loc', [property.bairro, 'Bauru/SP'].filter(Boolean).join(' · ')));
 
-  // Pílulas de atributos unificadas
   const pillsWrap = el('div', 'spec-pills');
   if (property.quartos != null && Number(property.quartos) > 0) {
     pillsWrap.append(el('span', 'spec-pill', `${property.quartos} dorm.`));
@@ -1361,9 +1287,8 @@ function buildCard(property, photosMap) {
 
 let allRecords = [];
 const photosMap = new Map();
-let activeTab = parameters.get('tab') === 'favoritos' ? 'favoritos' : 'todos';
+let showOnlyFavorites = parameters.get('tab') === 'favoritos';
 let activeQuickFilter = null;
-let sortMode = 'dinamica';
 let visibleCount = 12;
 
 const QUICK_LABELS = {
@@ -1385,29 +1310,7 @@ function matchesQuickFilter(p, qf) {
   return true;
 }
 
-function matchesTab(p, tab) {
-  const st = getPropertyStatus(p);
-  if (tab === 'novidades') return st.type === 'novidade' || st.type === 'atualizado';
-  if (tab === 'reduzido') return st.type === 'reduzido';
-  if (tab === 'apartamento') return p.tipo === 'apartamento';
-  if (tab === 'casa') return p.tipo === 'casa' || p.tipo === 'sobrado';
-  if (tab === 'favoritos') return favorites.has(String(p.id));
-  return true;
-}
-
 function syncControlsVisibility() {
-  const dynamicTabs = ['novidades', 'reduzido', 'apartamento', 'casa'];
-  for (const tab of dynamicTabs) {
-    const btn = document.querySelector(`#filterTabs [data-tab="${tab}"]`);
-    if (!btn) continue;
-    const count = allRecords.filter(p => matchesTab(p, tab)).length;
-    btn.hidden = count === 0;
-    if (count === 0 && activeTab === tab) {
-      activeTab = 'todos';
-    }
-  }
-  document.querySelectorAll('#filterTabs .tab-pill').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === activeTab));
-
   let visibleQuickCount = 0;
   document.querySelectorAll('#quickProfilesSec .profile-card').forEach(card => {
     const qk = card.getAttribute('data-quick');
@@ -1423,9 +1326,12 @@ function updateQuickBanner() {
   const banner = document.getElementById('activeQuickBanner');
   const textEl = document.getElementById('activeQuickText');
   document.querySelectorAll('#quickProfilesSec .profile-card').forEach(card => {
-    card.classList.toggle('active', card.getAttribute('data-quick') === activeQuickFilter);
+    card.classList.toggle('active', !showOnlyFavorites && card.getAttribute('data-quick') === activeQuickFilter);
   });
-  if (activeQuickFilter && QUICK_LABELS[activeQuickFilter]) {
+  if (showOnlyFavorites) {
+    textEl.textContent = 'Exibindo seus imóveis favoritos';
+    banner.hidden = false;
+  } else if (activeQuickFilter && QUICK_LABELS[activeQuickFilter]) {
     textEl.textContent = QUICK_LABELS[activeQuickFilter];
     banner.hidden = false;
   } else {
@@ -1434,24 +1340,12 @@ function updateQuickBanner() {
 }
 
 function getFilteredAndSorted() {
-  const list = allRecords.filter(p => matchesTab(p, activeTab) && matchesQuickFilter(p, activeQuickFilter));
-
-  if (sortMode === 'menor' || sortMode === 'maior') {
-    list.sort((a, b) => {
-      const pa = Number(a.preco) > 0 ? Number(a.preco) : Infinity;
-      const pb = Number(b.preco) > 0 ? Number(b.preco) : Infinity;
-      return sortMode === 'menor' ? pa - pb : pb - pa;
-    });
-  } else if (sortMode === 'recentes') {
-    list.sort((a, b) => {
-      const da = String(b.criado_em || b.atualizado_relevante_em || b.atualizado_em || '');
-      const db = String(a.criado_em || a.atualizado_relevante_em || a.atualizado_em || '');
-      if (da !== db) return da.localeCompare(db);
-      return Number(b.id || 0) - Number(a.id || 0);
-    });
-  } else {
-    list.sort((a, b) => (a._smartRank ?? Number.MAX_SAFE_INTEGER) - (b._smartRank ?? Number.MAX_SAFE_INTEGER));
-  }
+  const list = allRecords.filter(p => {
+    if (showOnlyFavorites && !favorites.has(String(p.id))) return false;
+    if (!showOnlyFavorites && !matchesQuickFilter(p, activeQuickFilter)) return false;
+    return true;
+  });
+  list.sort((a, b) => (a._smartRank ?? Number.MAX_SAFE_INTEGER) - (b._smartRank ?? Number.MAX_SAFE_INTEGER));
   return list;
 }
 
@@ -1464,9 +1358,9 @@ function renderShowcase() {
   grid.replaceChildren();
   if (!filtered.length) {
     loadWrap.hidden = true;
-    const msg = activeTab === 'favoritos'
+    const msg = showOnlyFavorites
       ? 'Você ainda não salvou nenhum imóvel nos favoritos. Toque no coração no canto da foto para guardar suas opções.'
-      : 'Nenhum imóvel encontrado com essa combinação de filtros. Limpe o filtro ativo ou encomende o imóvel que você procura.';
+      : 'Nenhum imóvel encontrado com esse filtro. Clique em "Ver todos" ou encomende o imóvel que você procura.';
     grid.append(el('div', 'empty', msg));
     return;
   }
@@ -1495,9 +1389,8 @@ function renderRecentlyViewed() {
   for (const p of items) grid.append(buildCard(p, photosMap));
 }
 
-function renderAutocompleteAndNeighborhoods(list) {
+function renderAutocomplete(list) {
   const datalist = document.getElementById('sugestoesBusca');
-  const nav = document.getElementById('activeNeighborhoods');
   const seen = new Set();
   if (datalist) {
     datalist.replaceChildren();
@@ -1513,30 +1406,13 @@ function renderAutocompleteAndNeighborhoods(list) {
       }
     }
   }
-  if (nav && list.length) {
-    const counts = new Map();
-    for (const p of list) {
-      const b = String(p.bairro || '').trim();
-      if (b) counts.set(b, (counts.get(b) || 0) + 1);
-    }
-    const bairros = [...counts.keys()].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-    if (bairros.length) {
-      nav.replaceChildren();
-      for (const b of bairros) {
-        const qtd = counts.get(b) || 0;
-        const a = el('a', '', `${b} · ${qtd}`);
-        a.href = createLink('/imoveis', { finalidade: 'venda', busca: b });
-        nav.append(a);
-      }
-    }
-  }
 }
 
 document.getElementById('menuFavoritos').addEventListener('click', e => {
   e.preventDefault();
-  activeTab = 'favoritos';
+  showOnlyFavorites = true;
+  activeQuickFilter = null;
   visibleCount = 12;
-  document.querySelectorAll('#filterTabs .tab-pill').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === 'favoritos'));
   renderShowcase();
   document.getElementById('oportunidades').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
@@ -1544,6 +1420,7 @@ document.getElementById('menuFavoritos').addEventListener('click', e => {
 document.querySelectorAll('#quickProfilesSec .profile-card').forEach(card => {
   card.addEventListener('click', () => {
     const qk = card.getAttribute('data-quick');
+    showOnlyFavorites = false;
     activeQuickFilter = activeQuickFilter === qk ? null : qk;
     visibleCount = 12;
     renderShowcase();
@@ -1552,22 +1429,8 @@ document.querySelectorAll('#quickProfilesSec .profile-card').forEach(card => {
 });
 
 document.getElementById('clearQuickBtn').addEventListener('click', () => {
+  showOnlyFavorites = false;
   activeQuickFilter = null;
-  visibleCount = 12;
-  renderShowcase();
-});
-
-document.querySelectorAll('#filterTabs .tab-pill').forEach(btn => {
-  btn.addEventListener('click', () => {
-    activeTab = btn.getAttribute('data-tab') || 'todos';
-    visibleCount = 12;
-    document.querySelectorAll('#filterTabs .tab-pill').forEach(b => b.classList.toggle('active', b === btn));
-    renderShowcase();
-  });
-});
-
-document.getElementById('sortSelect').addEventListener('change', e => {
-  sortMode = e.target.value;
   visibleCount = 12;
   renderShowcase();
 });
@@ -1577,18 +1440,9 @@ document.getElementById('loadMoreBtn').addEventListener('click', () => {
   renderShowcase();
 });
 
-const mobileToggle = document.getElementById('mobileLayoutToggle');
-mobileToggle.addEventListener('click', () => {
-  const grid = document.getElementById('propertiesGrid');
-  const isTwo = grid.classList.toggle('mobile-two-cols');
-  mobileToggle.setAttribute('aria-pressed', String(isTwo));
-  mobileToggle.textContent = isTwo ? '1 coluna' : '2 colunas';
-});
-
 window.addEventListener('pageshow', event => {
   if (event.persisted && allRecords.length) {
     favorites = new Set((readJson(localStorage, FAV_KEY, []) || []).map(String));
-    updateFavBadge();
     renderShowcase();
     renderRecentlyViewed();
   }
@@ -1629,7 +1483,6 @@ async function fetchAllPhotos(ids) {
 }
 
 async function loadProperties() {
-  updateFavBadge();
   const base = 'id,codigo,titulo,descricao,finalidade,tipo,empreendimento,preco,bairro,area_privativa,quartos,suites,vagas,situacao,selo,publicado';
   try {
     const { data, error } = await supabase.from('imoveis').select(base).eq('publicado', true);
@@ -1653,11 +1506,11 @@ async function loadProperties() {
 
     applySmartOrder(allRecords);
     syncControlsVisibility();
-    renderAutocompleteAndNeighborhoods(allRecords);
+    renderAutocomplete(allRecords);
     renderShowcase();
     renderRecentlyViewed();
 
-    if (activeTab === 'favoritos') {
+    if (showOnlyFavorites) {
       document.getElementById('oportunidades').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   } catch (error) {
