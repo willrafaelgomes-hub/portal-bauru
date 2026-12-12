@@ -236,9 +236,11 @@ button{cursor:pointer}
 .m-done strong{display:block;font-size:16px;margin-bottom:6px}
 .m-done a{display:inline-flex;margin-top:10px;background:var(--verde);color:#FFF;padding:11px 16px;border-radius:9px;font-weight:800;font-size:13.5px}
 
-footer{padding:24px 0;background:#071322;color:#FFF}
-.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.footer-inner small{color:#C8D3DF;line-height:1.7}
+/* Rodapé */
+footer{padding:26px 0;background:#071322;color:#FFF;border-top:1px solid rgba(255,255,255,.08)}
+.footer-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.footer-inner strong{display:block;margin-bottom:8px;font-size:15px;letter-spacing:.3px}
+.footer-inner small{display:block;color:#C8D3DF;line-height:1.8}
 
 @media(max-width:900px){
   .sim-layout{grid-template-columns:1fr}
@@ -251,6 +253,7 @@ footer{padding:24px 0;background:#071322;color:#FFF}
   .panel,.result-card,.modal-card{padding:18px}
   .choice-grid,.row-2,.breakdown-grid,.action-split{grid-template-columns:1fr}
   .metric-box strong{font-size:20px}
+  .footer-inner{flex-direction:column;gap:14px}
 }
 </style>
 </head>
@@ -272,7 +275,7 @@ footer{padding:24px 0;background:#071322;color:#FFF}
   <div class="wrap">
     <span class="hero-kicker">Simulação Caixa · Imóveis prontos em Bauru/SP</span>
     <h1>Simule seu financiamento <span>Caixa</span> agora</h1>
-    <p>Veja uma estimativa clara do possível crédito, possível parcela, prazo e possível subsídio da Caixa para imóveis prontos — mesmo sem entrada ou FGTS.</p>
+    <p>Veja uma estimativa clara do possível crédito, possível parcela, prazo e possível subsídio da Caixa para imóveis prontos, mesmo sem entrada ou FGTS.</p>
   </div>
 </section>
 
@@ -505,8 +508,11 @@ footer{padding:24px 0;background:#071322;color:#FFF}
 
 <footer>
   <div class="wrap footer-inner">
-    <div><strong>PORTAL BAURU IMÓVEIS</strong><small>W. Rafael Gomes · CRECI 196.907-F · Débora Navas · CRECI 196.899-F</small></div>
-    <small>Bauru/SP · Atendimento consultivo do início ao pós-chaves.</small>
+    <div>
+      <strong>PORTAL BAURU IMÓVEIS</strong>
+      <small>W. Rafael Gomes · CRECI 196.907-F<br>Débora Navas · CRECI 196.899-F</small>
+    </div>
+    <small>Bauru/SP<br>Atendimento consultivo do início ao pós-chaves.</small>
   </div>
 </footer>
 
