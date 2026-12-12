@@ -38,12 +38,14 @@
   --azul:#14253D;
   --escuro:#081F35;
   --laranja:#F85F08;
+  --laranja-claro:#FF812B;
   --laranja-hover:#DB5106;
-  --champanhe:#D6B98C;
+  --laranja-texto:#BC4B0B;
   --areia:#F6F1EA;
   --fundo:#F8F7F4;
   --cinza:#4F5D6B;
-  --verde:#168A4D;
+  --verde-wa:#168A4D;
+  --verde-wa-hover:#11713E;
   font-family:Arial,Helvetica,system-ui,sans-serif;
   font-size:16px;
   color:var(--azul);
@@ -61,7 +63,7 @@ button{cursor:pointer}
 .top{background:var(--azul);color:#fff}
 .nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:block;min-width:0;font-size:1.16rem;font-weight:800;line-height:1.2;letter-spacing:.02em}
-.brand span{color:var(--laranja)}
+.brand span{color:var(--laranja-claro)}
 .brand small{display:block;font-size:.75rem;font-weight:500;line-height:1.4;color:#E4ECF2;margin-top:3px}
 .nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .navlink{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;font-size:.92rem;font-weight:750;color:#fff;border:1px solid #B6C2CE;border-radius:10px;white-space:nowrap}
@@ -83,7 +85,7 @@ button{cursor:pointer}
   align-items:center;
   justify-content:space-between;
   gap:18px;
-  border:1px solid rgba(214,185,140,.35);
+  border:1px solid rgba(255,255,255,.16);
   box-shadow:0 10px 26px rgba(8,31,53,.14);
 }
 .curated-banner[hidden]{display:none!important}
@@ -93,12 +95,12 @@ button{cursor:pointer}
   font-weight:800;
   letter-spacing:.06em;
   text-transform:uppercase;
-  color:var(--champanhe);
+  color:var(--laranja-claro);
   margin-bottom:6px;
 }
 .curated-banner h2{margin:0 0 6px;font-size:clamp(1.22rem,2.4vw,1.55rem);color:#FFF;line-height:1.25}
 .curated-banner p{margin:0;color:#DCE5EE;font-size:.92rem;line-height:1.5;max-width:680px}
-.curated-broker{margin-top:8px!important;font-size:.82rem!important;font-weight:750;color:var(--champanhe)!important}
+.curated-broker{margin-top:8px!important;font-size:.82rem!important;font-weight:750;color:var(--laranja-claro)!important}
 .btn-catalog-all{
   flex:none;
   display:inline-flex;
@@ -107,14 +109,14 @@ button{cursor:pointer}
   min-height:44px;
   padding:10px 16px;
   border-radius:10px;
-  border:1.5px solid var(--champanhe);
-  background:rgba(214,185,140,.14);
+  border:1.5px solid #FFFFFF;
+  background:rgba(255,255,255,.1);
   color:#FFF;
   font-size:.88rem;
   font-weight:800;
   white-space:nowrap;
 }
-.btn-catalog-all:hover{background:var(--champanhe);color:var(--escuro)}
+.btn-catalog-all:hover{background:#FFFFFF;color:var(--escuro)}
 
 .search{margin-top:12px;background:#FFF;border:1px solid #E2E4E7;padding:18px;border-radius:14px}
 .fields{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));gap:12px}
@@ -153,8 +155,8 @@ button{cursor:pointer}
   padding:8px 14px;border-radius:999px;border:1px solid #D6DCE2;background:#FFF;
   color:var(--azul);font-size:.84rem;font-weight:800;white-space:nowrap;
 }
-.qchip:hover{border-color:var(--laranja);color:#B44A12}
-.qchip.active{background:#FFF3EB;border-color:var(--laranja);color:#A83D04}
+.qchip:hover{border-color:var(--laranja);color:var(--laranja-texto)}
+.qchip.active{background:#FFF3EB;border-color:var(--laranja);color:var(--laranja-texto)}
 .qchip.sim{background:var(--azul);border-color:var(--azul);color:#FFF}
 .qchip.sim:hover{background:#233C5E;color:#FFF}
 
@@ -188,7 +190,7 @@ button{cursor:pointer}
 .slide-dot.active{background:#FFF;transform:scale(1.25)}
 
 .content{padding:17px;display:flex;flex-direction:column;flex:1}
-.card-meta{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#B44A12;margin-bottom:4px}
+.card-meta{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--laranja-texto);margin-bottom:4px}
 .location{font-size:.9rem;color:var(--cinza);font-weight:600}
 .property h3{font-size:1.1rem;line-height:1.38;margin:6px 0 10px;letter-spacing:-.015em}
 .specs{display:flex;gap:4px 10px;flex-wrap:wrap;color:#4B5B6A;font-size:.88rem;margin-bottom:12px}
@@ -198,9 +200,26 @@ button{cursor:pointer}
 .card-actions{display:flex;gap:8px;margin-top:14px}
 .detail{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;border:1px solid var(--azul);background:#FFF;color:var(--azul);text-align:center;padding:10px 12px;border-radius:9px;font-size:.92rem;font-weight:800}
 .detail:hover{background:#F3F5F8}
-.card-wa{min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:9px;background:var(--verde);color:#FFF;font-size:.9rem;font-weight:800;white-space:nowrap}
-.card-wa:hover{background:#11713E}
+.card-wa{min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:9px;background:var(--verde-wa);color:#FFF;font-size:.9rem;font-weight:800;white-space:nowrap}
+.card-wa:hover{background:var(--verde-wa-hover)}
 .detail:focus-visible,.card-wa:focus-visible,.photo:focus-visible,.btn:focus-visible,.feature:focus-within,.navlink:focus-visible,.qchip:focus-visible,.btn-catalog-all:focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
+
+/* Aviso de imóveis similares quando não há correspondência exata */
+.similar-notice{
+  grid-column:1/-1;
+  background:#FFF7F2;
+  border:1px solid #FAD6C0;
+  border-left:4px solid var(--laranja);
+  border-radius:12px;
+  padding:16px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.similar-notice strong{display:block;font-size:1rem;color:var(--azul);margin-bottom:3px}
+.similar-notice p{margin:0;font-size:.9rem;color:var(--cinza);line-height:1.45}
 
 .empty{background:#fff;border:1px solid #e7e7e5;border-radius:16px;padding:30px;text-align:center;color:#5c6872}
 .empty strong{display:block;color:var(--azul);margin-bottom:8px;font-size:1.1rem}
@@ -215,8 +234,11 @@ button{cursor:pointer}
 .pesquisa-copy{flex:1}
 .pesquisa-card h2{font-size:1.25rem;line-height:1.3;margin:0 0 6px}
 .pesquisa-card p{color:#516172;font-size:.96rem;line-height:1.5;margin:0;max-width:640px}
-.pesquisa-button{margin:0;min-height:48px;padding:12px 18px;background:var(--azul);color:#FFF;min-width:195px;font-size:.96rem;font-weight:800;border:0;border-radius:9px}
+.pesquisa-button{margin:0;min-height:48px;padding:12px 18px;background:var(--azul);color:#FFF;min-width:215px;font-size:.96rem;font-weight:800;border:0;border-radius:9px}
 .pesquisa-button:hover{background:#29445E}
+
+/* Barra flutuante em pílula (somente celular) */
+.floating-pill-nav{display:none}
 
 /* Modais */
 .lead-overlay,.pesquisa-overlay{position:fixed;inset:0;z-index:9100;background:#101F33B8;display:grid;place-items:center;overflow:auto;padding:14px}
@@ -225,7 +247,7 @@ button{cursor:pointer}
 .lead-panel{width:min(100%,490px)}
 .lead-panel h2,.pesquisa-panel h2{font-size:1.55rem;line-height:1.2;letter-spacing:-.03em;margin:8px 37px 8px 0;color:var(--azul)}
 .lead-panel p,.pesquisa-panel p{color:#617083;font-size:.88rem;line-height:1.55;margin:0 0 16px}
-.pesquisa-step-label{font-size:.74rem;color:#CB4A09;text-transform:uppercase;letter-spacing:.08em;font-weight:850}
+.pesquisa-step-label{font-size:.74rem;color:var(--laranja-texto);text-transform:uppercase;letter-spacing:.08em;font-weight:850}
 .lead-close,.pesquisa-close{position:absolute;right:15px;top:15px;width:42px;height:42px;border:0;border-radius:50%;background:#EEF0F3;color:var(--azul);font-size:1.25rem}
 .pesquisa-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .pesquisa-field{min-width:0}
@@ -249,7 +271,8 @@ button{cursor:pointer}
 .lead-feedback,.pesquisa-feedback{color:#A83729;font-size:.84rem;line-height:1.5;margin:11px 0;min-height:18px}
 .lead-feedback.is-ok{color:#235A3B}
 .pesquisa-done strong{display:block;font-size:1.2rem;color:var(--azul)}
-.lead-fallback{display:block;background:var(--verde);color:#fff;padding:13px;border-radius:10px;text-align:center;font-weight:800;font-size:.92rem;margin-top:14px}
+.lead-fallback{display:block;background:var(--verde-wa);color:#fff;padding:13px;border-radius:10px;text-align:center;font-weight:800;font-size:.92rem;margin-top:14px}
+.lead-fallback:hover{background:var(--verde-wa-hover)}
 .pesquisa-honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden}
 .hidden{display:none!important}
 
@@ -266,6 +289,38 @@ button{cursor:pointer}
   .search .fields .field:first-child{grid-column:1/-1}
   .curated-banner{flex-direction:column;align-items:flex-start}
   .btn-catalog-all{width:100%}
+}
+@media(max-width:768px){
+  body{padding-bottom:78px}
+  .floating-pill-nav{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
+    position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));
+    max-width:390px;margin:0 auto;z-index:55;
+    padding:4px 5px;border-radius:999px;
+    background:rgba(255,255,255,.38);
+    backdrop-filter:blur(14px) saturate(160%);
+    -webkit-backdrop-filter:blur(14px) saturate(160%);
+    border:1px solid rgba(255,255,255,.55);
+    box-shadow:0 8px 24px rgba(11,27,48,.14);
+    transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .22s ease;
+    will-change:transform,opacity;
+  }
+  .floating-pill-nav.is-hidden{
+    transform:translateY(calc(100% + 28px));
+    opacity:0;
+    pointer-events:none;
+  }
+  .floating-pill-nav a{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    padding:5px 2px;border-radius:999px;color:#0B1B30;font-size:9.5px;font-weight:850;
+    text-shadow:0 1px 6px rgba(255,255,255,.85);
+    transition:background .15s,color .15s;
+  }
+  .floating-pill-nav a svg{width:18px;height:18px;filter:drop-shadow(0 1px 3px rgba(255,255,255,.75))}
+  .floating-pill-nav a.active{background:rgba(255,255,255,.52);color:var(--azul)}
+  .floating-pill-nav a.active svg{color:var(--laranja)}
+  .floating-pill-nav a.pill-wa{color:#11713E}
+  .floating-pill-nav a.pill-wa svg{color:#168A4D}
 }
 @media(max-width:600px){
   .wrap{width:calc(100% - 28px)}
@@ -337,7 +392,7 @@ button{cursor:pointer}
         </div>
         <div class="field">
           <label for="preco">Valor máximo</label>
-          <select id="preco"><option value="">Sem limite</option><option value="150000">Até R$ 150 mil</option><option value="200000">Até R$ 200 mil</option><option value="250000">Até R$ 250 mil</option><option value="300000">Até R$ 300 mil</option><option value="350000">Até R$ 350 mil</option><option value="400000">Até R$ 400 mil</option><option value="450000">Até R$ 450 mil</option><option value="500000">Até R$ 500 mil</option><option value="600000">Até R$ 600 mil (Faixa 4)</option><option value="750000">Até R$ 750 mil</option><option value="800000">Até R$ 800 mil</option><option value="1000000">Até R$ 1 milhão</option><option value="1500000">Até R$ 1,5 milhão</option><option value="2000000">Até R$ 2 milhões</option><option value="3000000">Até R$ 3 milhões</option></select>
+          <select id="preco"><option value="">Sem limite</option><option value="150000">Até R$ 150 mil</option><option value="200000">Até R$ 200 mil</option><option value="250000">Até R$ 250 mil</option><option value="300000">Até R$ 300 mil</option><option value="350000">Até R$ 350 mil</option><option value="400000">Até R$ 400 mil</option><option value="450000">Até R$ 450 mil</option><option value="500000">Até R$ 500 mil</option><option value="600000">Até R$ 600 mil</option><option value="750000">Até R$ 750 mil</option><option value="800000">Até R$ 800 mil</option><option value="1000000">Até R$ 1 milhão</option><option value="1500000">Até R$ 1,5 milhão</option><option value="2000000">Até R$ 2 milhões</option><option value="3000000">Até R$ 3 milhões</option></select>
         </div>
       </div>
 
@@ -346,17 +401,24 @@ button{cursor:pointer}
         <div class="extra" style="margin-top:12px">
           <div class="field"><label for="precoMin">Preço mínimo (R$)</label><input id="precoMin" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 200000"/></div>
           <div class="field"><label for="precoMax">Preço máximo personalizado (R$)</label><input id="precoMax" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 550000"/></div>
+          <div class="field"><label for="areaMin">Metragem mínima (m²)</label><input id="areaMin" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 60"/></div>
         </div>
-        <p class="filter-hint">O máximo personalizado substitui a faixa de preço selecionada acima. Digite apenas números.</p>
+        <p class="filter-hint">O máximo personalizado substitui a faixa de preço selecionada acima. Se não houver correspondência exata, mostramos opções similares em Bauru.</p>
         <div class="extra">
           <div class="field">
             <label for="quartos">Quartos (mínimo)</label>
             <select id="quartos"><option value="">Qualquer</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select>
           </div>
           <div class="field">
+            <label for="banheiros">Banheiros (mínimo)</label>
+            <select id="banheiros"><option value="">Qualquer</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select>
+          </div>
+          <div class="field">
             <label for="vagas">Vagas (mínimo)</label>
             <select id="vagas"><option value="">Qualquer</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select>
           </div>
+        </div>
+        <div class="extra">
           <div class="field">
             <label for="suites">Suítes (mínimo)</label>
             <select id="suites"><option value="">Qualquer</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select>
@@ -414,10 +476,10 @@ button{cursor:pointer}
     <div class="wrap">
       <div class="pesquisa-card">
         <div class="pesquisa-copy">
-          <h2 id="pesquisaTituloFaixa">Não encontrou o imóvel certo?</h2>
-          <p>Descreva o que procura e entraremos em contato se encontrarmos opções compatíveis em Bauru.</p>
+          <h2 id="pesquisaTituloFaixa">Ainda não encontrou o que procura?</h2>
+          <p>Conte pra gente o que você está buscando. Além da nossa carteira, contamos com uma rede de corretores parceiros em Bauru para ampliar suas possibilidades de escolha.</p>
         </div>
-        <button class="pesquisa-button" id="pesquisaAbrir" type="button">Pedir ajuda na busca</button>
+        <button class="pesquisa-button" id="pesquisaAbrir" type="button">Solicitar busca personalizada</button>
       </div>
     </div>
   </section>
@@ -434,12 +496,36 @@ button{cursor:pointer}
   </div>
 </footer>
 
+<!-- BARRA FLUTUANTE EM PÍLULA (SOMENTE CELULAR) -->
+<nav class="floating-pill-nav" id="floatingPillNav" aria-label="Navegação rápida">
+  <a href="/" id="bnavHome">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
+    <span>Início</span>
+  </a>
+  <a href="/imoveis" id="bnavImoveis" class="active" aria-current="page">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>Imóveis</span>
+  </a>
+  <a href="/imoveis?personalizada=1" id="bnavEncomende">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <span>Busca</span>
+  </a>
+  <a href="/anuncie" id="bnavVender">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+    <span>Vender</span>
+  </a>
+  <a href="#contato" id="bnavWhatsApp" class="pill-wa">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+</nav>
+
 <div class="pesquisa-overlay" hidden="" id="pesquisaOverlay">
   <section aria-labelledby="pesquisaTitulo" aria-modal="true" class="pesquisa-panel" role="dialog">
     <button aria-label="Fechar" class="pesquisa-close" id="pesquisaFechar" type="button">×</button>
     <div class="pesquisa-step-label" id="pesquisaProgresso">1 de 2 · O imóvel que você procura</div>
-    <h2 id="pesquisaTitulo">Vamos encontrar o imóvel certo para você?</h2>
-    <p>Conte suas preferências. Nossa equipe vai analisar as oportunidades e entrar em contato pelo WhatsApp.</p>
+    <h2 id="pesquisaTitulo">Solicitar busca personalizada</h2>
+    <p>Conte pra gente o que você está buscando. Além da nossa carteira, contamos com uma rede de corretores parceiros em Bauru para ampliar suas possibilidades de escolha.</p>
     <form autocomplete="on" id="pesquisaForm">
       <div class="pesquisa-step" id="pesquisaPasso1">
         <div class="pesquisa-fields">
@@ -449,7 +535,8 @@ button{cursor:pointer}
           <div class="pesquisa-field wide"><label for="pesquisaCondominio">Condomínio de preferência (opcional)</label><input id="pesquisaCondominio" maxlength="60" placeholder="Se tiver algum em mente"/></div>
           <div class="pesquisa-field"><label for="pesquisaOrcamento" id="pesquisaLabelOrcamento">Valor máximo</label><input autocomplete="off" id="pesquisaOrcamento" inputmode="numeric" maxlength="22" placeholder="R$ 250.000,00" type="text"/></div>
           <div class="pesquisa-field"><label for="pesquisaQuartos">Quartos (mínimo)</label><select id="pesquisaQuartos"><option value="">Sem preferência</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4+">4 ou mais</option></select></div>
-          <div class="pesquisa-field wide" id="pesquisaCampoPagamento"><label for="pesquisaPagamento">Forma de pagamento</label><select id="pesquisaPagamento"><option value="Não definido">Ainda não defini</option><option value="Financiamento">Financiamento</option><option value="À vista">À vista</option></select></div>
+          <div class="pesquisa-field"><label for="pesquisaPagamento">Forma de pagamento</label><select id="pesquisaPagamento"><option value="Não definido">Ainda não defini</option><option value="Financiamento">Financiamento</option><option value="À vista">À vista</option></select></div>
+          <div class="pesquisa-field"><label for="pesquisaPermuta">Envolve permuta?</label><select id="pesquisaPermuta"><option value="Não envolve permuta">Não envolve permuta</option><option value="Sim, imóvel">Sim, imóvel</option><option value="Sim, veículo">Sim, veículo</option><option value="A avaliar">A avaliar</option></select></div>
         </div>
         <div class="pesquisa-feature-label">O que não pode faltar? (opcional)</div>
         <div class="pesquisa-options">
@@ -470,7 +557,7 @@ button{cursor:pointer}
         </div>
         <div aria-hidden="true" class="pesquisa-honeypot"><label for="pesquisaSite">Site</label><input autocomplete="off" id="pesquisaSite" tabindex="-1"/></div>
         <label class="pesquisa-consent"><input id="pesquisaConsentimento" required="" type="checkbox"/><span>Autorizo o contato pelo WhatsApp para receber atendimento imobiliário personalizado relacionado à minha busca.</span></label>
-        <div class="pesquisa-actions"><button class="pesquisa-back" id="pesquisaVoltar" type="button">Voltar</button><button class="pesquisa-send" id="pesquisaEnviar" type="submit">Enviar minhas preferências</button></div>
+        <div class="pesquisa-actions"><button class="pesquisa-back" id="pesquisaVoltar" type="button">Voltar</button><button class="pesquisa-send" id="pesquisaEnviar" type="submit">Solicitar busca personalizada</button></div>
       </div>
       <div aria-live="polite" class="pesquisa-feedback" id="pesquisaFeedback" role="status"></div>
     </form>
@@ -509,7 +596,7 @@ let savedRef=null;
 try{savedRef=sessionStorage.getItem('portal_bauru_ref')}catch(_){}
 const ref=['rafael','debora'].includes(urlRef)?urlRef:(['rafael','debora'].includes(savedRef)?savedRef:null);
 
-const filtros=['busca','finalidade','tipo','preco','quartos','vagas','suites','piscina','terreo','elevador','financiamento','fgts','quintal','planejados','garagemCoberta','churrasqueira','precoMin','precoMax','ordenar'];
+const filtros=['busca','finalidade','tipo','preco','quartos','banheiros','vagas','suites','areaMin','piscina','terreo','elevador','financiamento','fgts','quintal','planejados','garagemCoberta','churrasqueira','precoMin','precoMax','ordenar'];
 const booleanos=new Set(['piscina','terreo','elevador','financiamento','fgts','quintal','planejados','garagemCoberta','churrasqueira']);
 const brokerPhone={rafael:'5514982329929',debora:'5514981306115'};
 const brokerSignature={
@@ -517,7 +604,6 @@ const brokerSignature={
   debora:'Atendimento por Débora Navas · CRECI 196.899-F'
 };
 
-// Parâmetros de link personalizado / condomínio
 let selecaoParam=(params.get('selecao')||'').trim();
 let condominioParam=(params.get('condominio')||'').trim();
 let tituloParam=(params.get('titulo')||'').trim();
@@ -534,6 +620,47 @@ $('inicio').href=urlFor('/');
 $('footerHome').href=urlFor('/');
 $('navSimulador').href=urlFor('/simulador');
 $('chipSimulador').href=urlFor('/simulador');
+$('bnavHome').href=urlFor('/');
+$('bnavImoveis').href=urlFor('/imoveis',{finalidade:'venda'});
+$('bnavEncomende').href=urlFor('/imoveis',{personalizada:1});
+$('bnavVender').href=urlFor('/anuncie');
+
+async function openBottomWhatsApp(e){
+  e.preventDefault();
+  let chosen=ref;
+  if(!chosen){
+    try{
+      const {data}=await supabase.rpc('portal_proximo_corretor');
+      if(brokerPhone[data])chosen=data;
+    }catch(_){}
+  }
+  const destKey=chosen||'rafael';
+  const destName=destKey==='debora'?'Débora':'Rafael';
+  const msg=`Olá ${destName}! Vim pelo Portal Bauru Imóveis e gostaria de falar sobre imóveis em Bauru.`;
+  window.open(`https://wa.me/${brokerPhone[destKey]}?text=${encodeURIComponent(msg)}`,'_blank','noopener,noreferrer');
+}
+$('bnavWhatsApp').addEventListener('click',openBottomWhatsApp);
+
+const floatingPill=$('floatingPillNav');
+if(floatingPill){
+  let lastScrollY=window.scrollY;
+  window.addEventListener('scroll',()=>{
+    const currentY=window.scrollY;
+    if(currentY<=40){
+      floatingPill.classList.remove('is-hidden');
+      lastScrollY=currentY;
+      return;
+    }
+    const delta=currentY-lastScrollY;
+    if(Math.abs(delta)<8)return;
+    if(delta>0&&currentY>80){
+      floatingPill.classList.add('is-hidden');
+    }else if(delta<0){
+      floatingPill.classList.remove('is-hidden');
+    }
+    lastScrollY=currentY;
+  },{passive:true});
+}
 
 for(const id of filtros){
   const input=$(id),val=params.get(id);
@@ -588,6 +715,13 @@ function aceita(p,qual){
   const antigo=qual==='financiamento'?p.aceita_financiamento:p.aceita_fgts;
   return antigo===true||antigo==='true';
 }
+function getBanheirosCount(p){
+  const d=detalhes(p);
+  const raw=p.banheiros??d.banheiros??d.qtd_banheiros;
+  const num=Number(raw);
+  if(Number.isFinite(num)&&num>0)return num;
+  return Number(p.suites||0);
+}
 
 function getSelecaoTokens(){
   return selecaoParam.split(',').map(s=>s.trim()).filter(Boolean);
@@ -623,7 +757,6 @@ function syncCuratedUI(matchedList){
   }
 
   banner.hidden=false;
-  // Oculta o formulário genérico quando for link de seleção fechada ou condomínio específico
   searchCont.hidden=tokens.length>0||Boolean(condominioParam);
 
   let displayTitle=tituloParam;
@@ -884,7 +1017,9 @@ function textoDaBusca(){
   if(dados.tipo)parts.push('Tipo: '+(labels[dados.tipo]||dados.tipo));
   if(dados.precoMin)parts.push('A partir de '+money(dados.precoMin));
   if(dados.precoMax||dados.preco)parts.push('Até '+money(dados.precoMax||dados.preco));
+  if(dados.areaMin)parts.push('A partir de '+dados.areaMin+' m²');
   if(dados.quartos)parts.push(dados.quartos+'+ quartos');
+  if(dados.banheiros)parts.push(dados.banheiros+'+ banheiros');
   if(dados.vagas)parts.push(dados.vagas+'+ vagas');
   if(dados.suites)parts.push(dados.suites+'+ suítes');
   for(const [id,descricao] of [['piscina','piscina'],['terreo','apartamento térreo'],['elevador','elevador'],['financiamento','financiamento'],['fgts','FGTS'],['quintal','quintal'],['planejados','móveis planejados'],['garagemCoberta','garagem coberta'],['churrasqueira','churrasqueira']]){
@@ -922,18 +1057,83 @@ async function solicitarAtendimento(botao){
   }
 }
 
-function mostrarVazio(){
+/* Busca de opções similares quando os filtros exatos não retornam resultados */
+function buscarSimilares(f){
+  if(!properties.length)return[];
+  const targetArea=Number(f.areaMin||0);
+  const targetMaxPrice=Number(f.precoMax||f.preco||0);
+  const targetMinPrice=Number(f.precoMin||0);
+  const targetBeds=Number(f.quartos||0);
+  const targetBaths=Number(f.banheiros||0);
+  const targetSpots=Number(f.vagas||0);
+
+  let pool=properties.filter(p=>{
+    if(f.tipo&&p.tipo!==f.tipo)return false;
+    return true;
+  });
+  if(!pool.length)pool=[...properties];
+
+  const scored=pool.map(p=>{
+    let score=0;
+    const area=Number(p.area_privativa||0);
+    const preco=Number(p.preco||0);
+    const beds=Number(p.quartos||0);
+    const baths=getBanheirosCount(p);
+    const spots=Number(p.vagas||0);
+
+    if(targetArea>0&&area>0){
+      const diffPct=Math.abs(area-targetArea)/targetArea;
+      if(diffPct<=0.35)score+=diffPct*40;
+      else score+=25+diffPct*15;
+    }
+    if(targetMaxPrice>0&&preco>0){
+      if(preco<=targetMaxPrice*1.2)score+=Math.abs(preco-targetMaxPrice)/targetMaxPrice*20;
+      else score+=25;
+    }
+    if(targetMinPrice>0&&preco>0&&preco<targetMinPrice*0.75){
+      score+=15;
+    }
+    if(targetBeds>0)score+=Math.abs(beds-targetBeds)*12;
+    if(targetBaths>0)score+=Math.abs(baths-targetBaths)*10;
+    if(targetSpots>0)score+=Math.abs(spots-targetSpots)*10;
+
+    return{prop:p,score};
+  });
+
+  scored.sort((a,b)=>a.score-b.score);
+  return scored.slice(0,6).map(x=>x.prop);
+}
+
+function mostrarVazio(f){
   const root=$('status');
   root.replaceChildren();
   root.classList.remove('hidden');
   const isCustomLink=getSelecaoTokens().length>0||Boolean(condominioParam);
+  const similares=!isCustomLink&&properties.length>0?buscarSimilares(f||valores()):[];
+
+  if(similares.length){
+    $('count').textContent='Sem correspondência exata · '+similares.length+' '+(similares.length===1?'opção similar':'opções similares');
+    root.classList.add('hidden');
+    const notice=el('div','similar-notice');
+    const info=el('div');
+    const detArea=f&&f.areaMin?` na faixa de ${f.areaMin} m²`:'';
+    info.append(el('strong','','Não encontramos imóvel exato com todos os filtros'+detArea));
+    info.append(el('p','','Separamos opções próximas em Bauru que podem te interessar. Se preferir, peça uma busca personalizada.'));
+    const btnSim=el('button','btn primary','Solicitar busca personalizada');
+    btnSim.type='button';
+    btnSim.onclick=abrirBuscaPersonalizada;
+    notice.append(info,btnSim);
+    $('grid').replaceChildren(notice,...similares.map(card));
+    return;
+  }
+
   const heading=el('strong','',isCustomLink?'Os imóveis desta seleção já foram vendidos ou atualizados.':(properties.length?'Não encontramos imóveis com esses filtros.':'Novas oportunidades em breve.'));
-  const p=el('p','',isCustomLink?'Você pode conferir todas as outras opções disponíveis em Bauru ou falar direto com nosso atendimento pelo WhatsApp.':'Podemos ajudar você a encontrar uma alternativa. Envie suas preferências ao corretor, sem compromisso.');
+  const p=el('p','',isCustomLink?'Você pode conferir todas as outras opções disponíveis em Bauru ou falar direto com nosso atendimento pelo WhatsApp.':'Ainda não encontrou o que procura? Conte pra gente o que você está buscando e ampliamos a busca com corretores parceiros em Bauru.');
   const actions=el('div','empty-actions');
   const btn=el('button','btn primary','Conversar pelo WhatsApp');
   btn.type='button';
   btn.onclick=()=>solicitarAtendimento(btn);
-  const registrar=el('button','btn secondary',isCustomLink?'Ver todos os imóveis':'Conte o que procura');
+  const registrar=el('button','btn secondary',isCustomLink?'Ver todos os imóveis':'Solicitar busca personalizada');
   registrar.type='button';
   registrar.onclick=()=>isCustomLink?$('verCatalogoCompleto').click():abrirBuscaPersonalizada();
   actions.append(btn,registrar);
@@ -951,7 +1151,6 @@ function render(){
   let encontrados=[];
 
   if(tokens.length>0){
-    // Modo Seleção Manual: exibe apenas os códigos/IDs escolhidos, na ordem do link
     const normTokens=tokens.map(t=>norm(t));
     encontrados=properties.filter(p=>{
       const pCode=norm(p.codigo);
@@ -977,7 +1176,9 @@ function render(){
         (!f.tipo||p.tipo===f.tipo)&&
         (!(f.precoMax||f.preco)||(p.preco!=null&&p.preco!==''&&Number(p.preco)<=Number(f.precoMax||f.preco)))&&
         (!f.precoMin||(p.preco!=null&&p.preco!==''&&Number(p.preco)>=Number(f.precoMin)))&&
+        (!f.areaMin||(p.area_privativa!=null&&p.area_privativa!==''&&Number(p.area_privativa)>=Number(f.areaMin)))&&
         (!f.quartos||Number(p.quartos||0)>=Number(f.quartos))&&
+        (!f.banheiros||getBanheirosCount(p)>=Number(f.banheiros))&&
         (!f.vagas||Number(p.vagas||0)>=Number(f.vagas))&&
         (!f.suites||Number(p.suites||0)>=Number(f.suites))&&
         (!f.piscina||temPiscina(p))&&
@@ -995,7 +1196,7 @@ function render(){
   $('count').textContent=encontrados.length+' '+(encontrados.length===1?'imóvel encontrado':'imóveis encontrados');
   $('grid').replaceChildren(...encontrados.map(card));
   if(encontrados.length){$('status').classList.add('hidden');$('status').replaceChildren()}
-  else mostrarVazio();
+  else mostrarVazio(f);
 }
 
 $('ordenar').addEventListener('change',()=>{atualizaEndereco();render()});
@@ -1019,7 +1220,7 @@ $('limpar').onclick=()=>{
 
 async function buscarImoveis(){
   const base='id,codigo,titulo,descricao,finalidade,tipo,empreendimento,preco,bairro,area_privativa,quartos,suites,vagas,situacao,selo,publicado';
-  const opcoes=[base+',detalhes,caracteristicas,aceita_financiamento,aceita_fgts,andar',base+',detalhes,aceita_financiamento,aceita_fgts,andar',base];
+  const opcoes=[base+',detalhes,caracteristicas,aceita_financiamento,aceita_fgts,andar,banheiros',base+',detalhes,caracteristicas,aceita_financiamento,aceita_fgts,andar',base+',detalhes,aceita_financiamento,aceita_fgts,andar',base];
   let ultimoErro;
   for(const campos of opcoes){
     const {data,error}=await supabase.from('imoveis').select(campos).eq('publicado',true);
@@ -1265,6 +1466,7 @@ function montarResumoPesquisa(){
     valorReaisCampo()?'Máximo: '+money(valorReaisCampo()):null,
     obterCampoPesquisa('pesquisaQuartos')?'Quartos: '+obterCampoPesquisa('pesquisaQuartos'):null,
     'Pagamento: '+obterCampoPesquisa('pesquisaPagamento'),
+    'Permuta: '+obterCampoPesquisa('pesquisaPermuta'),
     extras.length?'Diferenciais: '+extras.join(', '):null
   ].filter(Boolean).join(' | ');
   const detalhes=obterCampoPesquisa('pesquisaObservacoes');
@@ -1325,7 +1527,7 @@ $('pesquisaForm').addEventListener('submit',async e=>{
     whatsappBuscaPersonalizada(corretor,div);
   }finally{
     pesquisaEnviando=false;
-    btn.disabled=false;btn.textContent='Enviar minhas preferências';
+    btn.disabled=false;btn.textContent='Solicitar busca personalizada';
   }
 });
 if(params.get('personalizada')==='1'){
