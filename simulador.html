@@ -16,9 +16,9 @@
   --azul:#14253D;
   --escuro:#0B1B30;
   --laranja:#F85F08;
+  --laranja-claro:#FF812B;
   --laranja-hover:#DB5106;
   --laranja-texto:#BC4B0B;
-  --champanhe:#D6B98C;
   --areia:#F6F1EA;
   --fundo:#F8F7F4;
   --cinza:#4F5D6B;
@@ -41,7 +41,7 @@ button{cursor:pointer}
 .brand-symbol{width:38px;height:38px;flex:none}
 .brand-copy{display:flex;flex-direction:column;padding-left:11px;border-left:1px solid rgba(255,255,255,.65);line-height:1.1}
 .brand-name{font-size:17px;font-weight:850;letter-spacing:.3px}
-.brand-second{color:#FF812B;font-weight:800;letter-spacing:3.5px;font-size:10.5px;margin-top:3px}
+.brand-second{color:var(--laranja-claro);font-weight:800;letter-spacing:3.5px;font-size:10.5px;margin-top:3px}
 .nav-links{display:flex;align-items:center;gap:8px}
 .nav-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.35);color:#FFF;font-size:13.5px;font-weight:750}
 .nav-btn:hover{background:rgba(255,255,255,.1)}
@@ -49,9 +49,9 @@ button{cursor:pointer}
 
 /* Hero */
 .hero{background:linear-gradient(135deg,var(--escuro) 0%,var(--azul) 100%);color:#FFF;padding:30px 0 34px}
-.hero-kicker{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(214,185,140,.18);border:1px solid rgba(214,185,140,.45);color:var(--champanhe);font-size:12.5px;font-weight:800;margin-bottom:10px}
+.hero-kicker{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(248,95,8,.16);border:1px solid rgba(255,129,43,.45);color:var(--laranja-claro);font-size:12.5px;font-weight:800;margin-bottom:10px}
 .hero h1{margin:0 0 10px;font-size:clamp(26px,3.8vw,38px);font-weight:850;letter-spacing:-.8px;line-height:1.12}
-.hero h1 span{color:#FF812B}
+.hero h1 span{color:var(--laranja-claro)}
 .hero p{margin:0;color:#DCE5EE;font-size:16px;line-height:1.58;max-width:740px}
 
 /* Aviso Caixa vs Banco Privado */
@@ -120,11 +120,11 @@ button{cursor:pointer}
   border-radius:20px;
   padding:28px;
   box-shadow:0 18px 42px rgba(11,27,48,.22);
-  border:1px solid rgba(214,185,140,.32);
+  border:1px solid rgba(255,255,255,.16);
   position:sticky;
   top:18px;
 }
-.result-eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--champanhe);margin-bottom:6px}
+.result-eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--laranja-claro);margin-bottom:6px}
 .result-hero-value{
   font-size:clamp(34px,4.5vw,46px);
   font-weight:900;
@@ -163,7 +163,7 @@ button{cursor:pointer}
 .bar-track{height:12px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;display:flex}
 .bar-fin{background:var(--laranja);height:100%;transition:width .25s}
 .bar-sub{background:#22C55E;height:100%;transition:width .25s}
-.bar-own{background:var(--champanhe);height:100%;transition:width .25s}
+.bar-own{background:#60A5FA;height:100%;transition:width .25s}
 .bar-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:9px;font-size:12.5px;color:#E2E9F0}
 .legend-item{display:inline-flex;align-items:center;gap:6px}
 .dot{width:10px;height:10px;border-radius:50%}
@@ -214,7 +214,7 @@ button{cursor:pointer}
 .modal-card h2{margin:0 36px 6px 0;font-size:21px}
 .modal-sub{margin:0 0 16px;font-size:14px;color:var(--cinza);line-height:1.5}
 .summary-box{
-  background:#F6F1EA;border:1px solid #E3DACB;border-radius:12px;
+  background:var(--areia);border:1px solid #DDD3C5;border-radius:12px;
   padding:12px 14px;margin-bottom:16px;font-size:13.5px;line-height:1.55;color:var(--azul);
 }
 .m-field{margin-bottom:13px}
@@ -429,7 +429,7 @@ footer{padding:24px 0;background:#071322;color:#FFF}
       <div class="bar-legend">
         <span class="legend-item"><span class="dot" style="background:#F85F08"></span>Possível crédito</span>
         <span class="legend-item"><span class="dot" style="background:#22C55E"></span>Possível subsídio</span>
-        <span class="legend-item"><span class="dot" style="background:#D6B98C"></span>Entrada + FGTS</span>
+        <span class="legend-item"><span class="dot" style="background:#60A5FA"></span>Entrada + FGTS</span>
       </div>
     </div>
 
