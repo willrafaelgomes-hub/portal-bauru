@@ -126,20 +126,17 @@ button{cursor:pointer}
 .field input::placeholder{color:#657586}
 .field input:focus,.field select:focus{outline:2px solid var(--laranja);outline-offset:2px}
 
-.more{margin-top:12px;border-top:1px solid #edf0f2;padding-top:10px}
-.more summary{cursor:pointer;font-size:.96rem;min-height:42px;font-weight:800;color:#28435A;list-style:none;display:flex;align-items:center;justify-content:space-between}
-.more summary::-webkit-details-marker{display:none}
-.more summary::after{content:'+';font-size:1.3rem;color:var(--laranja)}
-.more[open] summary::after{content:'−'}
-.extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-top:12px}
-.filter-title{font-size:.82rem;font-weight:800;margin:16px 0 9px}
+.more-expanded{margin-top:14px;border-top:1px solid #edf0f2;padding-top:14px}
+.extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.extra:first-child{margin-top:0}
+.filter-title{font-size:.86rem;font-weight:800;margin:16px 0 9px;color:var(--azul)}
 .features{display:flex;flex-wrap:wrap;gap:9px}
 .feature{position:relative;display:inline-flex;align-items:center;gap:8px;border:1px solid #dfe5e8;border-radius:10px;background:#f9fafb;padding:10px 13px;font-size:.9rem;min-height:44px;font-weight:700;cursor:pointer;user-select:none}
 .feature input{width:19px;height:19px;margin:0;accent-color:var(--laranja)}
 .feature:has(input:checked){background:#fff4ec;border-color:var(--laranja);color:#9d3b00}
 .filter-hint{font-size:.78rem;color:#627280;line-height:1.5;margin:10px 0 0}
 
-.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid #edf0f2;flex-wrap:wrap}
 .count{font-size:.95rem;color:#4D5F70;font-weight:700}
 .buttons{display:flex;gap:9px}
 .btn{border:0;border-radius:10px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;font-size:.98rem;font-weight:800}
@@ -297,11 +294,11 @@ button{cursor:pointer}
     position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));
     max-width:390px;margin:0 auto;z-index:55;
     padding:4px 5px;border-radius:999px;
-    background:rgba(255,255,255,.38);
-    backdrop-filter:blur(14px) saturate(160%);
-    -webkit-backdrop-filter:blur(14px) saturate(160%);
-    border:1px solid rgba(255,255,255,.55);
-    box-shadow:0 8px 24px rgba(11,27,48,.14);
+    background:rgba(255,255,255,.14);
+    backdrop-filter:blur(12px) saturate(140%);
+    -webkit-backdrop-filter:blur(12px) saturate(140%);
+    border:1px solid rgba(255,255,255,.28);
+    box-shadow:0 6px 18px rgba(8,31,53,.10);
     transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .22s ease;
     will-change:transform,opacity;
   }
@@ -312,12 +309,11 @@ button{cursor:pointer}
   }
   .floating-pill-nav a{
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-    padding:5px 2px;border-radius:999px;color:#0B1B30;font-size:9.5px;font-weight:850;
-    text-shadow:0 1px 6px rgba(255,255,255,.85);
+    padding:5px 2px;border-radius:999px;color:var(--azul);font-size:9.5px;font-weight:850;
     transition:background .15s,color .15s;
   }
-  .floating-pill-nav a svg{width:18px;height:18px;filter:drop-shadow(0 1px 3px rgba(255,255,255,.75))}
-  .floating-pill-nav a.active{background:rgba(255,255,255,.52);color:var(--azul)}
+  .floating-pill-nav a svg{width:18px;height:18px}
+  .floating-pill-nav a.active{background:rgba(255,255,255,.22);color:var(--azul)}
   .floating-pill-nav a.active svg{color:var(--laranja)}
   .floating-pill-nav a.pill-wa{color:#11713E}
   .floating-pill-nav a.pill-wa svg{color:#168A4D}
@@ -396,14 +392,12 @@ button{cursor:pointer}
         </div>
       </div>
 
-      <details class="more" id="mais">
-        <summary>Mais filtros</summary>
-        <div class="extra" style="margin-top:12px">
+      <div class="more-expanded" id="mais">
+        <div class="extra">
           <div class="field"><label for="precoMin">Preço mínimo (R$)</label><input id="precoMin" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 200000"/></div>
           <div class="field"><label for="precoMax">Preço máximo personalizado (R$)</label><input id="precoMax" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 550000"/></div>
           <div class="field"><label for="areaMin">Metragem mínima (m²)</label><input id="areaMin" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 60"/></div>
         </div>
-        <p class="filter-hint">O máximo personalizado substitui a faixa de preço selecionada acima. Se não houver correspondência exata, mostramos opções similares em Bauru.</p>
         <div class="extra">
           <div class="field">
             <label for="quartos">Quartos (mínimo)</label>
@@ -436,8 +430,8 @@ button{cursor:pointer}
           <label class="feature"><input id="garagemCoberta" type="checkbox"/>Garagem coberta</label>
           <label class="feature"><input id="churrasqueira" type="checkbox"/>Churrasqueira</label>
         </div>
-        <p class="filter-hint">Os diferenciais só aparecem nos resultados quando estão confirmados no cadastro do imóvel.</p>
-      </details>
+        <p class="filter-hint">O máximo personalizado substitui a faixa de preço selecionada acima. Se não houver correspondência exata, mostramos opções similares em Bauru.</p>
+      </div>
 
       <div class="actions">
         <span aria-live="polite" class="count" id="count">Buscando imóveis...</span>
@@ -670,7 +664,6 @@ for(const id of filtros){
   else if(id==='preco'&&!Array.from(input.options).some(o=>o.value===val)&&/^\d+$/.test(val))$('precoMax').value=val;
   else input.value=val;
 }
-if(filtros.slice(4).some(id=>params.has(id)))$('mais').open=true;
 
 const labels={apartamento:'Apartamento',casa:'Casa',sobrado:'Sobrado',terreno:'Terreno',chacara:'Chácara',comercial:'Comercial',outro:'Imóvel'};
 const seals={novidade:'Novidade',oportunidade:'Oportunidade',preco_reduzido:'Preço reduzido',destaque:'Destaque',exclusivo:'Exclusivo'};
@@ -800,7 +793,6 @@ $('verCatalogoCompleto').addEventListener('click',()=>{
   tituloParam='';
   for(const id of filtros){if(booleanos.has(id))$(id).checked=false;else $(id).value=''}
   $('finalidade').value='venda';
-  $('mais').open=false;
   const cleanUrl=new URL('/imoveis',location.origin);
   if(ref)cleanUrl.searchParams.set('ref',ref);
   history.replaceState(null,'',cleanUrl);
@@ -1213,7 +1205,6 @@ $('limpar').onclick=()=>{
   tituloParam='';
   for(const id of filtros){if(booleanos.has(id))$(id).checked=false;else $(id).value=''}
   $('finalidade').value='venda';
-  $('mais').open=false;
   atualizaEndereco();
   render();
 };
