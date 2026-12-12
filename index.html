@@ -75,7 +75,7 @@ button{cursor:pointer}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
 .wrap{width:min(1240px,calc(100% - 40px));margin:0 auto}
 
-/* CABEÇALHO E HERO */
+/* CABEÇALHO E MENU */
 .topbar{background:var(--azul);color:#FFFFFF;border-bottom:1px solid rgba(255,255,255,.1);position:relative;z-index:40}
 .nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .brand{display:flex;align-items:center;gap:12px;color:#FFFFFF}
@@ -84,15 +84,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .brand-name{font-size:19px;font-weight:850;letter-spacing:.3px;white-space:nowrap}
 .brand-second{color:#FF812B;font-weight:800;letter-spacing:4px;font-size:11.5px;margin-top:4px}
 .menu{display:flex;align-items:center;gap:4px}
-.menu a{color:#F1F5F9;font-size:13.5px;font-weight:700;padding:10px 11px;border-radius:9px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background .15s}
+.menu a{color:#F1F5F9;font-size:13.5px;font-weight:700;padding:10px 11px;border-radius:9px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:background .15s}
 .menu a:hover{background:rgba(255,255,255,.11)}
 .menu a.nav-home-link{color:var(--champanhe)}
-.menu a.nav-wa{background:var(--laranja);color:#FFFFFF;padding:10px 15px;margin-left:4px}
-.menu a.nav-wa:hover{background:var(--laranja-hover)}
+.menu a.nav-wa{background:var(--verde);color:#FFFFFF;padding:10px 15px;margin-left:4px}
+.menu a.nav-wa:hover{background:#11713E}
 .menu-button{display:none;border:1px solid rgba(255,255,255,.45);border-radius:9px;padding:7px 11px;color:#FFFFFF;background:transparent;font-size:21px;line-height:1}
 
-/* BARRA DE NAVEGAÇÃO INFERIOR FIXA (CELULAR) */
-.mobile-bottom-nav{display:none}
+/* BARRA FLUTUANTE EM PÍLULA (SOMENTE CELULAR) */
+.floating-pill-nav{display:none}
 
 /* HERO DESKTOP */
 .hero-zone{
@@ -128,7 +128,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .value-item strong{display:block;font-size:15px;color:var(--azul);margin-bottom:3px}
 .value-item span{display:block;font-size:13px;color:var(--cinza);line-height:1.4}
 
-/* ATALHOS VISUAIS COLORIDOS POR PERFIL DE BUSCA */
+/* ATALHOS VISUAIS POR PERFIL (VERDE, AZUL, CHAMPANHE E LARANJA) */
 .profiles-sec{padding:24px 0 6px;background:#FAF8F5}
 .profiles-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .profile-card{
@@ -139,7 +139,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .profile-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(11,27,48,.16)}
 .profile-card.active{border-color:#FFFFFF;box-shadow:0 0 0 3px var(--laranja),0 12px 26px rgba(11,27,48,.2)}
 .profile-emerald{background:linear-gradient(135deg,#0F6E3D 0%,#168A4D 100%)}
-.profile-champagne{background:linear-gradient(135deg,#1E3554 0%,#2B4970 100%);border-color:rgba(214,185,140,.35)}
+.profile-champagne{background:linear-gradient(135deg,#1E3554 0%,#2B4970 100%);border-color:rgba(214,185,140,.4)}
 .profile-navy{background:linear-gradient(135deg,#0B1B30 0%,#183254 100%)}
 .profile-orange{background:linear-gradient(135deg,#D94E04 0%,#F85F08 100%)}
 .profile-badge-icon{
@@ -213,8 +213,8 @@ h2{margin:0;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.5px;color:var(--az
   font-size:11px;font-weight:850;letter-spacing:.2px;z-index:2;pointer-events:none;
 }
 .badge-novidade{background:var(--laranja);color:#FFFFFF}
-.badge-atualizado{background:#0E7490;color:#FFFFFF}
-.badge-reduzido{background:#15803D;color:#FFFFFF}
+.badge-atualizado{background:var(--azul);color:#FFFFFF}
+.badge-reduzido{background:var(--verde);color:#FFFFFF}
 
 .fav-btn{
   position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;
@@ -244,15 +244,12 @@ h2{margin:0;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.5px;color:var(--az
 .property-content h3{margin:2px 0 6px;font-size:15.5px;line-height:1.34;color:var(--azul);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .property-loc{margin:0 0 9px;color:var(--cinza);font-size:12.5px;display:flex;align-items:center;gap:4px}
 
-/* PÍLULAS COLORIDAS DE ATRIBUTOS NO CARTÃO */
+/* PÍLULAS DE ATRIBUTOS UNIFICADAS (LIMPO E COESO COM A PALETA) */
 .spec-pills{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 11px}
 .spec-pill{
-  font-size:11px;font-weight:800;padding:4px 8px;border-radius:6px;line-height:1.2;
+  font-size:11px;font-weight:750;padding:4px 8px;border-radius:6px;line-height:1.2;
+  background:#F4EFE8;color:var(--azul);border:1px solid #E5DDD0;
 }
-.pill-rooms{background:#F1F5F9;color:#334155}
-.pill-suite{background:#FEF3C7;color:#92400E}
-.pill-parking{background:#E0F2FE;color:#075985}
-.pill-area{background:#DCFCE7;color:#166534}
 
 .property-price{font-size:20px;font-weight:850;color:var(--laranja);margin:auto 0 11px}
 .property-button{display:block;border:1px solid var(--azul);border-radius:9px;padding:10px;text-align:center;font-size:13px;font-weight:800;color:var(--azul);transition:background .15s}
@@ -268,7 +265,7 @@ h2{margin:0;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.5px;color:var(--az
 .btn-load-more:hover{background:var(--laranja);color:#FFFFFF}
 [hidden]{display:none!important}
 
-/* BLOCO DE CURADORIA ATIVA */
+/* BLOCO DE ENCOMENDA SOB DEMANDA */
 .curation-sec{padding:10px 0 32px;background:#FAF8F5}
 .curation-card{
   background:linear-gradient(125deg,var(--escuro) 0%,var(--azul) 100%);
@@ -289,7 +286,7 @@ h2{margin:0;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.5px;color:var(--az
 .recent-viewed-sec{padding:28px 0;background:#FAF8F5;border-top:1px solid #E7E0D6}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
 
-/* SEÇÃO DE CONTRASTE EM AZUL-MARINHO E CHAMPANHE (+500 VENDAS, SIMULADOR E BAIRROS) */
+/* QUEM SOMOS, SIMULADOR E BAIRROS EM AZUL-MARINHO E CHAMPANHE */
 .human-sec{
   padding:44px 0;
   background:linear-gradient(180deg,var(--escuro) 0%,var(--azul) 100%);
@@ -334,14 +331,14 @@ h2{margin:0;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.5px;color:var(--az
 .btn-res-full:hover{background:#1E3656}
 
 .owner-box{
-  margin-top:30px;padding:22px 24px;
-  background:rgba(255,255,255,.08);border:1px solid rgba(214,185,140,.32);border-radius:15px;
+  margin-top:30px;padding:24px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(214,185,140,.35);border-radius:15px;
   display:flex;align-items:center;justify-content:space-between;gap:20px;
 }
-.owner-box h3{margin:0 0 6px;font-size:18px;color:#FFFFFF}
-.owner-box p{margin:0;font-size:14px;color:#D6E0EB;line-height:1.55;max-width:740px}
+.owner-box h3{margin:0 0 7px;font-size:18.5px;color:#FFFFFF}
+.owner-box p{margin:0;font-size:14px;color:#D6E0EB;line-height:1.58;max-width:760px}
 .btn-outline-light{
-  display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;
+  display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;
   border:1.5px solid var(--champanhe);color:#FFFFFF;background:rgba(214,185,140,.14);
   font-weight:800;font-size:14px;border-radius:10px;white-space:nowrap;transition:all .15s;
 }
@@ -371,30 +368,38 @@ footer{padding:26px 0;background:#071322;color:#FFFFFF;border-top:1px solid rgba
   .owner-box{flex-direction:column;align-items:flex-start}
 }
 @media(max-width:768px){
-  body{padding-bottom:72px}
+  body{padding-bottom:92px}
+  .desktop-only-link{display:none!important}
   .menu-button{display:inline-flex;align-items:center;justify-content:center;margin-left:auto}
   .menu{
     display:none;position:absolute;top:64px;right:14px;z-index:60;
-    min-width:240px;padding:10px;border:1px solid rgba(255,255,255,.22);
-    border-radius:14px;background:#0B253E;box-shadow:0 18px 36px rgba(0,0,0,.45);
+    min-width:248px;padding:10px;border:1px solid rgba(214,185,140,.3);
+    border-radius:15px;background:#0B1B30;box-shadow:0 18px 36px rgba(0,0,0,.48);
   }
   .menu.open{display:flex;flex-direction:column;align-items:stretch;gap:4px}
   .menu a{justify-content:flex-start;min-height:44px;padding:10px 14px;font-size:14.5px}
   .menu a.nav-wa{margin:6px 0 0;justify-content:center}
 
-  .mobile-bottom-nav{
-    display:grid;grid-template-columns:repeat(4,1fr);
-    position:fixed;left:0;right:0;bottom:0;z-index:55;
-    background:#14253D;border-top:1px solid rgba(214,185,140,.28);
-    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
-    box-shadow:0 -6px 20px rgba(7,19,34,.24);
+  /* BARRA FLUTUANTE EM PÍLULA COM EFEITO VIDRO FOSCO */
+  .floating-pill-nav{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
+    position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));
+    max-width:440px;margin:0 auto;z-index:55;
+    padding:6px;border-radius:999px;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border:1px solid rgba(20,37,61,.12);
+    box-shadow:0 10px 28px rgba(11,27,48,.2);
   }
-  .mobile-bottom-nav a{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-    padding:5px 2px;border-radius:10px;color:#CBD6E2;font-size:11px;font-weight:750;
+  .floating-pill-nav a{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    padding:7px 2px;border-radius:999px;color:#334155;font-size:10.5px;font-weight:800;
+    transition:background .15s,color .15s;
   }
-  .mobile-bottom-nav a.active{color:#FF812B}
-  .mobile-bottom-nav a.bnav-wa{color:#6EE7B7}
+  .floating-pill-nav a.active{background:rgba(20,37,61,.1);color:var(--azul)}
+  .floating-pill-nav a.active svg{color:var(--laranja)}
+  .floating-pill-nav a.pill-wa{color:var(--verde)}
+  .floating-pill-nav a.pill-wa svg{color:var(--verde)}
 }
 @media(max-width:600px){
   .wrap{width:calc(100% - 28px)}
@@ -425,6 +430,7 @@ footer{padding:26px 0;background:#071322;color:#FFFFFF;border-top:1px solid rgba
 @media(max-width:380px){
   .brand-name{font-size:12.5px}
   .profiles-grid{grid-template-columns:1fr}
+  .floating-pill-nav a{font-size:9.8px}
 }
 </style>
 </head>
@@ -441,11 +447,23 @@ footer{padding:26px 0;background:#071322;color:#FFFFFF;border-top:1px solid rgba
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
         Início
       </a>
-      <a href="/imoveis" id="menuProperties">Imóveis</a>
-      <a href="#bairrosSection" id="menuBairros">Bairros</a>
-      <a href="/anuncie" id="menuAdvertise">Vender imóvel</a>
-      <a href="/imoveis?personalizada=1" id="menuCuradoria">Busca personalizada</a>
-      <a href="/simulador" id="menuSimulador">Simulação Caixa</a>
+      <a href="/imoveis" id="menuProperties" class="desktop-only-link">Imóveis</a>
+      <a href="#oportunidades" id="menuFavoritos">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        Meus Favoritos
+      </a>
+      <a href="/simulador" id="menuSimulador">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/><line x1="8" y1="19" x2="16" y2="19"/></svg>
+        Simulação Caixa
+      </a>
+      <a href="/anuncie" id="menuAdvertise">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        Vender meu imóvel
+      </a>
+      <a href="#quemSomos" id="menuQuemSomos">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Quem Somos
+      </a>
       <a href="#contato" id="menuWhatsApp" class="nav-wa">Fale no WhatsApp</a>
     </nav>
   </div>
@@ -535,7 +553,7 @@ footer{padding:26px 0;background:#071322;color:#FFFFFF;border-top:1px solid rgba
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       </div>
       <div>
-        <strong>Busca sob medida</strong>
+        <strong>Encomenda sob demanda</strong>
         <span>Conte o que você precisa e nós procuramos em toda a cidade.</span>
       </div>
     </a>
@@ -635,17 +653,17 @@ footer{padding:26px 0;background:#071322;color:#FFFFFF;border-top:1px solid rgba
     </div>
   </section>
 
-  <!-- CURADORIA ATIVA E REDE DE PARCERIAS -->
+  <!-- ENCOMENDA SOB DEMANDA E REDE DE PARCERIAS -->
   <section class="curation-sec" aria-labelledby="curationTitle">
     <div class="wrap">
       <div class="curation-card">
         <div class="curation-copy">
-          <span class="curation-kicker">Busca ativa · Carteira própria + Corretores parceiros</span>
-          <h2 id="curationTitle">Não encontrou o imóvel certo aqui? Nós vamos atrás dele para você.</h2>
-          <p>Muitas vezes você começa buscando um tipo de imóvel e, em uma boa conversa, descobre o que realmente funciona para a sua família. Quando a opção ideal não está no nosso catálogo, acionamos corretores parceiros de confiança em Bauru para fazer o negócio acontecer.</p>
+          <span class="curation-kicker">Busca sob demanda · Carteira própria + Corretores parceiros</span>
+          <h2 id="curationTitle">Não encontrou o imóvel certo aqui? Encomende com a nossa equipe.</h2>
+          <p>Trabalhamos sob demanda em Bauru. Informe exatamente o que você procura (bairro, tipo de imóvel, valor, forma de pagamento e se envolve permuta) e acionamos nossa rede de parceiros para encontrar a oportunidade certa e te avisar no WhatsApp.</p>
         </div>
         <div class="curation-actions">
-          <a href="/imoveis?personalizada=1" class="btn-orange" id="curationBtn">Contar o imóvel que procuro</a>
+          <a href="/imoveis?personalizada=1" class="btn-orange" id="curationBtn">Encomendar meu imóvel</a>
           <a href="/simulador" class="btn-ghost-light" id="simLink">Simular meu poder de compra</a>
         </div>
       </div>
@@ -662,30 +680,30 @@ footer{padding:26px 0;background:#071322;color:#FFFFFF;border-top:1px solid rgba
     </div>
   </section>
 
-  <!-- ATENDIMENTO HUMANIZADO (+500 VENDAS), SIMULADOR E BAIRROS EM CONTRASTE AZUL-MARINHO -->
-  <section class="human-sec" aria-labelledby="humanTitle">
+  <!-- QUEM SOMOS (+9 ANOS E +500 FAMÍLIAS), SIMULADOR E BAIRROS -->
+  <section class="human-sec" id="quemSomos" aria-labelledby="humanTitle">
     <div class="wrap">
       <div class="human-grid">
         <div>
-          <div class="human-eyebrow">Atendimento próximo, consultivo e transparente</div>
-          <h2 id="humanTitle">Mais de 500 vendas acompanhadas do início ao pós-entrega das chaves</h2>
-          <p>Comprar um imóvel vai muito além de abrir uma porta. Nós ouvimos sua história para indicar caminhos que realmente fazem sentido, conectamos oportunidades com corretores parceiros e cuidamos de toda a parte burocrática com respaldo jurídico.</p>
+          <div class="human-eyebrow">Mais de 9 anos de experiência · Atendimento de pessoas para pessoas</div>
+          <h2 id="humanTitle">Conectando pessoas às oportunidades certas em Bauru</h2>
+          <p>Com mais de 9 anos de atuação e mais de 500 famílias atendidas do início ao pós-entrega das chaves, acreditamos que o mercado imobiliário não é feito de robôs, mas de histórias reais. Nosso atendimento é humano, próximo e transparente: ouvimos o que você precisa para conduzir negócios seguros e que marcam vidas.</p>
           <div class="pillars-grid">
             <div class="pillar">
-              <strong>Consultoria jurídica e documental</strong>
-              <span>Análise completa de matrícula, certidões e contratos antes de qualquer assinatura.</span>
+              <strong>Atendimento humanizado e sob medida</strong>
+              <span>Sem respostas automáticas. Conversa franca, de pessoa para pessoa, para entender o seu momento e indicar apenas o que faz sentido.</span>
             </div>
             <div class="pillar">
-              <strong>À vista, FGTS ou financiado</strong>
-              <span>Orientação clara para estruturar a forma de pagamento mais vantajosa para você.</span>
+              <strong>Consultoria para investidores</strong>
+              <span>Análise de mercado, liquidez e potencial de valorização para quem busca investir com segurança e estratégia em Bauru.</span>
             </div>
             <div class="pillar">
-              <strong>Cartório, ITBI e registro</strong>
-              <span>Acompanhamento de perto em cada etapa até a escritura registrada no seu nome.</span>
+              <strong>Avaliação imobiliária</strong>
+              <span>Quer saber o valor real do seu imóvel? Fazemos uma análise criteriosa de mercado para precificar com assertividade e agilizar a venda.</span>
             </div>
             <div class="pillar">
-              <strong>Entrega e pós-chaves</strong>
-              <span>Suporte presencial na vistoria de entrega e apoio mesmo depois da mudança.</span>
+              <strong>Segurança jurídica até o pós-chaves</strong>
+              <span>Acompanhamento completo em documentação, financiamento, FGTS, cartório, registro e suporte mesmo depois da mudança.</span>
             </div>
           </div>
 
@@ -736,10 +754,10 @@ footer{padding:26px 0;background:#071322;color:#FFFFFF;border-top:1px solid rgba
 
       <div class="owner-box">
         <div>
-          <h3>Quer vender seu imóvel em Bauru com segurança?</h3>
-          <p>Ao deixar seu imóvel conosco, ele ganha fotografias bem produzidas, destaque no Portal Bauru Imóveis e divulgação ativa entre nossos corretores parceiros na cidade. Cuidamos da triagem dos interessados e de todo o suporte jurídico até a assinatura.</p>
+          <h3>Quer vender ou avaliar seu imóvel em Bauru com segurança?</h3>
+          <p>Fazemos avaliação real de mercado, fotografias profissionais e divulgação ativa no Portal Bauru Imóveis e entre corretores parceiros. Cuidamos da triagem prévia dos compradores, da agilidade no financiamento bancário e de todo o respaldo jurídico até o dinheiro na sua conta.</p>
         </div>
-        <a href="/anuncie" class="btn-outline-light" id="advertiseCta">Anunciar meu imóvel</a>
+        <a href="/anuncie" class="btn-outline-light" id="advertiseCta">Vender meu imóvel</a>
       </div>
     </div>
   </section>
@@ -748,25 +766,29 @@ footer{padding:26px 0;background:#071322;color:#FFFFFF;border-top:1px solid rgba
 <footer>
   <div class="wrap footer-inner">
     <div><strong>PORTAL BAURU IMÓVEIS</strong><small>W. Rafael Gomes · CRECI 196.907-F<br>Débora Navas · CRECI 196.899-F</small></div>
-    <small>Bauru/SP<br>Mais de 500 vendas realizadas · Atendimento completo do início ao pós-chaves.</small>
+    <small>Bauru/SP<br>Mais de 9 anos de atuação e mais de 500 famílias atendidas do início ao pós-chaves.</small>
   </div>
 </footer>
 
-<!-- BARRA DE NAVEGAÇÃO INFERIOR FIXA (CELULAR) -->
-<nav class="mobile-bottom-nav" aria-label="Navegação rápida">
+<!-- BARRA FLUTUANTE EM PÍLULA (SOMENTE CELULAR) -->
+<nav class="floating-pill-nav" aria-label="Navegação rápida">
   <a href="/" id="bnavHome" class="active" aria-current="page">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
     <span>Início</span>
   </a>
   <a href="/imoveis" id="bnavImoveis">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
     <span>Imóveis</span>
   </a>
-  <a href="/simulador" id="bnavSimulador">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/><line x1="8" y1="19" x2="16" y2="19"/></svg>
-    <span>Simular</span>
+  <a href="/imoveis?personalizada=1" id="bnavEncomende">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
+    <span>Encomende</span>
   </a>
-  <a href="#contato" id="bnavWhatsApp" class="bnav-wa">
+  <a href="/anuncie" id="bnavVender">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+    <span>Vender</span>
+  </a>
+  <a href="#contato" id="bnavWhatsApp" class="pill-wa">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
     <span>WhatsApp</span>
   </a>
@@ -803,11 +825,11 @@ document.getElementById('homeLink').href = createLink('/');
 document.getElementById('menuHome').href = createLink('/');
 document.getElementById('menuProperties').href = createLink('/imoveis', { finalidade: 'venda' });
 document.getElementById('menuAdvertise').href = createLink('/anuncie');
-document.getElementById('menuCuradoria').href = createLink('/imoveis', { personalizada: 1 });
 document.getElementById('menuSimulador').href = createLink('/simulador');
 document.getElementById('bnavHome').href = createLink('/');
 document.getElementById('bnavImoveis').href = createLink('/imoveis', { finalidade: 'venda' });
-document.getElementById('bnavSimulador').href = createLink('/simulador');
+document.getElementById('bnavEncomende').href = createLink('/imoveis', { personalizada: 1 });
+document.getElementById('bnavVender').href = createLink('/anuncie');
 document.getElementById('stripVenda').href = createLink('/imoveis', { finalidade: 'venda' });
 document.getElementById('stripCuradoria').href = createLink('/imoveis', { personalizada: 1 });
 document.getElementById('allLink').href = createLink('/imoveis', { finalidade: 'venda' });
@@ -1280,19 +1302,19 @@ function buildCard(property, photosMap) {
 
   content.append(el('div', 'property-loc', [property.bairro, 'Bauru/SP'].filter(Boolean).join(' · ')));
 
-  // Pílulas coloridas de atributos
+  // Pílulas de atributos unificadas
   const pillsWrap = el('div', 'spec-pills');
   if (property.quartos != null && Number(property.quartos) > 0) {
-    pillsWrap.append(el('span', 'spec-pill pill-rooms', `${property.quartos} dorm.`));
+    pillsWrap.append(el('span', 'spec-pill', `${property.quartos} dorm.`));
   }
   if (property.suites != null && Number(property.suites) > 0) {
-    pillsWrap.append(el('span', 'spec-pill pill-suite', `${property.suites} suíte${Number(property.suites) > 1 ? 's' : ''}`));
+    pillsWrap.append(el('span', 'spec-pill', `${property.suites} suíte${Number(property.suites) > 1 ? 's' : ''}`));
   }
   if (property.vagas != null && Number(property.vagas) > 0) {
-    pillsWrap.append(el('span', 'spec-pill pill-parking', `${property.vagas} vaga${Number(property.vagas) > 1 ? 's' : ''}`));
+    pillsWrap.append(el('span', 'spec-pill', `${property.vagas} vaga${Number(property.vagas) > 1 ? 's' : ''}`));
   }
   if (property.area_privativa != null && Number(property.area_privativa) > 0) {
-    pillsWrap.append(el('span', 'spec-pill pill-area', `${property.area_privativa} m²`));
+    pillsWrap.append(el('span', 'spec-pill', `${property.area_privativa} m²`));
   }
   if (pillsWrap.children.length) content.append(pillsWrap);
 
@@ -1309,7 +1331,7 @@ function buildCard(property, photosMap) {
 
 let allRecords = [];
 const photosMap = new Map();
-let activeTab = 'todos';
+let activeTab = parameters.get('tab') === 'favoritos' ? 'favoritos' : 'todos';
 let activeQuickFilter = null;
 let sortMode = 'dinamica';
 let visibleCount = 12;
@@ -1352,9 +1374,9 @@ function syncControlsVisibility() {
     btn.hidden = count === 0;
     if (count === 0 && activeTab === tab) {
       activeTab = 'todos';
-      document.querySelectorAll('#filterTabs .tab-pill').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === 'todos'));
     }
   }
+  document.querySelectorAll('#filterTabs .tab-pill').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === activeTab));
 
   let visibleQuickCount = 0;
   document.querySelectorAll('#quickProfilesSec .profile-card').forEach(card => {
@@ -1414,7 +1436,7 @@ function renderShowcase() {
     loadWrap.hidden = true;
     const msg = activeTab === 'favoritos'
       ? 'Você ainda não salvou nenhum imóvel nos favoritos. Toque no coração no canto da foto para guardar suas opções.'
-      : 'Nenhum imóvel encontrado com essa combinação de filtros. Limpe o filtro ativo ou acione nossa curadoria.';
+      : 'Nenhum imóvel encontrado com essa combinação de filtros. Limpe o filtro ativo ou encomende o imóvel que você procura.';
     grid.append(el('div', 'empty', msg));
     return;
   }
@@ -1479,6 +1501,15 @@ function renderAutocompleteAndNeighborhoods(list) {
     }
   }
 }
+
+document.getElementById('menuFavoritos').addEventListener('click', e => {
+  e.preventDefault();
+  activeTab = 'favoritos';
+  visibleCount = 12;
+  document.querySelectorAll('#filterTabs .tab-pill').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === 'favoritos'));
+  renderShowcase();
+  document.getElementById('oportunidades').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 
 document.querySelectorAll('#quickProfilesSec .profile-card').forEach(card => {
   card.addEventListener('click', () => {
@@ -1595,6 +1626,10 @@ async function loadProperties() {
     renderAutocompleteAndNeighborhoods(allRecords);
     renderShowcase();
     renderRecentlyViewed();
+
+    if (activeTab === 'favoritos') {
+      document.getElementById('oportunidades').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   } catch (error) {
     console.error('Portal Bauru Imóveis:', error);
     const grid = document.getElementById('propertiesGrid');
