@@ -86,8 +86,8 @@ button{cursor:pointer}
 .panel-sub{margin:0 0 20px;font-size:14.5px;color:var(--cinza);line-height:1.5}
 
 .field{margin-bottom:18px}
-.field-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:7px}
-.field-head label{font-size:14.5px;font-weight:800;color:var(--azul)}
+.field-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.field-head label{font-size:14.5px;font-weight:800;color:var(--azul);display:inline-flex;align-items:center;gap:6px}
 .field-badge{font-size:12px;font-weight:800;color:var(--verde);background:#ECFDF5;padding:4px 9px;border-radius:6px}
 .money-input-wrap{position:relative;display:flex;align-items:center}
 .money-prefix{position:absolute;left:14px;font-weight:800;color:#556476;font-size:15.5px;pointer-events:none}
@@ -98,6 +98,35 @@ button{cursor:pointer}
 .money-input:focus{outline:none;border-color:var(--laranja);background:#FFF;box-shadow:0 0 0 3px rgba(248,95,8,.14)}
 .range-slider{width:100%;margin-top:9px;accent-color:var(--laranja);cursor:pointer}
 .field-hint{font-size:13px;color:#556476;margin-top:5px;line-height:1.45}
+
+/* Ícone delicado de ajuda (?) */
+.tip-wrap{position:relative;display:inline-flex;align-items:center}
+.tip-btn{
+  width:20px;height:20px;border-radius:50%;border:1.5px solid #94A3B8;
+  background:#F8FAFC;color:#475569;font-size:12px;font-weight:850;
+  display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1;
+  transition:all .15s;
+}
+.tip-btn:hover,.tip-btn:focus-visible,.tip-wrap.open .tip-btn{
+  border-color:var(--laranja);color:var(--laranja);background:#FFF7F2;outline:none;
+}
+.tip-pop{
+  position:absolute;right:0;bottom:calc(100% + 10px);z-index:60;
+  width:min(310px,calc(100vw - 48px));
+  background:var(--escuro);color:#F1F5F9;border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;padding:13px 14px;font-size:12.5px;font-weight:500;line-height:1.5;
+  box-shadow:0 14px 32px rgba(7,19,34,.32);
+  opacity:0;visibility:hidden;transform:translateY(4px);
+  transition:opacity .16s ease,transform .16s ease,visibility .16s;
+  pointer-events:none;text-align:left;
+}
+.tip-pop strong{color:var(--laranja-claro);font-weight:800}
+.tip-pop p{margin:0 0 8px}
+.tip-pop p:last-child{margin-bottom:0}
+.tip-wrap.open .tip-pop,
+.tip-wrap:hover .tip-pop{
+  opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;
+}
 
 /* Botões de escolha rápida (Dependentes e 1º Imóvel) */
 .choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -196,46 +225,6 @@ button{cursor:pointer}
   font-size:12.5px;color:#CBD6E2;line-height:1.55;
 }
 
-/* Modal de Cadastro Completo para Simulação */
-.modal-overlay{
-  position:fixed;inset:0;z-index:9000;background:rgba(11,27,48,.72);
-  display:grid;place-items:center;padding:16px;overflow:auto;
-}
-.modal-overlay[hidden]{display:none!important}
-.modal-card{
-  background:#FFF;color:var(--azul);border-radius:18px;padding:24px;
-  width:min(100%,540px);max-height:calc(100dvh - 32px);overflow-y:auto;
-  position:relative;box-shadow:0 24px 64px rgba(7,19,34,.45);
-}
-.modal-close{
-  position:absolute;right:14px;top:14px;width:38px;height:38px;border:0;
-  border-radius:50%;background:#EEF1F5;color:var(--azul);font-size:20px;font-weight:700;
-}
-.modal-card h2{margin:0 36px 6px 0;font-size:21px}
-.modal-sub{margin:0 0 16px;font-size:14px;color:var(--cinza);line-height:1.5}
-.summary-box{
-  background:var(--areia);border:1px solid #DDD3C5;border-radius:12px;
-  padding:12px 14px;margin-bottom:16px;font-size:13.5px;line-height:1.55;color:var(--azul);
-}
-.m-field{margin-bottom:13px}
-.m-field label{display:block;font-size:13.5px;font-weight:750;margin-bottom:5px}
-.m-field input,.m-field select,.m-field textarea{
-  width:100%;padding:11px 12px;border:1.5px solid #CBD3DC;border-radius:10px;
-  font-size:14.5px;color:var(--azul);background:#FAFBFD;
-}
-.m-field textarea{min-height:74px;resize:vertical}
-.m-check{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#475668;line-height:1.45;margin:12px 0 16px}
-.m-check input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--laranja)}
-.m-submit{
-  width:100%;min-height:48px;border:0;border-radius:11px;
-  background:var(--laranja);color:#FFF;font-size:15px;font-weight:850;
-}
-.m-submit:hover{background:var(--laranja-hover)}
-.m-feedback{min-height:20px;margin-top:10px;font-size:13.5px;line-height:1.45;color:#A12820}
-.m-done{background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;padding:16px;border-radius:12px;margin-top:12px}
-.m-done strong{display:block;font-size:16px;margin-bottom:6px}
-.m-done a{display:inline-flex;margin-top:10px;background:var(--verde);color:#FFF;padding:11px 16px;border-radius:9px;font-weight:800;font-size:13.5px}
-
 /* Rodapé */
 footer{padding:26px 0;background:#071322;color:#FFF;border-top:1px solid rgba(255,255,255,.08)}
 .footer-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
@@ -250,9 +239,10 @@ footer{padding:26px 0;background:#071322;color:#FFF;border-top:1px solid rgba(25
 }
 @media(max-width:560px){
   .wrap{width:calc(100% - 24px)}
-  .panel,.result-card,.modal-card{padding:18px}
+  .panel,.result-card{padding:18px}
   .choice-grid,.row-2,.breakdown-grid,.action-split{grid-template-columns:1fr}
   .metric-box strong{font-size:20px}
+  .tip-pop{left:0;right:auto}
   .footer-inner{flex-direction:column;gap:14px}
 }
 </style>
@@ -380,9 +370,16 @@ footer{padding:26px 0;background:#071322;color:#FFF;border-top:1px solid rgba(25
       <div class="field" style="margin-bottom:0">
         <div class="field-head">
           <label for="sistemaSelect">Tabela de parcelas</label>
+          <span class="tip-wrap" id="tipTabelaWrap">
+            <button type="button" class="tip-btn" id="tipTabelaBtn" aria-label="Entenda a diferença entre Tabela PRICE e SAC" aria-expanded="false">?</button>
+            <div class="tip-pop" role="tooltip">
+              <p><strong>Tabela PRICE (parcelas lineares):</strong> A parcela começa mais baixa e tende a seguir praticamente na mesma faixa do início ao fim do contrato (com pequenas variações pela correção do saldo, como a TR). Recomendada para quem busca previsibilidade, melhor encaixe na renda ou quer liberar um valor maior de financiamento.</p>
+              <p><strong>Tabela SAC (parcelas decrescentes):</strong> A parcela começa mais alta e vai diminuindo ao longo do contrato, gerando menos juros no total. Indicada para quem tem maior folga no orçamento (rendas mais altas), onde o valor inicial maior não pesa no mês.</p>
+            </div>
+          </span>
         </div>
         <select id="sistemaSelect" class="select-box">
-          <option value="price" selected>Price (parcelas fixas · maior crédito)</option>
+          <option value="price" selected>Price (parcelas lineares · maior crédito)</option>
           <option value="sac">SAC (parcelas decrescentes)</option>
         </select>
       </div>
@@ -391,7 +388,7 @@ footer{padding:26px 0;background:#071322;color:#FFF;border-top:1px solid rgba(25
 
   <!-- PAINEL DE RESULTADO EM DESTAQUE -->
   <aside class="result-card" aria-live="polite">
-    <div class="result-eyebrow">Após a simulação Caixa · Imóvel pronto</div>
+    <div class="result-eyebrow">Estimativa rápida Caixa · Imóvel pronto</div>
     <div class="result-hero-value" id="resTotalImovel">~R$ 152.840</div>
     <p class="result-hero-sub" id="resResumoLinha">Possível valor de compra para renda de R$ 2.550,00 com dependente, sem entrada inicial.</p>
 
@@ -439,72 +436,16 @@ footer{padding:26px 0;background:#071322;color:#FFF;border-top:1px solid rgba(25
     <div class="result-actions">
       <a href="/imoveis" class="btn-see-homes" id="verImoveisFaixaBtn">Ver imóveis prontos até R$ 200.000 em Bauru</a>
       <div class="action-split">
-        <button type="button" class="btn-cad-sim" id="abrirCadastroSimBtn">Cadastro para simulação</button>
+        <a href="/simulacao-completa" class="btn-cad-sim" id="simPersonalizadaBtn">Fazer Simulação Personalizada</a>
         <a href="#contato" class="btn-wa-sim" id="enviarWaBtn">Chamar no WhatsApp</a>
       </div>
     </div>
 
     <p class="disclaimer">
-      *Estimativa inicial baseada na lógica Caixa para imóveis prontos em Bauru/SP. O valor exato de crédito, subsídio e entrada depende da avaliação do imóvel, idade do comprador e análise oficial pelo CPF. Se quiser simulação em banco privado, chame no WhatsApp.
+      *Estimativa inicial baseada na lógica Caixa para imóveis prontos em Bauru/SP. Quer calcular com seu FGTS, idade e perfil real? Clique em <strong>Fazer Simulação Personalizada</strong> acima.
     </p>
   </aside>
 </main>
-
-<!-- MODAL DE CADASTRO COMPLETO PARA SIMULAÇÃO -->
-<div class="modal-overlay" hidden id="cadSimOverlay">
-  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cadSimTitle">
-    <button type="button" class="modal-close" id="cadSimClose" aria-label="Fechar">×</button>
-    <h2 id="cadSimTitle">Cadastro para simulação completa</h2>
-    <p class="modal-sub">Envie seus dados e o resumo da sua simulação Caixa para receber uma análise personalizada em Bauru (ou informe se deseja banco privado).</p>
-
-    <div class="summary-box" id="cadSimSummary"></div>
-
-    <form id="cadSimForm">
-      <div class="m-field">
-        <label for="cadNome">Seu nome completo *</label>
-        <input id="cadNome" type="text" required maxlength="160" placeholder="Como podemos chamar você?">
-      </div>
-      <div class="m-field">
-        <label for="cadTelefone">WhatsApp com DDD *</label>
-        <input id="cadTelefone" type="tel" required maxlength="22" placeholder="(14) 99999-9999">
-      </div>
-      <div class="row-2">
-        <div class="m-field">
-          <label for="cadBancoPref">Modalidade / Banco</label>
-          <select id="cadBancoPref">
-            <option value="Caixa" selected>Caixa Econômica Federal</option>
-            <option value="Banco privado">Banco privado (chamar no WhatsApp)</option>
-          </select>
-        </div>
-        <div class="m-field">
-          <label for="cadTipoImovel">Tipo de imóvel pronto de interesse</label>
-          <select id="cadTipoImovel">
-            <option value="Indiferente">Casa ou Apartamento</option>
-            <option value="Apartamento">Apartamento</option>
-            <option value="Casa">Casa</option>
-            <option value="Sobrado">Sobrado</option>
-          </select>
-        </div>
-      </div>
-      <div class="m-field">
-        <label for="cadBairro">Bairro ou região em Bauru</label>
-        <input id="cadBairro" type="text" maxlength="80" placeholder="Ex.: Geisel, Mary Dota, Centro...">
-      </div>
-      <div class="m-field">
-        <label for="cadObs">Observações (composição de renda, parcelas pretendidas, etc.)</label>
-        <textarea id="cadObs" maxlength="220" placeholder="Ex.: compro junto com meu cônjuge, tenho 1 filho, prefiro térreo..."></textarea>
-      </div>
-      <label class="m-check">
-        <input id="cadConsent" type="checkbox" required>
-        <span>Autorizo o contato pelo WhatsApp para receber minha simulação personalizada.</span>
-      </label>
-      <button type="submit" class="m-submit" id="cadSimSubmit">Enviar informações para simulação</button>
-      <div class="m-feedback" id="cadSimFeedback" role="status"></div>
-    </form>
-
-    <div class="m-done" hidden id="cadSimDone"></div>
-  </section>
-</div>
 
 <footer>
   <div class="wrap footer-inner">
@@ -547,6 +488,22 @@ function createLink(page, filters = {}) {
 $('homeLink').href = createLink('/');
 $('inicioBtn').href = createLink('/');
 $('imoveisLink').href = createLink('/imoveis', { finalidade: 'venda' });
+$('simPersonalizadaBtn').href = createLink('/simulacao-completa');
+
+/* Tooltip delicado de SAC / PRICE (toque no celular + clique/hover no PC) */
+const tipWrap = $('tipTabelaWrap');
+const tipBtn = $('tipTabelaBtn');
+tipBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  const isOpen = tipWrap.classList.toggle('open');
+  tipBtn.setAttribute('aria-expanded', String(isOpen));
+});
+document.addEventListener('click', e => {
+  if (tipWrap.classList.contains('open') && !tipWrap.contains(e.target)) {
+    tipWrap.classList.remove('open');
+    tipBtn.setAttribute('aria-expanded', 'false');
+  }
+});
 
 let temDependente = true;
 let primeiroImovel = true;
@@ -749,77 +706,6 @@ $('consultPrivateBankBtn').addEventListener('click', async e => {
     ? `Olá ${dest.nome}! Vim pelo simulador do Portal Bauru Imóveis e gostaria de fazer uma simulação em banco privado (renda informada: ${formatBRL(r.renda)}, entrada+FGTS: ${formatBRL(r.entrada + r.fgts)}).`
     : `Olá ${dest.nome}! Vim pelo simulador do Portal Bauru Imóveis e gostaria de fazer uma simulação em banco privado.`;
   window.open(`https://wa.me/${dest.whatsapp}?text=${encodeURIComponent(baseTxt)}`, '_blank', 'noopener,noreferrer');
-});
-
-/* Cadastro completo para simulação */
-$('abrirCadastroSimBtn').addEventListener('click', () => {
-  const r = lastResult;
-  $('cadSimSummary').innerHTML = r
-    ? `<strong>Resumo da simulação Caixa (imóvel pronto):</strong><br>Renda: <strong>${formatBRL(r.renda)}</strong> · Dependente: <strong>${r.temDependente ? 'Sim' : 'Não'}</strong> · 1º imóvel: <strong>${r.primeiroImovel ? 'Sim' : 'Não'}</strong> · Entrada+FGTS: <strong>${formatBRL(r.entrada + r.fgts)}</strong><br>Possível crédito: <strong>~${formatBRL(r.creditoLiberado)}</strong> · Possível parcela: <strong>até ${formatBRL(r.parcelaMax)}/mês</strong> · Prazo: <strong>até ${r.meses}m</strong> · Possível subsídio: <strong>~${formatBRL(r.subsidio)}</strong>`
-    : '';
-  $('cadSimForm').reset();
-  $('cadSimForm').hidden = false;
-  $('cadSimDone').hidden = true;
-  $('cadSimFeedback').textContent = '';
-  $('cadSimOverlay').hidden = false;
-  document.body.style.overflow = 'hidden';
-  $('cadNome').focus();
-});
-
-function fecharCadastroSim() {
-  $('cadSimOverlay').hidden = true;
-  document.body.style.overflow = '';
-}
-$('cadSimClose').addEventListener('click', fecharCadastroSim);
-$('cadSimOverlay').addEventListener('click', e => { if (e.target === $('cadSimOverlay')) fecharCadastroSim(); });
-
-$('cadSimForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const nome = $('cadNome').value.trim().replace(/\s+/g, ' ');
-  const tel = $('cadTelefone').value.replace(/\D/g, '');
-  if (nome.length < 2 || tel.length < 10) {
-    $('cadSimFeedback').textContent = 'Confira seu nome e WhatsApp com DDD.';
-    return;
-  }
-  const r = lastResult;
-  const bancoPref = $('cadBancoPref').value;
-  const tipoPref = $('cadTipoImovel').value;
-  const bairroPref = $('cadBairro').value.trim();
-  const obsPref = $('cadObs').value.trim();
-
-  const interesseResumo = r
-    ? `Simulação (${bancoPref}) | Renda: ${formatBRL(r.renda)} | Dep: ${r.temDependente ? 'Sim' : 'Não'} | 1º imov: ${r.primeiroImovel ? 'Sim' : 'Não'} | Ent+FGTS: ${formatBRL(r.entrada + r.fgts)} | Prazo: ${r.meses}m | Cred: ~${formatBRL(r.creditoLiberado)} | Parc: ${formatBRL(r.parcelaMax)} | Sub: ~${formatBRL(r.subsidio)} | Tipo: ${tipoPref}${bairroPref ? ' | Bairro: ' + bairroPref : ''}${obsPref ? ' | Obs: ' + obsPref : ''}`.slice(0, 500)
-    : `Simulação (${bancoPref}) | Tipo: ${tipoPref}`;
-
-  const btn = $('cadSimSubmit');
-  btn.disabled = true;
-  btn.textContent = 'Enviando cadastro...';
-  $('cadSimFeedback').textContent = '';
-
-  const dest = await resolveBroker();
-  const extraTxt = `• Cliente: ${nome} (${$('cadTelefone').value.trim()})\n• Modalidade: ${bancoPref} · Tipo: ${tipoPref}${bairroPref ? ' em ' + bairroPref : ''}${obsPref ? '\n• Obs: ' + obsPref : ''}`;
-  const waUrl = `https://wa.me/${dest.whatsapp}?text=${encodeURIComponent(montarMensagemResumo(r, dest.nome, extraTxt))}`;
-
-  try {
-    await supabase.rpc('portal_receber_interessado', {
-      p_nome: nome,
-      p_telefone: tel,
-      p_interesse: interesseResumo,
-      p_referencia: ref || (dest.nome === 'Débora' ? 'debora' : 'rafael'),
-      p_consentiu: $('cadConsent').checked,
-      p_site: ''
-    });
-  } catch (_) {}
-
-  btn.disabled = false;
-  btn.textContent = 'Enviar informações para simulação';
-  $('cadSimForm').hidden = true;
-  $('cadSimDone').hidden = false;
-  $('cadSimDone').innerHTML = `
-    <strong>Cadastro registrado!</strong>
-    <div>Recebemos suas informações (${bancoPref}). Se preferir falar agora com ${dest.nome}, toque abaixo:</div>
-    <a href="${waUrl}" target="_blank" rel="noopener noreferrer">Abrir conversa com ${dest.nome} no WhatsApp</a>
-  `;
 });
 
 recalcular();
