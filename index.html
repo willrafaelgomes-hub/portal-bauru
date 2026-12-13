@@ -178,6 +178,7 @@ h2{margin:0;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.5px;color:var(--az
 .badge-novidade{background:var(--laranja);color:#FFFFFF}
 .badge-atualizado{background:var(--azul);color:#FFFFFF}
 .badge-reduzido{background:var(--laranja-hover);color:#FFFFFF}
+.badge-popular{background:var(--azul);color:#FFFFFF}
 
 .fav-btn{
   position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;
@@ -809,6 +810,7 @@ function recordViewed(id) {
    VITRINE INTELIGENTE (AUTOMÁTICA NOS BASTIDORES)
    ============================================================================ */
 const DAY_MS = 24 * 60 * 60 * 1000;
+let popularIds = new Set();
 
 function getDaysSince(dateStr) {
   if (!dateStr) return Infinity;
@@ -820,38 +822,22 @@ function getDaysSince(dateStr) {
 function getPropertyStatus(p) {
   const selo = String(p.selo || '').toLowerCase().trim();
   const daysCreated = getDaysSince(p.criado_em);
-  const daysPriceReduced = getDaysSince(p.preco_reduzido_em);
-  const daysRelevantUpdate = getDaysSince(p.atualizado_relevante_em);
-  const daysManualSelo = getDaysSince(p.selo_definido_em);
+  const daysRef = getDaysSince(p.atualizado_em || p.criado_em);
 
   if (daysCreated <= 7) {
     return { type: 'novidade', label: 'Novidade', cls: 'badge-novidade' };
   }
-  if (selo === 'novidade') {
-    const refDays = p.selo_definido_em ? daysManualSelo : daysCreated;
-    if (refDays <= 7) return { type: 'novidade', label: 'Novidade', cls: 'badge-novidade' };
-  }
-
-  if (daysPriceReduced <= 5) {
+  if (selo === 'preco_reduzido' && daysRef <= 7) {
     return { type: 'reduzido', label: 'Preço reduzido', cls: 'badge-reduzido' };
   }
-  if (selo === 'preco_reduzido') {
-    const refDays = p.preco_reduzido_em ? daysPriceReduced : (p.selo_definido_em ? daysManualSelo : getDaysSince(p.atualizado_em));
-    if (refDays <= 5) return { type: 'reduzido', label: 'Preço reduzido', cls: 'badge-reduzido' };
+  if (popularIds.has(String(p.id))) {
+    return { type: 'popular', label: 'Mais procurado', cls: 'badge-popular' };
   }
-
-  if (daysRelevantUpdate <= 3) {
-    return { type: 'atualizado', label: 'Atualizado', cls: 'badge-atualizado' };
-  }
-  const hasDistinctGenericUpdate = !p.atualizado_relevante_em && p.atualizado_em && p.criado_em &&
-    Math.abs(Date.parse(p.atualizado_em) - Date.parse(p.criado_em)) > 3600000 &&
-    selo !== 'preco_reduzido' && selo !== 'destaque';
-  if (hasDistinctGenericUpdate && getDaysSince(p.atualizado_em) <= 3) {
-    return { type: 'atualizado', label: 'Atualizado', cls: 'badge-atualizado' };
-  }
-  if (selo === 'atualizado') {
-    const refDays = p.atualizado_relevante_em ? daysRelevantUpdate : (p.selo_definido_em ? daysManualSelo : getDaysSince(p.atualizado_em));
-    if (refDays <= 3) return { type: 'atualizado', label: 'Atualizado', cls: 'badge-atualizado' };
+  if (selo && selo !== 'nenhum' && daysRef <= 7) {
+    const map = { novidade: 'Novidade', oportunidade: 'Oportunidade', destaque: 'Destaque', exclusivo: 'Exclusivo', atualizado: 'Atualizado' };
+    if (map[selo]) {
+      return { type: selo === 'novidade' ? 'novidade' : 'atualizado', label: map[selo], cls: selo === 'novidade' ? 'badge-novidade' : 'badge-atualizado' };
+    }
   }
 
   return { type: 'normal', label: '', cls: '' };
@@ -965,8 +951,8 @@ function pickDiverseCandidate(pool, selectedSoFar, recentTopSet, isOpeningSlot =
 
 const INITIAL_SLOT_TEMPLATE = [
   'normal', 'novidade', 'normal', 'reduzido',
-  'normal', 'novidade', 'normal', 'atualizado',
-  'normal', 'novidade', 'normal', 'normal'
+  'normal', 'popular', 'normal', 'novidade',
+  'normal', 'popular', 'normal', 'normal'
 ];
 
 function generateSmartSequence(records) {
@@ -979,6 +965,7 @@ function generateSmartSequence(records) {
   const buckets = {
     novidade: [],
     reduzido: [],
+    popular: [],
     atualizado: [],
     normal: []
   };
@@ -1005,7 +992,7 @@ function generateSmartSequence(records) {
       chosen = pickDiverseCandidate(buckets.normal, ordered, recentTopSet, isOpeningSlot);
     }
     if (!chosen) {
-      for (const fallbackType of ['novidade', 'reduzido', 'atualizado']) {
+      for (const fallbackType of ['popular', 'novidade', 'reduzido', 'atualizado']) {
         if (buckets[fallbackType].length) {
           chosen = pickDiverseCandidate(buckets[fallbackType], ordered, recentTopSet, isOpeningSlot);
           if (chosen) break;
@@ -1021,6 +1008,7 @@ function generateSmartSequence(records) {
 
   const remainingWithPhotos = [
     ...buckets.normal,
+    ...buckets.popular,
     ...buckets.novidade,
     ...buckets.reduzido,
     ...buckets.atualizado
@@ -1316,7 +1304,6 @@ window.addEventListener('pageshow', event => {
 
 async function fetchMetadataGracefully() {
   const columnSets = [
-    'id,destaque,criado_em,atualizado_em,atualizado_relevante_em,preco_reduzido_em,selo_definido_em,mostrar_empreendimento',
     'id,destaque,criado_em,atualizado_em,mostrar_empreendimento',
     'id,destaque,criado_em,atualizado_em',
     'id,destaque,criado_em'
@@ -1326,6 +1313,15 @@ async function fetchMetadataGracefully() {
     if (!res.error && res.data) return res.data;
   }
   return [];
+}
+
+async function fetchPopularIds() {
+  try {
+    const { data, error } = await supabase.rpc('portal_mais_procurados', { p_limite: 3, p_min_cliques: 10 });
+    if (!error && Array.isArray(data)) {
+      popularIds = new Set(data.map(row => String(row.imovel_id)));
+    }
+  } catch (_) {}
 }
 
 async function fetchAllPhotos(ids) {
@@ -1362,6 +1358,7 @@ async function loadProperties() {
       const ids = activeRecords.map(p => p.id);
       const [metaRows] = await Promise.all([
         fetchMetadataGracefully(),
+        fetchPopularIds(),
         fetchAllPhotos(ids)
       ]);
       const byId = new Map((metaRows || []).map(m => [m.id, m]));
