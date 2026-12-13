@@ -86,7 +86,7 @@ button{cursor:pointer}
 .panel-sub{margin:0 0 20px;font-size:14.5px;color:var(--cinza);line-height:1.5}
 
 .field{margin-bottom:18px}
-.field-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.field-head{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
 .field-head label{font-size:14.5px;font-weight:800;color:var(--azul);display:inline-flex;align-items:center;gap:6px}
 .field-badge{font-size:12px;font-weight:800;color:var(--verde);background:#ECFDF5;padding:4px 9px;border-radius:6px}
 .money-input-wrap{position:relative;display:flex;align-items:center}
@@ -242,7 +242,8 @@ footer{padding:26px 0;background:#071322;color:#FFF;border-top:1px solid rgba(25
   .panel,.result-card{padding:18px}
   .choice-grid,.row-2,.breakdown-grid,.action-split{grid-template-columns:1fr}
   .metric-box strong{font-size:20px}
-  .tip-pop{left:0;right:auto}
+  .tip-wrap{position:static}
+  .tip-pop{left:0;right:0;width:auto;bottom:calc(100% + 8px)}
   .footer-inner{flex-direction:column;gap:14px}
 }
 </style>
