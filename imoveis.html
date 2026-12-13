@@ -173,6 +173,7 @@ button{cursor:pointer}
 .tags{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:2;pointer-events:none}
 .tag{background:var(--azul);color:#fff;border-radius:6px;padding:5px 9px;font-size:.72rem;font-weight:800}
 .tag.hot{background:var(--laranja);color:#fff}
+.tag.popular{background:#0B1B30;color:#fff;border:1px solid rgba(255,255,255,.3)}
 
 .slide-arrow{
   position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;
@@ -666,13 +667,20 @@ for(const id of filtros){
 }
 
 const labels={apartamento:'Apartamento',casa:'Casa',sobrado:'Sobrado',terreno:'Terreno',chacara:'Chácara',comercial:'Comercial',outro:'Imóvel'};
-const seals={novidade:'Novidade',oportunidade:'Oportunidade',preco_reduzido:'Preço reduzido',destaque:'Destaque',exclusivo:'Exclusivo'};
+const seals={novidade:'Novidade',oportunidade:'Oportunidade',preco_reduzido:'Preço reduzido',destaque:'Destaque',exclusivo:'Exclusivo',atualizado:'Atualizado'};
 const money=v=>v===null||v===undefined||v===''?'Consulte o valor':new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(Number(v)).replace(/[\u00a0\u202f]/g,' ');
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
 const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/\s+/g,' ').trim();
 const slugify=v=>norm(v).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 
-let properties=[],photoMap=new Map(),loaded=false,loadingFailed=false,preparingContact=false;
+const DAY_MS=24*60*60*1000;
+function daysSince(dateStr){
+  if(!dateStr)return Infinity;
+  const ts=Date.parse(dateStr);
+  return Number.isNaN(ts)?Infinity:Math.max(0,(Date.now()-ts)/DAY_MS);
+}
+
+let properties=[],photoMap=new Map(),popularIds=new Set(),loaded=false,loadingFailed=false,preparingContact=false;
 
 function detalhes(p){return p.detalhes&&typeof p.detalhes==='object'&&!Array.isArray(p.detalhes)?p.detalhes:{}}
 function itensDaCaracteristica(p,campo){
@@ -823,7 +831,18 @@ function card(p){
 
   const tags=el('div','tags');
   if(p.finalidade)tags.append(el('span','tag','À venda'));
-  if(seals[p.selo])tags.append(el('span','tag hot',seals[p.selo]));
+  const seloKey=String(p.selo||'').toLowerCase().trim();
+  const daysCreated=daysSince(p.criado_em);
+  const daysRef=daysSince(p.atualizado_em||p.criado_em);
+  if(daysCreated<=7){
+    tags.append(el('span','tag hot','Novidade'));
+  }else if(seloKey==='preco_reduzido'&&daysRef<=7){
+    tags.append(el('span','tag hot','Preço reduzido'));
+  }else if(popularIds.has(String(p.id))){
+    tags.append(el('span','tag popular','Mais procurado'));
+  }else if(seals[seloKey]&&daysRef<=7){
+    tags.append(el('span','tag hot',seals[seloKey]));
+  }
   wrap.append(link,tags);
 
   if(photos.length>1&&img){
@@ -1222,12 +1241,21 @@ async function buscarImoveis(){
   throw ultimoErro||new Error('Consulta indisponível');
 }
 
+async function fetchPopularIds(){
+  try{
+    const {data,error}=await supabase.rpc('portal_mais_procurados',{p_limite:3,p_min_cliques:10});
+    if(!error&&Array.isArray(data)){
+      popularIds=new Set(data.map(row=>String(row.imovel_id)));
+    }
+  }catch(_){}
+}
+
 async function load(){
   syncRobotsMeta();
   syncQuickChips();
   syncCuratedUI([]);
   try{
-    const data=await buscarImoveis();
+    const [data]=await Promise.all([buscarImoveis(),fetchPopularIds()]);
     properties=data.filter(p=>
       norm(p.finalidade)==='venda'&&
       !['vendido','alugado'].includes(norm(p.situacao))
@@ -1237,7 +1265,7 @@ async function load(){
     loaded=true;
     render();
     function sugestoes(){const d=$('sugestoesBusca');d.replaceChildren();const seen=new Set();for(const p of properties)for(const v of [p.bairro,p.mostrar_empreendimento!==false?p.empreendimento:null]){if(v&&!seen.has(norm(v))){seen.add(norm(v));const o=document.createElement('option');o.value=v;d.append(o)}}}
-    (async()=>{try{const {data,error}=await supabase.from('imoveis').select('id,criado_em,mostrar_empreendimento').eq('publicado',true);if(error)throw error;const map=new Map((data||[]).map(p=>[p.id,p]));properties=properties.map(p=>({...p,...(map.get(p.id)||{mostrar_empreendimento:false})}));sugestoes();render();}catch(e){console.warn('Metadados opcionais:',e);$('ordenar').querySelector('[value="recentes"]').disabled=true;properties=properties.map(p=>({...p,mostrar_empreendimento:false}));sugestoes();render();}})();
+    (async()=>{try{const {data,error}=await supabase.from('imoveis').select('id,criado_em,atualizado_em,mostrar_empreendimento').eq('publicado',true);if(error)throw error;const map=new Map((data||[]).map(p=>[p.id,p]));properties=properties.map(p=>({...p,...(map.get(p.id)||{mostrar_empreendimento:false})}));sugestoes();render();}catch(e){console.warn('Metadados opcionais:',e);$('ordenar').querySelector('[value="recentes"]').disabled=true;properties=properties.map(p=>({...p,mostrar_empreendimento:false}));sugestoes();render();}})();
     const ids=properties.map(p=>p.id);
     for(let i=0;i<ids.length;i+=75){
       const lote=ids.slice(i,i+75);
