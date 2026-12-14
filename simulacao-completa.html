@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14253D">
+<title>Simulação Personalizada de Financiamento | Portal Bauru Imóveis</title>
+<meta name="description" content="Preencha os dados do seu perfil para receber uma simulação personalizada de financiamento imobiliário em Bauru/SP.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://portalbauruimoveis.com.br/simulacao-completa">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/logo.svg">
+<style>
+:root{
+  --azul:#14253D;
+  --escuro:#0B1B30;
+  --laranja:#F85F08;
+  --laranja-claro:#FF812B;
+  --laranja-hover:#DB5106;
+  --laranja-texto:#BC4B0B;
+  --areia:#F6F1EA;
+  --fundo:#F8F7F4;
+  --cinza:#4F5D6B;
+  --verde:#168A4D;
+  --verde-hover:#11713E;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color:var(--azul);
+  background:var(--fundo);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--azul)}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1080px,calc(100% - 32px));margin:0 auto}
+
+/* Cabeçalho */
+.topbar{background:var(--azul);color:#FFF;border-bottom:1px solid rgba(255,255,255,.1)}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;color:#FFF}
+.brand-symbol{width:38px;height:38px;flex:none}
+.brand-copy{display:flex;flex-direction:column;padding-left:11px;border-left:1px solid rgba(255,255,255,.65);line-height:1.1}
+.brand-name{font-size:17px;font-weight:850;letter-spacing:.3px}
+.brand-second{color:var(--laranja-claro);font-weight:800;letter-spacing:3.5px;font-size:10.5px;margin-top:3px}
+.nav-links{display:flex;align-items:center;gap:8px}
+.nav-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.35);color:#FFF;font-size:13.5px;font-weight:750}
+.nav-btn:hover{background:rgba(255,255,255,.1)}
+.nav-btn.primary{background:var(--laranja);border-color:var(--laranja)}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--escuro) 0%,var(--azul) 100%);color:#FFF;padding:30px 0 36px}
+.hero-kicker{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(248,95,8,.16);border:1px solid rgba(255,129,43,.45);color:var(--laranja-claro);font-size:12.5px;font-weight:800;margin-bottom:10px}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,3.8vw,38px);font-weight:850;letter-spacing:-.8px;line-height:1.12}
+.hero h1 span{color:var(--laranja-claro)}
+.hero p{margin:0;color:#DCE5EE;font-size:15.5px;line-height:1.58;max-width:740px}
+
+/* Layout */
+.main-grid{padding:26px 0 46px;display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:start}
+
+/* Cartões do Formulário */
+.card{background:#FFF;border:1px solid #E2E5E9;border-radius:18px;padding:24px;box-shadow:0 8px 26px rgba(20,37,61,.06);margin-bottom:18px}
+.section-badge{display:inline-block;font-size:11.5px;font-weight:850;text-transform:uppercase;letter-spacing:.06em;color:var(--laranja-texto);background:#FFF4EC;border:1px solid #FAD6C0;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.card h2{margin:0 0 6px;font-size:20px;color:var(--azul)}
+.card-sub{margin:0 0 18px;font-size:14px;color:var(--cinza);line-height:1.5}
+
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.field-head{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.field label.lbl{display:block;font-size:14px;font-weight:800;color:var(--azul);margin-bottom:7px;line-height:1.4}
+.field-head label.lbl{margin-bottom:0}
+.field-hint{font-size:12.5px;color:#556476;margin-top:5px;line-height:1.45}
+.field input[type="text"],
+.field input[type="tel"],
+.field input[type="date"],
+.field input[type="number"],
+.field select,
+.field textarea{
+  width:100%;min-height:48px;padding:10px 13px;border:1.5px solid #CBD3DC;border-radius:11px;
+  font-size:15px;color:var(--azul);background:#FAFBFD;
+}
+.field textarea{min-height:80px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--laranja);background:#FFF;box-shadow:0 0 0 3px rgba(248,95,8,.14)}
+
+.money-wrap{position:relative;display:flex;align-items:center}
+.money-prefix{position:absolute;left:13px;font-weight:800;color:#556476;font-size:15px;pointer-events:none}
+.money-wrap input{padding-left:40px!important;font-weight:750}
+
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* Ícone delicado de ajuda (?) */
+.tip-wrap{position:relative;display:inline-flex;align-items:center;flex:none}
+.tip-btn{
+  width:20px;height:20px;border-radius:50%;border:1.5px solid #94A3B8;
+  background:#F8FAFC;color:#475569;font-size:12px;font-weight:850;
+  display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1;
+  transition:all .15s;
+}
+.tip-btn:hover,.tip-btn:focus-visible,.tip-wrap.open .tip-btn{
+  border-color:var(--laranja);color:var(--laranja);background:#FFF7F2;outline:none;
+}
+.tip-pop{
+  position:absolute;right:0;bottom:calc(100% + 10px);z-index:60;
+  width:min(310px,calc(100vw - 48px));
+  background:var(--escuro);color:#F1F5F9;border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;padding:13px 14px;font-size:12.5px;font-weight:500;line-height:1.5;
+  box-shadow:0 14px 32px rgba(7,19,34,.32);
+  opacity:0;visibility:hidden;transform:translateY(4px);
+  transition:opacity .16s ease,transform .16s ease,visibility .16s;
+  pointer-events:none;text-align:left;
+}
+.tip-pop strong{color:var(--laranja-claro);font-weight:800}
+.tip-wrap.open .tip-pop,
+.tip-wrap:hover .tip-pop{
+  opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;
+}
+
+/* Opções em botões (radio cards) */
+.radio-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.radio-grid.cols-3{grid-template-columns:repeat(3,1fr)}
+.radio-opt{
+  position:relative;display:flex;align-items:center;gap:9px;
+  border:1.5px solid #D4DCE4;background:#FAFBFD;border-radius:11px;padding:12px 13px;
+  font-size:14px;font-weight:750;color:var(--azul);cursor:pointer;transition:all .15s;min-height:48px;
+}
+.radio-opt input{width:18px;height:18px;margin:0;accent-color:var(--laranja);flex:none}
+.radio-opt:has(input:checked){border-color:var(--laranja);background:#FFF6F0;color:var(--laranja-texto);box-shadow:0 0 0 2px rgba(248,95,8,.14)}
+
+/* Blocos condicionais */
+.cond-box{
+  margin-top:14px;padding:16px;border-radius:13px;
+  background:#F6F1EA;border:1px solid #E2D9CC;border-left:4px solid var(--laranja);
+}
+.cond-box h3{margin:0 0 12px;font-size:15.5px;color:var(--azul)}
+[hidden]{display:none!important}
+
+/* Consentimento e envio */
+.consent-box{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:#475668;line-height:1.5;margin:16px 0 18px}
+.consent-box input{width:19px;height:19px;margin-top:2px;flex:none;accent-color:var(--laranja)}
+.btn-submit{
+  width:100%;min-height:54px;border:0;border-radius:12px;
+  background:var(--laranja);color:#FFF;font-size:16px;font-weight:850;
+  box-shadow:0 10px 24px rgba(248,95,8,.28);transition:background .15s;
+}
+.btn-submit:hover{background:var(--laranja-hover)}
+.btn-submit:disabled{opacity:.65;cursor:wait}
+.feedback{min-height:20px;margin-top:10px;font-size:13.5px;font-weight:700;color:#A12820;line-height:1.45}
+
+.done-box{
+  background:#ECFDF5;border:1.5px solid #A7F3D0;border-radius:16px;padding:24px;color:#065F46;
+}
+.done-box h2{margin:0 0 8px;color:#065F46;font-size:22px}
+.done-box p{margin:0 0 16px;font-size:14.5px;line-height:1.55}
+.btn-wa-done{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:50px;padding:12px 22px;border-radius:11px;
+  background:var(--verde);color:#FFF;font-size:15px;font-weight:850;
+}
+.btn-wa-done:hover{background:var(--verde-hover)}
+
+/* Coluna lateral: Checklist de Documentos */
+.docs-card{
+  background:linear-gradient(160deg,var(--escuro) 0%,var(--azul) 100%);
+  color:#FFF;border-radius:18px;padding:24px;
+  box-shadow:0 16px 38px rgba(11,27,48,.18);
+  position:sticky;top:18px;
+}
+.docs-kicker{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--laranja-claro);margin-bottom:6px}
+.docs-card h2{margin:0 0 8px;font-size:20px;color:#FFF}
+.docs-intro{margin:0 0 16px;font-size:13.5px;color:#DCE5EE;line-height:1.55}
+.docs-note-pill{
+  background:rgba(22,138,77,.24);border:1px solid rgba(74,222,128,.45);
+  color:#86EFAC;font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:10px;margin-bottom:18px;line-height:1.45;
+}
+.doc-group{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.14)}
+.doc-group:last-of-type{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.doc-group h3{margin:0 0 8px;font-size:14px;color:var(--laranja-claro);font-weight:800}
+.doc-list{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.doc-list li{font-size:13px;color:#E8EFF6;line-height:1.45;display:flex;align-items:flex-start;gap:8px}
+.doc-list li::before{content:"✓";color:#4ADE80;font-weight:900;flex:none}
+.docs-footer-note{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#CBD6E2;line-height:1.5}
+
+.honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden}
+
+/* Rodapé */
+footer{padding:26px 0;background:#071322;color:#FFF;border-top:1px solid rgba(255,255,255,.08)}
+.footer-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.footer-inner strong{display:block;margin-bottom:8px;font-size:15px;letter-spacing:.3px}
+.footer-inner small{display:block;color:#C8D3DF;line-height:1.8}
+
+@media(max-width:900px){
+  .main-grid{grid-template-columns:1fr}
+  .docs-card{position:static}
+}
+@media(max-width:560px){
+  .wrap{width:calc(100% - 24px)}
+  .card,.docs-card{padding:18px}
+  .row-2,.radio-grid,.radio-grid.cols-3{grid-template-columns:1fr}
+  .tip-wrap{position:static}
+  .tip-pop{left:0;right:0;width:auto;bottom:calc(100% + 8px)}
+  .footer-inner{flex-direction:column;gap:14px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a href="/" class="brand" id="homeLink">
+      <svg class="brand-symbol" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="19" width="30" height="29" rx="8" stroke="#FFFFFF" stroke-width="5"/><rect x="18" y="4" width="30" height="30" rx="8" stroke="#F85F08" stroke-width="5"/></svg>
+      <span class="brand-copy"><span class="brand-name">PORTAL BAURU</span><span class="brand-second">IMÓVEIS</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/simulador" class="nav-btn" id="simLink">Estimativa rápida</a>
+      <a href="/imoveis" class="nav-btn primary" id="imoveisLink">Ver imóveis</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="hero-kicker">Atendimento Consultivo · Financiamento em Bauru/SP</span>
+    <h1>Simulação <span>Personalizada</span></h1>
+    <p>Preencha as informações abaixo para montarmos uma simulação completa com o perfil real da sua família — entrada, parcelas, prazo e uso do FGTS — sem compromisso e sem precisar enviar documentos agora.</p>
+  </div>
+</section>
+
+<main class="wrap main-grid">
+  <!-- FORMULÁRIO COMPLETO -->
+  <div>
+    <form id="simCompletaForm" novalidate>
+      <!-- 1. IMÓVEL E FINALIDADE -->
+      <section class="card">
+        <span class="section-badge">Etapa 1 de 5</span>
+        <h2>Imóvel e Finalidade</h2>
+        <p class="card-sub">Essas respostas definem as regras de subsídio, taxa de juros e uso do FGTS.</p>
+
+        <div class="field">
+          <label class="lbl">Você está adquirindo seu primeiro imóvel? *</label>
+          <div class="radio-grid">
+            <label class="radio-opt"><input type="radio" name="primeiroImovel" value="Sim" required>Sim</label>
+            <label class="radio-opt"><input type="radio" name="primeiroImovel" value="Não" required>Não</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl">O imóvel será utilizado para: *</label>
+          <div class="radio-grid">
+            <label class="radio-opt"><input type="radio" name="finalidadeUso" value="Moradia" required>Moradia</label>
+            <label class="radio-opt"><input type="radio" name="finalidadeUso" value="Investimento" required>Investimento</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. DADOS PESSOAIS -->
+      <section class="card">
+        <span class="section-badge">Etapa 2 de 5</span>
+        <h2>Dados Pessoais</h2>
+        <p class="card-sub">Se for casado(a) ou viver em união estável, os campos do cônjuge abrirão automaticamente abaixo.</p>
+
+        <div class="row-2">
+          <div class="field">
+            <label class="lbl" for="estadoCivil">Qual é o seu estado civil? *</label>
+            <select id="estadoCivil" required>
+              <option value="">Selecione</option>
+              <option value="Solteiro(a)">Solteiro(a)</option>
+              <option value="Casado(a)">Casado(a)</option>
+              <option value="União estável">União estável</option>
+              <option value="Divorciado(a)">Divorciado(a)</option>
+              <option value="Viúvo(a)">Viúvo(a)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="dataNascimento">Data de nascimento *</label>
+            <input id="dataNascimento" type="date" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl">Você possui dependentes ou filhos? *</label>
+          <div class="radio-grid">
+            <label class="radio-opt"><input type="radio" name="temDependentes" value="Sim" required>Sim</label>
+            <label class="radio-opt"><input type="radio" name="temDependentes" value="Não" required>Não</label>
+          </div>
+        </div>
+
+        <div class="cond-box" id="boxQtdDep" hidden>
+          <div class="field">
+            <label class="lbl" for="qtdDependentes">Quantos dependentes ou filhos? *</label>
+            <input id="qtdDependentes" type="number" min="1" max="15" inputmode="numeric" placeholder="Ex.: 1">
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. RENDA E HISTÓRICO PROFISSIONAL -->
+      <section class="card">
+        <span class="section-badge">Etapa 3 de 5</span>
+        <h2>Renda e Histórico Profissional</h2>
+        <p class="card-sub">Esses dados ajudam a encontrar a melhor linha de crédito e taxa de juros para o seu perfil.</p>
+
+        <div class="field">
+          <label class="lbl">Sua renda provém de: *</label>
+          <div class="radio-grid cols-3">
+            <label class="radio-opt"><input type="radio" name="tipoRenda" value="Carteira assinada" required>Carteira assinada</label>
+            <label class="radio-opt"><input type="radio" name="tipoRenda" value="Renda informal" required>Renda informal</label>
+            <label class="radio-opt"><input type="radio" name="tipoRenda" value="Mista (CLT + informal)" required>Mista (ambas)</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label class="lbl" for="rendaBruta">Qual é o valor da sua renda bruta mensal? *</label>
+            <span class="tip-wrap">
+              <button type="button" class="tip-btn" aria-label="O que é renda bruta mensal?" aria-expanded="false">?</button>
+              <div class="tip-pop" role="tooltip">
+                <strong>Renda bruta:</strong> É o valor total que você recebe por mês <strong>antes dos descontos</strong> (como INSS, Imposto de Renda, vale-transporte ou convênio). É esse valor que o banco considera na simulação.
+              </div>
+            </span>
+          </div>
+          <div class="money-wrap">
+            <span class="money-prefix">R$</span>
+            <input id="rendaBruta" type="text" inputmode="numeric" placeholder="Ex.: 4.500" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label class="lbl">Possui mais de 36 meses de registro em carteira assinada? *</label>
+            <span class="tip-wrap">
+              <button type="button" class="tip-btn" aria-label="Como funcionam os 36 meses de carteira?" aria-expanded="false">?</button>
+              <div class="tip-pop" role="tooltip">
+                <strong>Mais de 36 meses (3 anos):</strong> Vale a soma de <strong>todos os contratos registrados em carteira</strong> desde o seu primeiro emprego — não precisa ser no mesmo trabalho nem seguidos. Isso pode reduzir a taxa de juros no financiamento com FGTS.
+              </div>
+            </span>
+          </div>
+          <div class="radio-grid">
+            <label class="radio-opt"><input type="radio" name="carteira36" value="Sim" required>Sim</label>
+            <label class="radio-opt"><input type="radio" name="carteira36" value="Não" required>Não</label>
+          </div>
+        </div>
+
+        <!-- BLOCO CONDICIONAL DO CÔNJUGE -->
+        <div class="cond-box" id="boxConjuge" hidden>
+          <h3>Dados do Cônjuge / Companheiro(a)</h3>
+          <div class="row-2">
+            <div class="field">
+              <label class="lbl" for="conjNome">Nome do cônjuge *</label>
+              <input id="conjNome" type="text" maxlength="120" placeholder="Nome completo">
+            </div>
+            <div class="field">
+              <label class="lbl" for="conjNasc">Data de nascimento *</label>
+              <input id="conjNasc" type="date">
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label class="lbl" for="conjTipoRenda">Origem da renda do cônjuge *</label>
+              <select id="conjTipoRenda">
+                <option value="">Selecione</option>
+                <option value="Carteira assinada">Carteira assinada</option>
+                <option value="Renda informal">Renda informal</option>
+                <option value="Mista">Mista (CLT + informal)</option>
+                <option value="Sem renda">Sem renda no momento</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="conjRenda">Renda bruta mensal do cônjuge</label>
+              <div class="money-wrap">
+                <span class="money-prefix">R$</span>
+                <input id="conjRenda" type="text" inputmode="numeric" placeholder="0">
+              </div>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label class="lbl" for="conjCarteira36">Cônjuge tem +36 meses de carteira?</label>
+              <select id="conjCarteira36">
+                <option value="">Selecione</option>
+                <option value="Sim">Sim</option>
+                <option value="Não">Não</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="conjFgts">Saldo de FGTS do cônjuge (se houver)</label>
+              <div class="money-wrap">
+                <span class="money-prefix">R$</span>
+                <input id="conjFgts" type="text" inputmode="numeric" placeholder="0">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. INFORMAÇÕES COMPLEMENTARES -->
+      <section class="card">
+        <span class="section-badge">Etapa 4 de 5</span>
+        <h2>Informações Complementares</h2>
+        <p class="card-sub">Não tem entrada ou FGTS agora? Sem problema: calculamos também a sua capacidade máxima de financiamento.</p>
+
+        <div class="field">
+          <label class="lbl">Você possui saldo disponível de FGTS? *</label>
+          <div class="radio-grid">
+            <label class="radio-opt"><input type="radio" name="temFgts" value="Sim" required>Sim</label>
+            <label class="radio-opt"><input type="radio" name="temFgts" value="Não" required>Não</label>
+          </div>
+          <div class="cond-box" id="boxValorFgts" hidden>
+            <div class="field">
+              <label class="lbl" for="valorFgts">Qual o valor aproximado do seu FGTS? *</label>
+              <div class="money-wrap">
+                <span class="money-prefix">R$</span>
+                <input id="valorFgts" type="text" inputmode="numeric" placeholder="Ex.: 15.000">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl">Você tem outros valores disponíveis para a operação (entrada ou custos adicionais)? *</label>
+          <div class="radio-grid">
+            <label class="radio-opt"><input type="radio" name="temEntrada" value="Sim" required>Sim</label>
+            <label class="radio-opt"><input type="radio" name="temEntrada" value="Não" required>Não</label>
+          </div>
+          <div class="cond-box" id="boxValorEntrada" hidden>
+            <div class="field">
+              <label class="lbl" for="valorEntrada">Informe o valor aproximado disponível *</label>
+              <div class="money-wrap">
+                <span class="money-prefix">R$</span>
+                <input id="valorEntrada" type="text" inputmode="numeric" placeholder="Ex.: 25.000">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label class="lbl">Você possui algum financiamento ou empréstimo com parcela ativa hoje? *</label>
+            <span class="tip-wrap">
+              <button type="button" class="tip-btn" aria-label="Por que perguntamos sobre parcelas ativas?" aria-expanded="false">?</button>
+              <div class="tip-pop" role="tooltip">
+                <strong>Parcelas ativas (carro, moto, consignado):</strong> Ter financiamentos ou empréstimos não impede a compra do imóvel. Informar isso apenas ajuda a calcular sua <strong>margem real</strong> no banco, evitando surpresas lá na frente.
+              </div>
+            </span>
+          </div>
+          <div class="radio-grid">
+            <label class="radio-opt"><input type="radio" name="temParcelas" value="Não" required>Não</label>
+            <label class="radio-opt"><input type="radio" name="temParcelas" value="Sim" required>Sim</label>
+          </div>
+          <div class="cond-box" id="boxValorParcelas" hidden>
+            <div class="field">
+              <label class="lbl" for="valorParcelas">Valor aproximado das parcelas por mês (opcional)</label>
+              <div class="money-wrap">
+                <span class="money-prefix">R$</span>
+                <input id="valorParcelas" type="text" inputmode="numeric" placeholder="Ex.: 800">
+              </div>
+              <div class="field-hint">Se não lembrar o valor exato, pode deixar em branco e conversamos depois.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CONTATO -->
+      <section class="card">
+        <span class="section-badge">Etapa 5 de 5</span>
+        <h2>Para onde enviamos sua simulação?</h2>
+        <p class="card-sub">Assim que você enviar, preparamos o comparativo completo e retornamos pelo WhatsApp.</p>
+
+        <div class="row-2">
+          <div class="field">
+            <label class="lbl" for="nomeCliente">Seu nome completo *</label>
+            <input id="nomeCliente" type="text" autocomplete="name" maxlength="140" placeholder="Como podemos chamar você?" required>
+          </div>
+          <div class="field">
+            <label class="lbl" for="whatsCliente">WhatsApp com DDD *</label>
+            <input id="whatsCliente" type="tel" autocomplete="tel" inputmode="tel" maxlength="22" placeholder="(14) 99999-9999" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="obsCliente">Alguma observação ou imóvel de interesse? (opcional)</label>
+          <textarea id="obsCliente" maxlength="200" placeholder="Ex.: código do imóvel, bairro desejado, prazo para mudança..."></textarea>
+        </div>
+
+        <div class="honeypot" aria-hidden="true"><label for="campoSite">Site</label><input id="campoSite" tabindex="-1" autocomplete="off"></div>
+
+        <label class="consent-box">
+          <input id="consentimento" type="checkbox" required>
+          <span>Autorizo o Portal Bauru Imóveis a utilizar as informações acima exclusivamente para preparar minha simulação personalizada de financiamento e retornar pelo WhatsApp.</span>
+        </label>
+
+        <button type="submit" class="btn-submit" id="btnEnviar">Solicitar Simulação Personalizada</button>
+        <div class="feedback" id="formFeedback" role="status" aria-live="polite"></div>
+      </section>
+    </form>
+
+    <section class="done-box" id="doneBox" hidden></section>
+  </div>
+
+  <!-- CHECKLIST DE DOCUMENTOS NECESSÁRIOS -->
+  <aside class="docs-card" aria-labelledby="docsTitle">
+    <div class="docs-kicker">Guia prático</div>
+    <h2 id="docsTitle">Documentos necessários</h2>
+    <p class="docs-intro">Quando avançarmos para a aprovação oficial no banco, estes são os documentos solicitados.</p>
+    <div class="docs-note-pill">✓ Você não precisa enviar nenhum documento agora. Deixe esta lista apenas como referência para ir separando.</div>
+
+    <div class="doc-group">
+      <h3>Documentos Pessoais</h3>
+      <ul class="doc-list">
+        <li>RG e CPF (ou CNH dentro da validade)</li>
+        <li>Certidão de Nascimento (se solteiro) ou Certidão de Casamento / União Estável</li>
+        <li>Comprovante de residência atualizado (últimos 60 dias)</li>
+      </ul>
+    </div>
+
+    <div class="doc-group">
+      <h3>Renda — Carteira Assinada (CLT)</h3>
+      <ul class="doc-list">
+        <li>3 últimos holerites</li>
+        <li>Carteira de Trabalho (física ou PDF da CTPS Digital)</li>
+        <li>Extrato atualizado do FGTS (se for utilizar)</li>
+        <li>Declaração do Imposto de Renda + recibo (se declarar)</li>
+      </ul>
+    </div>
+
+    <div class="doc-group">
+      <h3>Renda — Autônomo ou Informal</h3>
+      <ul class="doc-list">
+        <li>Declaração de Imposto de Renda completa + recibo de entrega (se declarar)</li>
+        <li>Extratos bancários dos últimos 3 a 6 meses</li>
+        <li>Faturas de cartão de crédito ou comprovantes de movimentação (quando solicitado)</li>
+      </ul>
+    </div>
+
+    <div class="doc-group">
+      <h3>Se houver Cônjuge / Composição de Renda</h3>
+      <ul class="doc-list">
+        <li>Os mesmos documentos pessoais e de comprovação de renda do cônjuge ou segundo comprador</li>
+      </ul>
+    </div>
+
+    <p class="docs-footer-note">Se tiver dúvida sobre qualquer documento, orientamos você passo a passo pelo WhatsApp antes do envio ao banco.</p>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <strong>PORTAL BAURU IMÓVEIS</strong>
+      <small>W. Rafael Gomes · CRECI 196.907-F<br>Débora Navas · CRECI 196.899-F</small>
+    </div>
+    <small>Bauru/SP<br>Atendimento consultivo do início ao pós-chaves.</small>
+  </div>
+</footer>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const supabase = createClient('https://dtkszimtovtqdojjpqsy.supabase.co', 'sb_publishable_sLtgD3fLRhSkrNWd_3M5Ww_a7q4gxJi');
+const $ = id => document.getElementById(id);
+
+const params = new URLSearchParams(location.search);
+const urlRef = params.get('ref')?.toLowerCase();
+if (urlRef === 'rafael' || urlRef === 'debora') {
+  try { sessionStorage.setItem('portal_bauru_ref', urlRef); } catch (_) {}
+}
+let savedRef = null;
+try { savedRef = sessionStorage.getItem('portal_bauru_ref'); } catch (_) {}
+const ref = ['rafael', 'debora'].includes(urlRef) ? urlRef : (['rafael', 'debora'].includes(savedRef) ? savedRef : null);
+
+const BROKERS = {
+  rafael: { nome: 'Rafael', whatsapp: '5514982329929' },
+  debora: { nome: 'Débora', whatsapp: '5514981306115' }
+};
+
+function createLink(page) {
+  const u = new URL(page, location.origin);
+  if (ref) u.searchParams.set('ref', ref);
+  return u.href;
+}
+$('homeLink').href = createLink('/');
+$('simLink').href = createLink('/simulador');
+$('imoveisLink').href = createLink('/imoveis');
+
+/* Tooltips delicados (?) */
+const tipWraps = [...document.querySelectorAll('.tip-wrap')];
+tipWraps.forEach(wrap => {
+  const btn = wrap.querySelector('.tip-btn');
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const willOpen = !wrap.classList.contains('open');
+    tipWraps.forEach(w => {
+      w.classList.remove('open');
+      w.querySelector('.tip-btn').setAttribute('aria-expanded', 'false');
+    });
+    if (willOpen) {
+      wrap.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+document.addEventListener('click', () => {
+  tipWraps.forEach(w => {
+    w.classList.remove('open');
+    w.querySelector('.tip-btn').setAttribute('aria-expanded', 'false');
+  });
+});
+
+const parseMoney = str => {
+  const digits = String(str || '').replace(/\D/g, '');
+  return digits ? Number(digits) : 0;
+};
+const formatInt = v => new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 }).format(Math.round(v || 0));
+const formatBRL = v => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(Math.round(v || 0));
+const getRadio = name => document.querySelector(`input[name="${name}"]:checked`)?.value || '';
+
+['rendaBruta', 'conjRenda', 'conjFgts', 'valorFgts', 'valorEntrada', 'valorParcelas'].forEach(id => {
+  const el = $(id);
+  el.addEventListener('input', () => {
+    const val = parseMoney(el.value);
+    el.value = val > 0 ? formatInt(val) : '';
+  });
+});
+
+function syncConditionals() {
+  const temConj = ['Casado(a)', 'União estável'].includes($('estadoCivil').value);
+  $('boxConjuge').hidden = !temConj;
+  $('conjNome').required = temConj;
+  $('conjNasc').required = temConj;
+  $('conjTipoRenda').required = temConj;
+
+  const temDep = getRadio('temDependentes') === 'Sim';
+  $('boxQtdDep').hidden = !temDep;
+  $('qtdDependentes').required = temDep;
+
+  const temFgts = getRadio('temFgts') === 'Sim';
+  $('boxValorFgts').hidden = !temFgts;
+  $('valorFgts').required = temFgts;
+
+  const temEnt = getRadio('temEntrada') === 'Sim';
+  $('boxValorEntrada').hidden = !temEnt;
+  $('valorEntrada').required = temEnt;
+
+  const temParc = getRadio('temParcelas') === 'Sim';
+  $('boxValorParcelas').hidden = !temParc;
+}
+
+$('estadoCivil').addEventListener('change', syncConditionals);
+document.querySelectorAll('input[name="temDependentes"], input[name="temFgts"], input[name="temEntrada"], input[name="temParcelas"]').forEach(r => {
+  r.addEventListener('change', syncConditionals);
+});
+
+function formatDateBR(iso) {
+  if (!iso || !iso.includes('-')) return iso || '';
+  const [y, m, d] = iso.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+async function resolveBroker() {
+  let broker = ref;
+  if (!broker) {
+    try {
+      const { data } = await supabase.rpc('portal_proximo_corretor');
+      if (BROKERS[data]) broker = data;
+    } catch (_) {}
+  }
+  return BROKERS[broker || 'rafael'];
+}
+
+$('simCompletaForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const feedback = $('formFeedback');
+  feedback.textContent = '';
+
+  if (!$('simCompletaForm').reportValidity()) return;
+
+  const nome = $('nomeCliente').value.trim().replace(/\s+/g, ' ');
+  const telDigits = $('whatsCliente').value.replace(/\D/g, '');
+  if (nome.length < 2 || telDigits.length < 10) {
+    feedback.textContent = 'Confira seu nome completo e WhatsApp com DDD.';
+    return;
+  }
+
+  const primeiroImovel = getRadio('primeiroImovel');
+  const finalidadeUso = getRadio('finalidadeUso');
+  const estadoCivil = $('estadoCivil').value;
+  const dataNasc = formatDateBR($('dataNascimento').value);
+  const temDep = getRadio('temDependentes');
+  const qtdDep = temDep === 'Sim' ? ($('qtdDependentes').value || '1') : '0';
+  const tipoRenda = getRadio('tipoRenda');
+  const rendaBruta = parseMoney($('rendaBruta').value);
+  const carteira36 = getRadio('carteira36');
+  const temFgts = getRadio('temFgts');
+  const valorFgts = temFgts === 'Sim' ? parseMoney($('valorFgts').value) : 0;
+  const temEntrada = getRadio('temEntrada');
+  const valorEntrada = temEntrada === 'Sim' ? parseMoney($('valorEntrada').value) : 0;
+  const temParcelas = getRadio('temParcelas');
+  const valorParcelas = temParcelas === 'Sim' ? parseMoney($('valorParcelas').value) : 0;
+  const obs = $('obsCliente').value.trim();
+
+  const temConj = ['Casado(a)', 'União estável'].includes(estadoCivil);
+  const conjNome = temConj ? $('conjNome').value.trim() : '';
+  const conjNasc = temConj ? formatDateBR($('conjNasc').value) : '';
+  const conjTipoRenda = temConj ? $('conjTipoRenda').value : '';
+  const conjRenda = temConj ? parseMoney($('conjRenda').value) : 0;
+  const conjCarteira36 = temConj ? $('conjCarteira36').value : '';
+  const conjFgts = temConj ? parseMoney($('conjFgts').value) : 0;
+
+  const parcelasTxt = temParcelas === 'Sim'
+    ? (valorParcelas > 0 ? `${formatBRL(valorParcelas)}/mês` : 'Sim (valor não informado)')
+    : 'Não';
+
+  const resumoCRM = [
+    'Simulação Personalizada',
+    `1º imov: ${primeiroImovel} (${finalidadeUso})`,
+    `Civil: ${estadoCivil} | Nasc: ${dataNasc} | Dep: ${temDep}${temDep === 'Sim' ? ' (' + qtdDep + ')' : ''}`,
+    `Renda: ${tipoRenda} ${formatBRL(rendaBruta)} | +36m CLT: ${carteira36}`,
+    `FGTS: ${temFgts === 'Sim' ? formatBRL(valorFgts) : 'Não'} | Entrada/Custos: ${temEntrada === 'Sim' ? formatBRL(valorEntrada) : 'Não'}`,
+    `Parcelas ativas: ${parcelasTxt}`,
+    temConj ? `Cônjuge: ${conjNome} (${conjNasc}) | Renda: ${conjTipoRenda} ${formatBRL(conjRenda)} | +36m: ${conjCarteira36 || '-'} | FGTS: ${formatBRL(conjFgts)}` : null,
+    obs ? `Obs: ${obs}` : null
+  ].filter(Boolean).join(' | ').slice(0, 500);
+
+  const btn = $('btnEnviar');
+  btn.disabled = true;
+  btn.textContent = 'Enviando informações...';
+
+  const dest = await resolveBroker();
+
+  const waLines = [
+    `Olá ${dest.nome}! Preenchi minha Simulação Personalizada no Portal Bauru Imóveis:`,
+    `• Nome: ${nome}`,
+    `• 1º imóvel: ${primeiroImovel} · Uso: ${finalidadeUso}`,
+    `• Estado civil: ${estadoCivil} · Nascimento: ${dataNasc}`,
+    `• Dependentes/filhos: ${temDep}${temDep === 'Sim' ? ' (' + qtdDep + ')' : ''}`,
+    `• Renda: ${tipoRenda} · Bruta mensal: ${formatBRL(rendaBruta)}`,
+    `• +36 meses de carteira assinada: ${carteira36}`,
+    `• FGTS disponível: ${temFgts === 'Sim' ? formatBRL(valorFgts) : 'Não'}`,
+    `• Outros valores (entrada/custos): ${temEntrada === 'Sim' ? formatBRL(valorEntrada) : 'Não'}`,
+    `• Financiamento/empréstimo ativo: ${parcelasTxt}`
+  ];
+  if (temConj) {
+    waLines.push(
+      `• Cônjuge: ${conjNome} (Nasc: ${conjNasc})`,
+      `• Renda cônjuge: ${conjTipoRenda} · ${formatBRL(conjRenda)} · +36m CLT: ${conjCarteira36 || 'Não informado'} · FGTS: ${formatBRL(conjFgts)}`
+    );
+  }
+  if (obs) waLines.push(`• Observações: ${obs}`);
+  const waUrl = `https://wa.me/${dest.whatsapp}?text=${encodeURIComponent(waLines.join('\n'))}`;
+
+  try {
+    await supabase.rpc('portal_receber_interessado', {
+      p_nome: nome,
+      p_telefone: telDigits,
+      p_interesse: resumoCRM,
+      p_referencia: ref || (dest.nome === 'Débora' ? 'debora' : 'rafael'),
+      p_consentiu: $('consentimento').checked,
+      p_site: $('campoSite').value
+    });
+  } catch (err) {
+    console.warn('Registro CRM:', err);
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Solicitar Simulação Personalizada';
+  $('simCompletaForm').hidden = true;
+  $('doneBox').hidden = false;
+  $('doneBox').innerHTML = `
+    <h2>Dados recebidos com sucesso!</h2>
+    <p>Obrigado, <strong>${nome}</strong>. Suas informações foram registradas para montarmos sua simulação personalizada. Se quiser agilizar agora mesmo, toque no botão abaixo para enviar o resumo direto para ${dest.nome} no WhatsApp:</p>
+    <a class="btn-wa-done" href="${waUrl}" target="_blank" rel="noopener noreferrer">Enviar resumo no WhatsApp de ${dest.nome}</a>
+  `;
+  $('doneBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').then(reg => reg.update()).catch(() => {});
+}
+</script>
+</body>
+</html>
