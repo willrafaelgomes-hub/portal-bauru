@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://portalbauruimoveis.com.br/hero-portal-bauru.webp">
 <title>Vender ou Anunciar Imóvel em Bauru | Portal Bauru Imóveis</title>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://portalbauruimoveis.com.br/anuncie#pagina","name":"Vender ou Anunciar Imóvel em Bauru | Portal Bauru Imóveis","url":"https://portalbauruimoveis.com.br/anuncie","inLanguage":"pt-BR"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://portalbauruimoveis.com.br/"},{"@type":"ListItem","position":2,"name":"Anuncie seu imóvel","item":"https://portalbauruimoveis.com.br/anuncie"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Como funciona para anunciar meu imóvel à venda em Bauru?","acceptedAnswer":{"@type":"Answer","text":"Você preenche os dados básicos do imóvel no formulário. Um de nossos corretores em Bauru entra em contato pelo WhatsApp para alinhar valores, documentação e estratégia de divulgação."}},{"@type":"Question","name":"Preciso enviar fotos do imóvel agora?","acceptedAnswer":{"@type":"Answer","text":"Não. O cadastro inicial pede apenas as informações principais para contato. As fotografias e detalhes completos são combinados diretamente com o corretor."}},{"@type":"Question","name":"O Portal Bauru Imóveis acompanha a venda até a escritura?","acceptedAnswer":{"@type":"Answer","text":"Sim. Oferecemos acompanhamento completo em Bauru, desde a divulgação e visitas qualificadas até a negociação, financiamento bancário e escritura."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://portalbauruimoveis.com.br/anuncie#pagina","name":"Vender ou Anunciar Imóvel em Bauru | Portal Bauru Imóveis","url":"https://portalbauruimoveis.com.br/anuncie","inLanguage":"pt-BR"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://portalbauruimoveis.com.br/"},{"@type":"ListItem","position":2,"name":"Anuncie seu imóvel","item":"https://portalbauruimoveis.com.br/anuncie"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Como funciona para anunciar meu imóvel à venda em Bauru?","acceptedAnswer":{"@type":"Answer","text":"Você preenche os dados básicos do imóvel no formulário. Um de nossos corretores em Bauru entra em contato pelo WhatsApp para alinhar valores, documentação e estratégia de divulgação."}},{"@type":"Question","name":"Preciso enviar fotos do imóvel agora?","acceptedAnswer":{"@type":"Answer","text":"Não é obrigatório. Logo após enviar o cadastro, você verá um botão para mandar fotos direto pelo WhatsApp se quiser agilizar a avaliação inicial."}},{"@type":"Question","name":"O Portal Bauru Imóveis acompanha a venda até a escritura?","acceptedAnswer":{"@type":"Answer","text":"Sim. Oferecemos acompanhamento completo em Bauru, desde a divulgação e visitas qualificadas até a negociação, financiamento bancário e escritura."}}]}]}
 </script>
 <style>
 :root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#14253D;background:#F6F1EA}
@@ -42,10 +42,14 @@
 .field input,.field select{height:48px}.field textarea{min-height:95px;resize:vertical;line-height:1.5}
 .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #F85F08;outline-offset:1px}
 .hint{font-size:.7rem;line-height:1.4;color:#75808D;margin:7px 0 0}
-.check{display:flex;align-items:flex-start;gap:10px;font-size:.76rem;color:#55657B;line-height:1.55;margin:20px 0}.check input{margin-top:3px;accent-color:#F85F08;flex:none}
+.photo-note{background:#F6F1EA;border:1px solid #E2D9CC;border-left:4px solid #F85F08;border-radius:10px;padding:11px 13px;font-size:.78rem;color:#3E4D5F;line-height:1.5;margin-top:16px}
+.photo-note strong{color:#14253D}
+.check{display:flex;align-items:flex-start;gap:10px;font-size:.76rem;color:#55657B;line-height:1.55;margin:18px 0 20px}.check input{margin-top:3px;accent-color:#F85F08;flex:none}
 .submit{width:100%;padding:15px;border:0;border-radius:10px;background:#F85F08;color:white;font-size:.9rem;font-weight:850}.submit:hover{background:#DE5004}.submit:disabled{opacity:.65;cursor:wait}
 .policy{font-size:.73rem;color:#677689;line-height:1.5;margin:14px 0 0}
-.feedback{border-radius:10px;padding:14px 15px;margin-top:13px;font-size:.82rem;line-height:1.55}.feedback[hidden]{display:none!important}.feedback.error{background:#FFF0ED;color:#8E352A}.feedback.success{background:#EAF5EE;color:#215537}.wa{display:block;color:white;background:#14253D;text-align:center;border-radius:9px;padding:12px;margin-top:12px;font-weight:800}
+.feedback{border-radius:12px;padding:16px;margin-top:14px;font-size:.84rem;line-height:1.55}.feedback[hidden]{display:none!important}.feedback.error{background:#FFF0ED;color:#8E352A;border:1px solid #F7C7BE}.feedback.success{background:#EAF5EE;color:#165231;border:1px solid #B7E4C7}
+.wa{display:block;color:#fff;background:#168A4D;text-align:center;border-radius:10px;padding:13px 16px;margin-top:12px;font-weight:850;font-size:.88rem}.wa:hover{background:#11713E}
+.wa.dark{background:#14253D}.wa.dark:hover{background:#0B1B30}
 .honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden}
 .faq-section{margin-bottom:58px}.faq-section h2{font-size:clamp(1.3rem,2.5vw,1.65rem);margin:0 0 16px;letter-spacing:-.03em}
 .faq-grid{display:grid;gap:12px}
@@ -71,8 +75,8 @@ footer{background:#0F1E31;color:#DDE5EE;padding:28px 0}.footer-brand{font-size:.
 <section class="message">
 <h2>Mais visibilidade para sua venda.</h2>
 <p>Além do Portal Bauru Imóveis, a divulgação poderá incluir outros portais imobiliários e canais digitais, conforme as características do imóvel e a estratégia combinada com o proprietário.</p>
-<div class="step"><span class="num">1</span><div><strong>Faça seu cadastro</strong><small>Informe os dados básicos do imóvel. Não precisa enviar fotografias agora.</small></div></div>
-<div class="step"><span class="num">2</span><div><strong>Vamos conversar</strong><small>Um de nossos corretores entrará em contato para conhecer a propriedade.</small></div></div>
+<div class="step"><span class="num">1</span><div><strong>Faça seu cadastro</strong><small>Informe os dados básicos do imóvel. Se quiser adiantar algumas fotos, você poderá enviar pelo WhatsApp logo em seguida.</small></div></div>
+<div class="step"><span class="num">2</span><div><strong>Vamos conversar</strong><small>Um de nossos corretores entrará em contato para conhecer a propriedade e alinhar o valor de mercado.</small></div></div>
 <div class="step"><span class="num">3</span><div><strong>Planejamos a divulgação</strong><small>Explicamos os próximos passos, os canais adequados e o acompanhamento até a escritura.</small></div></div>
 </section>
 <section class="form-card" aria-labelledby="form-title">
@@ -84,9 +88,10 @@ footer{background:#0F1E31;color:#DDE5EE;padding:28px 0}.footer-brand{font-size:.
 <div class="field full"><label for="telefone">WhatsApp com DDD *</label><input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" placeholder="(14) 99999-9999" required></div>
 <div class="field"><label for="tipo">Tipo de imóvel *</label><select id="tipo" name="tipo" required><option value="">Selecione</option><option>Apartamento</option><option>Casa</option><option>Sobrado</option><option>Terreno</option><option>Chácara</option><option>Comercial</option><option>Outro</option></select></div>
 <div class="field"><label for="bairro">Bairro *</label><input id="bairro" name="bairro" maxlength="100" placeholder="Bairro em Bauru" required></div>
-<div class="field full"><label for="valor">Valor pretendido (opcional)</label><input id="valor" name="valor" type="text" inputmode="numeric" maxlength="22" placeholder="R$ 350.000,00" autocomplete="off"><p class="hint">Ao digitar, o valor será apresentado em reais (R$).</p></div>
+<div class="field full"><label for="valor">Valor pretendido (opcional)</label><input id="valor" name="valor" type="text" inputmode="numeric" maxlength="22" placeholder="R$ 350.000,00" autocomplete="off"><p class="hint">Ao digitar, o valor será apresentado em reais (R$). Se quiser ajuda para avaliar, pode deixar em branco.</p></div>
 <div class="field full"><label for="detalhes">Informações adicionais (opcional)</label><textarea id="detalhes" name="detalhes" maxlength="900" placeholder="Quartos, metragem, condomínio ou outro detalhe importante"></textarea></div>
 </div>
+<div class="photo-note"><strong>Fotos do imóvel:</strong> Não precisa anexar arquivos aqui. Assim que você enviar o cadastro, aparecerá o botão para mandar fotos direto pelo WhatsApp, se quiser adiantar a avaliação.</div>
 <div class="honeypot" aria-hidden="true"><label for="site">Site pessoal</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
 <label class="check"><input id="consentiu" type="checkbox" required><span>Autorizo que os dados informados sejam usados pela equipe do Portal Bauru Imóveis para entrar em contato sobre a venda do meu imóvel.</span></label>
 <button class="submit" id="submit" type="submit">Enviar meu imóvel para avaliação →</button>
@@ -104,7 +109,7 @@ footer{background:#0F1E31;color:#DDE5EE;padding:28px 0}.footer-brand{font-size:.
 </details>
 <details>
 <summary>Preciso enviar fotos do imóvel agora?</summary>
-<p>Não. O cadastro inicial pede apenas as informações principais para contato. As fotografias e detalhes completos são combinados diretamente com o corretor.</p>
+<p>Não é obrigatório. Se quiser agilizar a avaliação inicial, logo após enviar o formulário você verá um botão para encaminhar algumas fotos direto pelo WhatsApp.</p>
 </details>
 <details>
 <summary>Vocês acompanham a venda até a escritura?</summary>
@@ -117,14 +122,36 @@ footer{background:#0F1E31;color:#DDE5EE;padding:28px 0}.footer-brand{font-size:.
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const db=createClient('https://dtkszimtovtqdojjpqsy.supabase.co','sb_publishable_sLtgD3fLRhSkrNWd_3M5Ww_a7q4gxJi');
 const $=id=>document.getElementById(id);
+
 const params=new URLSearchParams(location.search);
-const ref=['rafael','debora'].includes(params.get('ref'))?params.get('ref'):'';
+const urlRef=params.get('ref')?.toLowerCase();
+if(urlRef==='rafael'||urlRef==='debora'){try{sessionStorage.setItem('portal_bauru_ref',urlRef)}catch(_){}}
+let savedRef=null;
+try{savedRef=sessionStorage.getItem('portal_bauru_ref')}catch(_){}
+const ref=['rafael','debora'].includes(urlRef)?urlRef:(['rafael','debora'].includes(savedRef)?savedRef:'');
+
 for(const [id,path] of [['home','/'],['browse','/imoveis']]){
  const url=new URL(path,location.origin);
  if(ref)url.searchParams.set('ref',ref);
  $(id).href=url.href;
 }
-const brokers={rafael:'5514982329929',debora:'5514981306115'};
+
+const BROKERS={
+ rafael:{key:'rafael',nome:'Rafael',whatsapp:'5514982329929'},
+ debora:{key:'debora',nome:'Débora',whatsapp:'5514981306115'}
+};
+
+async function resolveBroker(){
+ let key=ref;
+ if(!key){
+  try{
+   const {data}=await db.rpc('portal_proximo_corretor');
+   if(BROKERS[data])key=data;
+  }catch(_){}
+ }
+ return BROKERS[key||'rafael'];
+}
+
 let started=Date.now();
 function money(v){return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:2,maximumFractionDigits:2}).format(v).replace(/[\u00a0\u202f]/g,' ')}
 function valorNumerico(v){const num=String(v||'').split(',')[0].replace(/\D/g,'');return num?Number(num):null}
@@ -137,21 +164,32 @@ function mascararValor(value){
 }
 valorInput.addEventListener('input',()=>mascararValor(valorInput.value));
 valorInput.addEventListener('focus',()=>{if(valorInput.value){try{const pos=valorInput.value.length-3;valorInput.setSelectionRange(pos,pos)}catch(_){}}});
-function fallbackLink(fields){
+
+function buildWaLink(fields,dest,withPhotos=true){
  const msg=[
-  'Olá! Quero anunciar meu imóvel para venda no Portal Bauru Imóveis.',
-  `Nome: ${fields.nome||''}`,`WhatsApp: ${fields.telefone}`,`Tipo: ${fields.tipo}`,
-  `Bairro: ${fields.bairro} - Bauru/SP`,
-  fields.valor?`Valor pretendido: ${money(Number(fields.valor))}`:'',
-  fields.detalhes?`Detalhes: ${fields.detalhes}`:''
+  `Olá ${dest.nome}! Acabei de cadastrar meu imóvel para venda no Portal Bauru Imóveis:`,
+  `• Nome: ${fields.nome||''}`,
+  `• Tipo: ${fields.tipo}`,
+  `• Bairro: ${fields.bairro} - Bauru/SP`,
+  fields.valor?`• Valor pretendido: ${money(Number(fields.valor))}`:'',
+  fields.detalhes?`• Detalhes: ${fields.detalhes}`:'',
+  withPhotos?'\nVou enviar algumas fotos do imóvel por aqui agora.':''
  ].filter(Boolean).join('\n');
- return `https://wa.me/${brokers[ref||'rafael']}?text=${encodeURIComponent(msg)}`;
+ return `https://wa.me/${dest.whatsapp}?text=${encodeURIComponent(msg)}`;
 }
-function showMessage(kind,message,link){
+
+function showMessage(kind,message,link,linkText,darkBtn=false){
  const box=$('feedback');box.hidden=false;box.className=`feedback ${kind}`;
  box.replaceChildren(document.createTextNode(message));
- if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener noreferrer';a.className='wa';a.textContent='Enviar os dados pelo WhatsApp →';box.append(a)}
+ if(link){
+  const a=document.createElement('a');
+  a.href=link;a.target='_blank';a.rel='noopener noreferrer';
+  a.className=darkBtn?'wa dark':'wa';
+  a.textContent=linkText||'Enviar pelo WhatsApp →';
+  box.append(a);
+ }
 }
+
 $('ownerForm').addEventListener('submit',async event=>{
  event.preventDefault();const form=event.currentTarget;
  if(!form.reportValidity())return;
@@ -163,18 +201,30 @@ $('ownerForm').addEventListener('submit',async event=>{
  data.valor=valor?String(valor):'';
  if(Date.now()-started<1500){showMessage('error','Confira os dados e tente novamente.');return}
  const btn=$('submit');btn.disabled=true;btn.textContent='Enviando cadastro...';
+ const dest=await resolveBroker();
  try{
   const {data:result,error}=await db.rpc('portal_receber_proprietario',{
    p_nome:data.nome.trim(),p_telefone:data.telefone.trim(),p_tipo:data.tipo,
    p_bairro:data.bairro.trim(),p_valor:data.valor,p_detalhes:(data.detalhes||'').trim(),
-   p_referencia:ref,p_consentiu:$('consentiu').checked,p_site:data.site||''
+   p_referencia:ref||dest.key,p_consentiu:$('consentiu').checked,p_site:data.site||''
   });
   if(error||!result?.ok)throw error||new Error('Falha no envio');
   form.reset();started=Date.now();
-  showMessage('success','Cadastro recebido! Um de nossos corretores entrará em contato pelo WhatsApp informado.');
+  showMessage(
+   'success',
+   `Cadastro recebido! Se quiser agilizar a avaliação, toque abaixo para mandar algumas fotos do imóvel direto para ${dest.nome} no WhatsApp:`,
+   buildWaLink(data,dest,true),
+   `Enviar fotos no WhatsApp de ${dest.nome} →`
+  );
  }catch(error){
   console.error('Captação:',error);
-  showMessage('error','Não foi possível registrar seu cadastro automaticamente. Para não perder o contato, envie seus dados diretamente pelo WhatsApp.',fallbackLink(data));
+  showMessage(
+   'error',
+   'Não foi possível registrar seu cadastro automaticamente. Para não perder o contato, envie seus dados e fotos diretamente pelo WhatsApp.',
+   buildWaLink(data,dest,true),
+   `Enviar dados e fotos pelo WhatsApp →`,
+   true
+  );
  }finally{btn.disabled=false;btn.textContent='Enviar meu imóvel para avaliação →'}
 });
 </script>
